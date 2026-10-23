@@ -105,3 +105,17 @@ InitTestScene*.unity*
 
 # Auto-generated scenes by play mode tests
 /[Aa]ssets/[Ii]nit[Tt]est[Ss]cene*.unity*
+
+# Preserved repository metadata when Git is deliberately used only manually.
+/.git-manual/
+
+# Local runtimes and generated developer files (recreate on each PC).
+.venv/
+__pycache__/
+*.pyc
+*.slnx
+/ArtSource/**/ExportStage/
+
+# Prototype API credentials: local only, never include in a commit.
+/Assets/Resources/Local/
+/Assets/Resources/Local.meta

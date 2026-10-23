@@ -33,13 +33,13 @@ Puoi provare Panel Scale, Move Smoothing e Scroll Speed durante Play. Le modific
 
 | File | Cosa modificare |
 |---|---|
-| `Assets/UI/FossilMuseum/FossilMuseum.uxml` | Struttura: pannelli, etichette, pulsanti e contenitori scorrevoli. |
-| `Assets/UI/FossilMuseum/FossilMuseum.uss` | Aspetto: colori, bordi, caratteri, spaziature, stato hover e transizioni. |
-| `Assets/Scripts/UI/FossilMuseumView.cs` | Presentazione di foto e messaggi, stato di attesa, suggerimenti e selezione dei pulsanti. |
-| `Assets/Scripts/UI/FossilMuseumPreview.cs` | Apertura dopo lo scatto, controller, raggio, grip, dimensione e posizionamento nello spazio. |
-| `Assets/Scripts/FossilPhotoCapture.cs` | Lettura camera e ritaglio quadrato. |
-| `Assets/Scripts/OpenRouterPhotoClient.cs` | Invio HTTP e gestione della risposta. |
-| `Assets/Scripts/Editor/FossilMuseumSetup.cs` | Configurazione della scena e finestra di anteprima desktop. |
+| `Assets/FossilAR/MVP/UI/FossilMuseum/FossilMuseum.uxml` | Struttura: pannelli, etichette, pulsanti e contenitori scorrevoli. |
+| `Assets/FossilAR/MVP/UI/FossilMuseum/FossilMuseum.uss` | Aspetto: colori, bordi, caratteri, spaziature, stato hover e transizioni. |
+| `Assets/FossilAR/MVP/Scripts/UI/FossilMuseumView.cs` | Presentazione di foto e messaggi, stato di attesa, suggerimenti e selezione dei pulsanti. |
+| `Assets/FossilAR/MVP/Scripts/UI/FossilMuseumPreview.cs` | Apertura dopo lo scatto, controller, raggio, grip, dimensione e posizionamento nello spazio. |
+| `Assets/FossilAR/MVP/Scripts/FossilPhotoCapture.cs` | Lettura camera e ritaglio quadrato. |
+| `Assets/FossilAR/MVP/Scripts/OpenRouterPhotoClient.cs` | Invio HTTP e gestione della risposta. |
+| `Assets/FossilAR/MVP/Scripts/Editor/FossilMuseumSetup.cs` | Configurazione della scena e finestra di anteprima desktop. |
 
 Non rinominare gli attributi `name` nel file UXML senza aggiornare i riferimenti `Q(...)` e `Bind(...)` nel C#: collegano i pulsanti al codice. Per cambiare la scritta di un pulsante usa l'attributo `text`. Le domande effettivamente inviate sono definite anche nei corrispondenti `Bind` del presenter: aggiorna entrambi per cambiarne il significato.
 

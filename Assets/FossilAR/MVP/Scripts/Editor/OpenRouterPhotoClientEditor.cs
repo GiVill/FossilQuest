@@ -8,7 +8,7 @@ public sealed class OpenRouterPhotoClientEditor : Editor
     {
         DrawDefaultInspector();
         EditorGUILayout.Space();
-        EditorGUILayout.HelpBox("La chiave persistente si inserisce in ApiKeyInCode nel file OpenRouterPhotoClient.cs. Il campo sotto e una sostituzione temporanea facoltativa durante Play. La chiave nel codice viene inclusa nelle build: non pubblicare sorgenti o build che la contengono.", MessageType.Info);
+        EditorGUILayout.HelpBox("Configura la chiave locale in Assets/Resources/Local/OpenRouterCredentials.json, escluso dal repository. Il campo sotto vale solo durante Play. Nel prototipo la configurazione locale viene inclusa nelle build: conserva la build per uso privato. Guida: Docs/SetupOtherPC.md.", MessageType.Info);
         using (new EditorGUI.DisabledScope(!Application.isPlaying))
         {
             var client = (OpenRouterPhotoClient)target;

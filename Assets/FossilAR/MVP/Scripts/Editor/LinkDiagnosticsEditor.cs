@@ -22,12 +22,12 @@ namespace FossilRevive.Diagnostics
         }
 
         [MenuItem(Menu + "Record on Play")]
-        private static void Toggle() => EditorPrefs.SetBool(EnabledKey, !EditorPrefs.GetBool(EnabledKey, true));
+        private static void Toggle() => EditorPrefs.SetBool(EnabledKey, !EditorPrefs.GetBool(EnabledKey, false));
 
         [MenuItem(Menu + "Record on Play", true)]
         private static bool ToggleValidate()
         {
-            UnityEditor.Menu.SetChecked(Menu + "Record on Play", EditorPrefs.GetBool(EnabledKey, true));
+            UnityEditor.Menu.SetChecked(Menu + "Record on Play", EditorPrefs.GetBool(EnabledKey, false));
             return true;
         }
 
@@ -37,7 +37,7 @@ namespace FossilRevive.Diagnostics
             {
                 StopMonitor();
                 SessionState.SetString(FolderKey, "");
-                if (EditorPrefs.GetBool(EnabledKey, true)) StartMonitor();
+                if (EditorPrefs.GetBool(EnabledKey, false)) StartMonitor();
             }
             else if (state == PlayModeStateChange.EnteredPlayMode)
             {

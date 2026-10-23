@@ -7,11 +7,9 @@ using UnityEngine.Networking;
 
 public sealed class OpenRouterPhotoClient : MonoBehaviour
 {
-    // Incolla la chiave tra le virgolette. Solo prototipo locale:
-    // questa chiave sara presente nel sorgente e nelle build. Non pubblicarla.
-    private const string ApiKeyInCode = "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";
+    // Private prototype configuration lives in an ignored Resources asset.
 
-    // Optional temporary Inspector override; otherwise use the key above.
+    // Optional temporary Play Mode override; otherwise use the local configuration.
     [NonSerialized] public string ApiKey = "";
     private const string Model = "google/gemma-4-31b-it:free";
     private const string ApiUrl = "https://openrouter.ai/api/v1/chat/completions";
@@ -20,7 +18,26 @@ public sealed class OpenRouterPhotoClient : MonoBehaviour
     private UnityWebRequest activeRequest;
     public string LastDiagnostic { get; private set; } = "Nessun test eseguito.";
 
-    private string EffectiveApiKey => string.IsNullOrWhiteSpace(ApiKey) ? ApiKeyInCode : ApiKey;
+    [Serializable] private sealed class LocalCredentials { public string apiKey = ""; }
+    private string localApiKey;
+    private string EffectiveApiKey
+    {
+        get
+        {
+            if (!string.IsNullOrWhiteSpace(ApiKey)) return ApiKey;
+            if (localApiKey == null)
+            {
+                var file = Resources.Load<TextAsset>("Local/OpenRouterCredentials");
+                try { localApiKey = file == null ? "" : JsonUtility.FromJson<LocalCredentials>(file.text)?.apiKey ?? ""; }
+                catch (ArgumentException)
+                {
+                    localApiKey = "";
+                    Debug.LogWarning("OpenRouter: configurazione locale JSON non valida.", this);
+                }
+            }
+            return localApiKey;
+        }
+    }
     public bool HasApiKey => !string.IsNullOrWhiteSpace(EffectiveApiKey);
 
     public void Analyze(Texture2D photo, Action<string> completed, string question = null)
@@ -42,7 +59,7 @@ public sealed class OpenRouterPhotoClient : MonoBehaviour
     private void AnalyzeRequest(Texture2D photo, Action<string> completed, bool textOnly, string question = null)
     {
         if (IsBusy) return;
-        if (!HasApiKey) { completed("Inserisci la chiave in ApiKeyInCode nel file OpenRouterPhotoClient.cs."); return; }
+        if (!HasApiKey) { completed("Configura Assets/Resources/Local/OpenRouterCredentials.json (vedi Docs/SetupOtherPC.md)."); return; }
         if (!textOnly && !photo) { completed("Nessuna foto disponibile."); return; }
 
         try

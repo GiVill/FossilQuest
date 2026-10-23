@@ -1,0 +1,275 @@
+{
+  "removed_support_faces": {
+    "Triceratops_Scan_Object_4": 38,
+    "Triceratops_Scan_Object_5": 98
+  },
+  "clips": {},
+  "parts": [
+    {
+      "id": "Head",
+      "mesh": "Piece_Head",
+      "socket": "Socket_Head",
+      "triangles": 10288,
+      "position_blender": [
+        -0.2746983766555786,
+        -1.5241707563400269,
+        0.8087778687477112
+      ],
+      "dimensions_blender": [
+        1.5404610633850098,
+        1.6760913729667664,
+        1.2741337418556213
+      ],
+      "cut_cap_triangles": 0,
+      "total_triangles": 10288
+    },
+    {
+      "id": "Torso",
+      "mesh": "Piece_Torso",
+      "socket": "Socket_Torso",
+      "triangles": 19173,
+      "position_blender": [
+        0.33528491854667664,
+        -0.38176101446151733,
+        0.6815494894981384
+      ],
+      "dimensions_blender": [
+        1.4858276844024658,
+        1.7050134539604187,
+        0.9068857431411743
+      ],
+      "cut_cap_triangles": 13,
+      "total_triangles": 19186
+    },
+    {
+      "id": "Pelvis",
+      "mesh": "Piece_Pelvis",
+      "socket": "Socket_Pelvis",
+      "triangles": 7351,
+      "position_blender": [
+        0.6133363842964172,
+        0.7779006361961365,
+        0.7043931484222412
+      ],
+      "dimensions_blender": [
+        0.9949990510940552,
+        1.328372836112976,
+        0.9409662783145905
+      ],
+      "cut_cap_triangles": 315,
+      "total_triangles": 7666
+    },
+    {
+      "id": "Tail",
+      "mesh": "Piece_Tail",
+      "socket": "Socket_Tail",
+      "triangles": 6841,
+      "position_blender": [
+        0.3598204553127289,
+        1.5710967779159546,
+        0.5556896924972534
+      ],
+      "dimensions_blender": [
+        1.4186201095581055,
+        1.5779086351394653,
+        0.7188387215137482
+      ],
+      "cut_cap_triangles": 175,
+      "total_triangles": 7016
+    },
+    {
+      "id": "Foreleg_L",
+      "mesh": "Piece_Foreleg_L",
+      "socket": "Socket_Foreleg_L",
+      "triangles": 3746,
+      "position_blender": [
+        -0.24818769097328186,
+        -0.18110832571983337,
+        0.2967183589935303
+      ],
+      "dimensions_blender": [
+        1.7252964973449707,
+        0.8565894961357117,
+        0.32943668961524963
+      ],
+      "cut_cap_triangles": 0,
+      "total_triangles": 3746
+    },
+    {
+      "id": "Foreleg_R",
+      "mesh": "Piece_Foreleg_R",
+      "socket": "Socket_Foreleg_R",
+      "triangles": 3716,
+      "position_blender": [
+        -0.2541854977607727,
+        -0.17815519869327545,
+        0.6184449195861816
+      ],
+      "dimensions_blender": [
+        1.5043143033981323,
+        0.9082680344581604,
+        0.9722361862659454
+      ],
+      "cut_cap_triangles": 16,
+      "total_triangles": 3732
+    },
+    {
+      "id": "Hindleg_L",
+      "mesh": "Piece_Hindleg_L",
+      "socket": "Socket_Hindleg_L",
+      "triangles": 4681,
+      "position_blender": [
+        0.2898299992084503,
+        0.9789841175079346,
+        0.43278589844703674
+      ],
+      "dimensions_blender": [
+        1.0115538239479065,
+        1.7617738842964172,
+        0.4366118013858795
+      ],
+      "cut_cap_triangles": 35,
+      "total_triangles": 4716
+    },
+    {
+      "id": "Hindleg_R",
+      "mesh": "Piece_Hindleg_R",
+      "socket": "Socket_Hindleg_R",
+      "triangles": 4136,
+      "position_blender": [
+        0.06124502420425415,
+        0.8309555053710938,
+        0.7668814063072205
+      ],
+      "dimensions_blender": [
+        1.4619556069374084,
+        1.3002945184707642,
+        0.9884134232997894
+      ],
+      "cut_cap_triangles": 25,
+      "total_triangles": 4161
+    }
+  ],
+  "clean_high_triangles": 149834,
+  "final_triangles": 59932,
+  "final_vertices": 29301,
+  "assembly_pose": "RiseUp frame 1",
+  "gallery_scale": 0.8,
+  "base_top_m": 0.12,
+  "rig_offset_blender": [
+    -0.31044185161590576,
+    -0.018330931663513184,
+    0.7925436496734619
+  ],
+  "base_dimensions_m": [
+    2.7,
+    5.2,
+    0.12
+  ],
+  "base_footprint_min": [
+    -1.1108359098434448,
+    -2.3622164726257324
+  ],
+  "base_footprint_max": [
+    1.1108359098434448,
+    2.3622162342071533
+  ],
+  "ground_corrections": {
+    "RiseUp": {
+      "max_lift_m": 0.07382129335403442,
+      "frames": [
+        1,
+        219
+      ]
+    },
+    "Roar": {
+      "max_lift_m": 0.03384666347503662,
+      "frames": [
+        1,
+        391
+      ]
+    },
+    "Walk": {
+      "max_lift_m": 0.01261095905303955,
+      "frames": [
+        1,
+        150
+      ]
+    },
+    "RoarToWalk": {
+      "max_lift_m": 0.02978758716583252,
+      "frames": [
+        1,
+        173
+      ]
+    },
+    "Fall": {
+      "max_lift_m": 0.08318625593185425,
+      "frames": [
+        1,
+        345
+      ]
+    },
+    "IdleGround": {
+      "max_lift_m": 0.0,
+      "frames": [
+        1,
+        398
+      ]
+    }
+  },
+  "base_mesh_triangles": 16036,
+  "imprint_resolution": [
+    1064,
+    2048
+  ],
+  "base_imprint_type": "Soft weight-compressed sediment, real geometry; no painted bone silhouette",
+  "unity_assembly": "Use imported local transforms. Align all roots under one parent; no Blender-to-Unity coordinate copying.",
+  "exports": [
+    "Triceratops_Animated.fbx",
+    "Triceratops_Puzzle.fbx",
+    "Triceratops_AssemblyBase.fbx",
+    "Triceratops_AssemblyBase.glb"
+  ],
+  "puzzle_cap_triangles": 579,
+  "puzzle_total_triangles": 60511,
+  "base_cavity_depth_m": 0.027,
+  "base_cavity_floor_z_m": 0.093,
+  "base_cavity_nonmanifold_edges": 0,
+  "terrain_softening_radius_m": 0.13,
+  "terrain_texture_files": [
+    "AssemblyBase_TerrainColor.png",
+    "AssemblyBase_TerrainNormal.png"
+  ],
+  "terrain_texture_resolution": [
+    768,
+    1480
+  ],
+  "terrain_optimization_max_height_error_m": 0.00012806057929992676,
+  "detail_refinement": {
+    "date": "2026-10-22",
+    "max_surface_movement_m": 0.03265771829704812,
+    "pivot_and_socket_changes": false,
+    "material_slot_changes": false,
+    "corrected_joint_patches": [
+      {
+        "from": "Hindleg_L",
+        "to": "Pelvis",
+        "triangles": 50,
+        "weighted_vertices": 21
+      },
+      {
+        "from": "Hindleg_R",
+        "to": "Pelvis",
+        "triangles": 43,
+        "weighted_vertices": 24
+      },
+      {
+        "from": "Hindleg_L",
+        "to": "Pelvis",
+        "triangles": 200,
+        "weighted_vertices": 101
+      }
+    ]
+  }
+}
