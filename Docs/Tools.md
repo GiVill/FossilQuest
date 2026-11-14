@@ -14,8 +14,28 @@ In `Assets/Scripts/Editor/Excavation`, esclusi dalla build:
 | FossilConvexJob | Processo Python cancellabile |
 | FossilConvexApply | Salvataggio e collegamento dei collider al Grab |
 
-Conservati anche gli Editor MVP, il controllo della connessione OpenRouter e
-la diagnostica Link facoltativa. I validatori dedicati e Tools/Tests sono rimossi.
+Gli Editor IA sono in `Assets/Scripts/Editor/AI`, la preparazione del pannello in
+`Assets/Scripts/Editor/Analysis` e la diagnostica Link in
+`Assets/Scripts/Editor/Diagnostics`. Sono conservati il controllo della connessione
+al provider IA selezionato e la diagnostica Link facoltativa. I validatori dedicati e Tools/Tests sono rimossi.
+
+FossilMuseumSetup offre **Tools → FossilAR → Collega Canvas analisi** (anche
+**Prepara analisi fossili 3D**) per collegare un'istanza del nuovo prefab
+FossilAnalysisCanvas allo scanner e al rig della scena aperta. Con Undo, senza
+salvare automaticamente. Rimuove UIDocument/UIRenderer dal sistema precedente,
+mantiene manager e impostazioni IA e prepara l'EventSystem XR. Non modifica
+i prefab dei fossili. **Seleziona prefab Canvas analisi** crea il prefab se
+manca e lo seleziona; preserva le modifiche gia fatte a un prefab esistente.
+L'authoring avviene in Prefab Mode con i componenti uGUI; la vecchia finestra
+di anteprima UXML e stata rimossa. Guida: [Interfaccia Quest](Gameplay/Interfaccia-Quest.md).
+
+`Assets/Scripts/Editor/Locomotion/ComfortSetup.cs` aggiunge il comando manuale
+Tools → FossilAR → Configura locomozione comfort. Prepara i layer, gli override
+del rig e il prefab TeleportPoint; non piazza destinazioni e non parte da solo.
+Uso e limiti: [TeleportLocomotion.md](Gameplay/TeleportLocomotion.md).
+Il comando nello stesso file **Tools → FossilAR → Ripristina movimento libero**
+riabilita lo stick sinistro e corregge le maschere Grabbable con Undo. Non
+riabilita salto o world pulling e non elimina i punti di teletrasporto.
 
 ## Blender
 

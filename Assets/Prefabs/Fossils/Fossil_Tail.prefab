@@ -12,7 +12,8 @@ GameObject:
   - component: {fileID: 8656290214666836809}
   - component: {fileID: 4623356133265812469}
   - component: {fileID: 7765970901027142187}
-  m_Layer: 0
+  - component: {fileID: 3928701771218856362}
+  m_Layer: 10
   m_Name: Fossil_Tail
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -213,7 +214,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FossilAR.Excavation.FossilAssemblyPiece
   partId: 3
+  analysisProfile: {fileID: 11400000, guid: 7816a11e84034a78a362fca404fc540d, type: 2}
   assemblyPivot: {fileID: 3857090430652516105}
+--- !u!114 &3928701771218856362
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1748850124273449577}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1aa7802551b19f44b81b4dbbd6ecd21, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FossilAnalysisVisual
+  settings: {fileID: 11400000, guid: da32cd17bc1d8514ab307d53faed96d0, type: 2}
 --- !u!1 &3111410291075352403
 GameObject:
   m_ObjectHideFlags: 0
@@ -225,7 +240,7 @@ GameObject:
   - component: {fileID: 3857090430652516105}
   - component: {fileID: 6767278039474640756}
   - component: {fileID: 4260906102734597540}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Piece_Tail
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -322,7 +337,7 @@ GameObject:
   - component: {fileID: 1006862992944678986}
   - component: {fileID: 3579306446782258703}
   - component: {fileID: 1387268380819668228}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: COL_FossilConvex
   m_TagString: Untagged
   m_Icon: {fileID: 0}

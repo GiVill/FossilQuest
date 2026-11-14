@@ -17,7 +17,7 @@ GameObject:
   - component: {fileID: 4964804465152808018}
   - component: {fileID: 4281087511697427301}
   - component: {fileID: 1421611373149213794}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: COL_FossilConvex
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -226,7 +226,7 @@ GameObject:
   - component: {fileID: 6226194515047661167}
   - component: {fileID: 1962551716883314467}
   - component: {fileID: 1995177136379628503}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Piece_Foreleg_R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -317,7 +317,8 @@ GameObject:
   - component: {fileID: 7396624096788797404}
   - component: {fileID: 1227524945030220333}
   - component: {fileID: 7373847110914769108}
-  m_Layer: 0
+  - component: {fileID: 8093048738105673889}
+  m_Layer: 10
   m_Name: Fossil_Foreleg_R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -518,4 +519,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FossilAR.Excavation.FossilAssemblyPiece
   partId: 5
+  analysisProfile: {fileID: 11400000, guid: 4900a09ecd1c4734b46e97f0478c9b0e, type: 2}
   assemblyPivot: {fileID: 6226194515047661167}
+--- !u!114 &8093048738105673889
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7199938090572070666}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1aa7802551b19f44b81b4dbbd6ecd21, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FossilAnalysisVisual
+  settings: {fileID: 11400000, guid: da32cd17bc1d8514ab307d53faed96d0, type: 2}

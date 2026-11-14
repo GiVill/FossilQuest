@@ -1,0 +1,76 @@
+.museum-shell {
+    flex-grow: 1;
+    width: 100%;
+    height: 100%;
+    color: rgb(236, 242, 244); font-size: 24px;
+}
+.workspace { flex-direction: row; flex-grow: 1; padding: 12px; }
+.card {
+    background-color: rgb(20, 29, 34);
+    border-width: 1px; border-color: rgb(63, 80, 88); border-radius: 24px;
+    overflow: hidden; opacity: 1; translate: 0 0;
+    transition-property: opacity, translate;
+    transition-duration: 280ms; transition-timing-function: ease-out;
+}
+.entering .card { opacity: 0; translate: 0 16px; }
+.assistant-card { flex-grow: 1; min-width: 0; flex-basis: 0; margin-left: 20px; transition-delay: 65ms; }
+.specimen-card { width: 390px; flex-shrink: 0; }
+.card-header { flex-direction: row; align-items: center; padding: 24px 22px 18px; }
+.brand-mark {
+    width: 50px; height: 50px; border-radius: 15px; margin-right: 14px;
+    background-color: rgb(48, 60, 65); color: rgb(216, 199, 163);
+    font-size: 20px; -unity-font-style: bold; -unity-text-align: middle-center;
+}
+.header-copy { flex-grow: 1; }
+.eyebrow { font-size: 15px; letter-spacing: 2px; color: rgb(162, 183, 192); }
+.specimen-title { font-size: 23px; margin-top: 5px; white-space: normal; }
+.secondary { color: rgb(176, 193, 201); white-space: normal; }
+Button {
+    margin: 0; border-width: 1px; border-color: rgba(151, 180, 194, 0.25);
+    border-radius: 12px; color: rgb(232, 240, 244); font-size: 21px;
+    background-color: rgb(40, 52, 60); padding: 10px 14px;
+    transition-property: background-color, border-color, scale;
+    transition-duration: 120ms; transition-timing-function: ease-out;
+}
+Button:hover, Button:focus, Button.controller-hover { background-color: rgb(52, 74, 88); border-color: rgb(114, 191, 237); }
+Button:active { scale: 0.97 0.97; background-color: rgb(44, 95, 122); }
+Button:disabled { opacity: 0.45; }
+.specimen-stage { flex-grow: 1; min-height: 0; overflow: hidden; background-color: rgb(12, 20, 24); margin: 0 12px 12px; border-radius: 16px; }
+.specimen-image { position: absolute; top: 0; right: 0; bottom: 0; left: 0; -unity-background-scale-mode: scale-to-fit; }
+.model-hint { font-size: 16px; color: rgb(176, 193, 201); white-space: normal; margin: 0 18px 10px; }
+.model-controls { flex-direction: row; justify-content: space-between; margin: 0 12px 12px; }
+.model-controls Button { min-width: 52px; padding: 8px; font-size: 22px; }
+.analyze-button { margin: 0 12px 16px; background-color: rgb(35, 70, 95); }
+.assistant-header { flex-direction: row; align-items: center; padding: 22px 24px; border-bottom-width: 1px; border-bottom-color: rgba(161, 184, 196, 0.15); }
+.assistant-symbol { font-size: 34px; color: rgb(133, 203, 249); margin-right: 16px; width: 40px; -unity-text-align: middle-center; }
+.assistant-name { font-size: 30px; -unity-font-style: bold; }
+.subtitle { font-size: 18px; margin-top: 3px; }
+.quiet-button { font-size: 18px; background-color: rgba(0,0,0,0); }
+.conversation { flex-grow: 1; min-height: 0; padding: 18px 22px 8px; }
+.conversation-heading { margin-bottom: 18px; }
+.messages { flex-grow: 1; }
+.message {
+    max-width: 92%; align-self: flex-start; border-radius: 16px;
+    padding: 16px 18px; margin-bottom: 16px; background-color: rgb(42, 54, 60);
+    opacity: 1; translate: 0 0; transition-property: opacity, translate; transition-duration: 180ms;
+}
+.message.pending { opacity: 0; translate: 0 8px; }
+.message.user { align-self: flex-end; background-color: rgb(35, 70, 95); border-bottom-right-radius: 4px; }
+.message.assistant { border-top-left-radius: 4px; }
+.message-text { font-size: 23px; white-space: normal; }
+.message-role { font-size: 14px; color: rgb(149, 187, 206); margin-bottom: 7px; letter-spacing: 1px; }
+.thinking { flex-direction: row; align-items: center; height: 34px; margin: 0 24px 8px; font-size: 18px; }
+.thinking-dots { color: rgb(133, 203, 249); margin-right: 12px; width: 60px; }
+.suggestions { padding: 0 24px; flex-shrink: 0; min-width: 0; }
+.suggestion-scroll { height: 94px; margin-top: 10px; }
+.suggestion-row { flex-direction: row; flex-shrink: 0; padding-bottom: 6px; }
+.suggestion { width: 200px; flex-shrink: 0; margin-right: 10px; height: 66px; white-space: normal; font-size: 18px; }
+.controller-hints { color: rgb(142, 163, 175); font-size: 15px; padding: 14px 24px; white-space: normal; }
+.controller-pointer { position: absolute; width: 12px; height: 12px; border-radius: 6px; background-color: rgb(150, 220, 255); border-width: 2px; border-color: rgb(240, 250, 255); }
+.controller-pointer.on-button { background-color: rgb(255, 221, 155); border-color: rgb(255, 245, 216); }
+/* Keep native scrollbars consistent with the panel and override generic Button rules. */
+.unity-scroller__low-button, .unity-scroller__high-button { display: none; }
+.unity-scroller { background-color: rgb(20, 29, 34); }
+.unity-scroller .unity-base-slider__tracker { background-color: rgb(31, 44, 51); border-width: 0; border-radius: 4px; }
+.unity-scroller .unity-base-slider__dragger { background-color: rgb(91, 127, 145); border-width: 0; border-radius: 4px; min-width: 8px; min-height: 8px; }
+.hidden { display: none; }

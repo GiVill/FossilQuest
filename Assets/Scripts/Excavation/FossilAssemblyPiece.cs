@@ -12,17 +12,28 @@ namespace FossilAR.Excavation
     public sealed class FossilAssemblyPiece : MonoBehaviour
     {
         [SerializeField] FossilPartId partId;
+        [SerializeField] FossilAnalysisProfile analysisProfile;
         [Tooltip("Pivot del Piece_* importato, non il punto di presa della mano.")]
         [SerializeField] Transform assemblyPivot;
         static readonly List<FossilAssemblyPiece> activePieces=new List<FossilAssemblyPiece>();
         XRGrabInteractable grab;
         Rigidbody body;
-        bool listeners, held, hasBeenHeld, pendingRelease;
+        bool listeners, held, hasBeenHeld, pendingRelease, analysisHeld;
         float releasedAt;
         public FossilPartId PartId=>partId;
+        public FossilAnalysisProfile AnalysisProfile=>analysisProfile;
         public Transform AssemblyPivot=>assemblyPivot;
         public bool IsPlaced {get;private set;}
-        public bool IsHeld=>held || (grab!=null && grab.isSelected);
+        [System.NonSerialized] FossilDialogueSession dialogue;
+        public FossilDialogueSession Dialogue => dialogue ??= new FossilDialogueSession();
+        public bool IsAnalyzed => Dialogue.HasIntroduction;
+        public string AnalysisSummary => Dialogue.Introduction;
+        public bool IsHeld=>analysisHeld || held || (grab!=null && grab.isSelected);
+        public void SetAnalysisHeld(bool value)
+        {
+            if(analysisHeld==value)return;
+            analysisHeld=value;pendingRelease=false;
+        }
         public bool CanShowGuide=>!IsPlaced && isActiveAndEnabled && grab!=null && grab.enabled && IsHeld;
         internal static List<FossilAssemblyPiece> ActivePieces=>activePieces;
 

@@ -12,7 +12,8 @@ GameObject:
   - component: {fileID: 3818191072443083846}
   - component: {fileID: 1649480175204334495}
   - component: {fileID: 157601360792848145}
-  m_Layer: 0
+  - component: {fileID: 2798730588331604720}
+  m_Layer: 10
   m_Name: Fossil_Foreleg_L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -77,14 +78,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable
   m_InteractionManager: {fileID: 0}
   m_Colliders:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
   - {fileID: 3835675968824006527}
   - {fileID: 7329081335765349944}
   - {fileID: 2385972706593172730}
@@ -221,7 +214,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FossilAR.Excavation.FossilAssemblyPiece
   partId: 4
+  analysisProfile: {fileID: 11400000, guid: 54b5f802f5a84eb59c83a13eadc8c980, type: 2}
   assemblyPivot: {fileID: 4013534899717059408}
+--- !u!114 &2798730588331604720
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 768268992976350755}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1aa7802551b19f44b81b4dbbd6ecd21, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FossilAnalysisVisual
+  settings: {fileID: 11400000, guid: da32cd17bc1d8514ab307d53faed96d0, type: 2}
 --- !u!1 &3472714979921817148
 GameObject:
   m_ObjectHideFlags: 0
@@ -233,7 +240,7 @@ GameObject:
   - component: {fileID: 4013534899717059408}
   - component: {fileID: 4266723966543618179}
   - component: {fileID: 5543221505020759656}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Piece_Foreleg_L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -329,7 +336,7 @@ GameObject:
   - component: {fileID: 6354186382143073055}
   - component: {fileID: 4045500109998811876}
   - component: {fileID: 3430845744479604025}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: COL_FossilConvex
   m_TagString: Untagged
   m_Icon: {fileID: 0}

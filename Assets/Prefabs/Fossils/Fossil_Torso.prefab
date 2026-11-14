@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 5814218678861868246}
   - component: {fileID: 557235034143344392}
   - component: {fileID: 8713906332552754803}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Piece_Torso
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -102,7 +102,8 @@ GameObject:
   - component: {fileID: 1393787946274459890}
   - component: {fileID: 3972623880790740874}
   - component: {fileID: 1462655307568734149}
-  m_Layer: 0
+  - component: {fileID: 7820352613596334718}
+  m_Layer: 10
   m_Name: Fossil_Torso
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -167,14 +168,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable
   m_InteractionManager: {fileID: 0}
   m_Colliders:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 4244272385508739657}
+  - {fileID: 7834097277590755390}
+  - {fileID: 1816642258032377391}
+  - {fileID: 1658058117520676580}
+  - {fileID: 2219976152475250620}
+  - {fileID: 8789322100219476684}
+  - {fileID: 698547029270802327}
+  - {fileID: 4924596984848869505}
   m_InteractionLayers:
     m_Bits: 1
   m_DistanceCalculationMode: 1
@@ -303,7 +304,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FossilAR.Excavation.FossilAssemblyPiece
   partId: 1
+  analysisProfile: {fileID: 11400000, guid: e3f63bd558f64fdbab3682b7e993f379, type: 2}
   assemblyPivot: {fileID: 5814218678861868246}
+--- !u!114 &7820352613596334718
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5916441981962117368}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1aa7802551b19f44b81b4dbbd6ecd21, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FossilAnalysisVisual
+  settings: {fileID: 11400000, guid: da32cd17bc1d8514ab307d53faed96d0, type: 2}
 --- !u!1 &9198199048707909047
 GameObject:
   m_ObjectHideFlags: 0
@@ -321,7 +336,7 @@ GameObject:
   - component: {fileID: 8789322100219476684}
   - component: {fileID: 698547029270802327}
   - component: {fileID: 4924596984848869505}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: COL_FossilConvex
   m_TagString: Untagged
   m_Icon: {fileID: 0}

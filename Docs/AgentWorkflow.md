@@ -15,3 +15,21 @@ Git is manual-only in this project, at the user's explicit request.
 - Do not delete `.git-manual`; it contains history, branches and LFS objects.
 
 Blender and Unity files remain in their normal project locations.
+
+## Organization
+
+- Read `Docs/ProjectStatus.md` before changing gameplay or model assets and
+  `Docs/Tools.md` before running a development utility.
+- Keep Unity C# code under `Assets/Scripts`, grouped by responsibility. Editor
+  tools belong under `Assets/Scripts/Editor`; external Python/PowerShell tools
+  belong under `Tools` and must not be imported into Assets.
+- Keep UI under `Assets/UI`, configuration assets under `Assets/Settings`, and
+  runtime assets in their corresponding Models, Prefabs, Materials and other
+  existing folders. SDK-specific Resources/XR locations remain intact.
+- Move each Unity asset or folder together with its `.meta`. Preserve GUIDs,
+  assembly boundaries, namespaces and model transforms; update literal paths
+  used by tools and documentation.
+- Keep guides in Docs, with AGENTS.md as the root entry point. Consult
+  `Docs/ProjectStructure.md` for the current layout.
+- Do not retain temporary probes, validators, backups or obsolete prototypes.
+  Never force deletion of files held open by the active Unity Editor.
