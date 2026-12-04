@@ -250,6 +250,7 @@ namespace FossilAR.Editor
             if (!comfort) comfort = Undo.AddComponent<ComfortRig>(origin.gameObject);
             Undo.RecordObject(comfort, "Dissolvenza comfort");
             Set(comfort, "origin", origin); Set(comfort, "teleportation", teleport); Set(comfort, "body", body);
+            Set(comfort, "teleportEnabled", true);
             Set(comfort, "fadeMaterial", fade);
             Set(comfort, "headObstacles", Physics.DefaultRaycastLayers & ~((1 << walkable) | (1 << target) | (1 << objects)));
             Dirty(comfort);

@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 24e37be66f3e66b4bbaf0bff85a3e282, type: 3}
+  m_Name: Cue_Triceratops_Idle
+  m_EditorClassIdentifier: Assembly-CSharp::FossilAR.Audio.SoundCue
+  clips:
+  - {fileID: 8300000, guid: a5caa26e9a263794db4e903fc9833228, type: 3}
+  - {fileID: 8300000, guid: 21aaea2d9a30c5a43a32e20b770831e5, type: 3}
+  - {fileID: 8300000, guid: d622e41bbf72d6c4d9402af97b9be00f, type: 3}
+  outputGroup: {fileID: -6091265925642647190, guid: a1d5be3d4388ebc46bbd326de6b0a759, type: 2}
+  volume: 0.42
+  volumeVariance: 0.05
+  pitch: 1
+  pitchVariance: 0.06
+  cooldown: 1
+  spatialBlend: 1
+  spatialize: 1
+  minDistance: 1.2
+  maxDistance: 12
+  rolloffMode: 0
+  dopplerLevel: 0
+  priority: 128

@@ -4,7 +4,7 @@ using Newtonsoft.Json.Linq;
 using UnityEngine;
 
 // Configuration shared by the manager, transports and future settings UI.
-// Only non-sensitive defaults are serialized. API keys remain session-only.
+// Only non-sensitive defaults are serialized with the Unity component.
 [Serializable]
 public sealed class AISettings
 {
@@ -37,6 +37,7 @@ public sealed class AISettings
     [NonSerialized] string groqKey;
     [NonSerialized] string localGoogleKey;
     [NonSerialized] string localGroqKey;
+    [NonSerialized] string localAzureSpeechKey;
 
     public string BuildSystemPrompt(string fossilContext) =>
         (string.IsNullOrWhiteSpace(systemPrompt) ? DefaultSystemPrompt : systemPrompt.Trim()) +
@@ -75,6 +76,14 @@ public sealed class AISettings
         }
     }
 
+    public string GetAzureSpeechKey()
+    {
+        string environment = Environment.GetEnvironmentVariable("AZURE_SPEECH_KEY");
+        return string.IsNullOrWhiteSpace(environment)
+            ? localAzureSpeechKey ??= LoadLocalKey("Local/GroqCredentials", "azureSpeechKey")
+            : environment.Trim();
+    }
+
     public string GetApiKey(AIProvider value)
     {
         string session = GetSessionApiKey(value);
@@ -96,12 +105,12 @@ public sealed class AISettings
 
     // Compatibility with private prototype Quest builds. Resources are bundled
     // in the APK; replace this source before distributing an application key.
-    static string LoadLocalKey(string resource)
+    static string LoadLocalKey(string resource, string field = "apiKey")
     {
         var file = Resources.Load<TextAsset>(resource);
         try
         {
-            var key = file == null ? null : JObject.Parse(file.text)["apiKey"];
+            var key = file == null ? null : JObject.Parse(file.text)[field];
             return key?.Type == JTokenType.String ? key.Value<string>().Trim() : "";
         }
         catch (JsonException) { return ""; }

@@ -9,7 +9,7 @@ namespace FossilAR.Excavation
 
     [DisallowMultipleComponent]
     [RequireComponent(typeof(Rigidbody),typeof(XRGrabInteractable))]
-    public sealed class FossilAssemblyPiece : MonoBehaviour
+    public sealed class FossilAssemblyPiece : MonoBehaviour, IFossilAnalysisTarget
     {
         [SerializeField] FossilPartId partId;
         [SerializeField] FossilAnalysisProfile analysisProfile;
@@ -21,6 +21,9 @@ namespace FossilAR.Excavation
         bool listeners, held, hasBeenHeld, pendingRelease, analysisHeld;
         float releasedAt;
         public FossilPartId PartId=>partId;
+        public XRGrabInteractable Grab=>grab;
+        public bool IsAvailableForAnalysis=>this && isActiveAndEnabled && !IsPlaced && grab && grab.isActiveAndEnabled;
+        public string AnalysisDisplayName=>GetDisplayName(partId);
         public FossilAnalysisProfile AnalysisProfile=>analysisProfile;
         public Transform AssemblyPivot=>assemblyPivot;
         public bool IsPlaced {get;private set;}
@@ -34,8 +37,16 @@ namespace FossilAR.Excavation
             if(analysisHeld==value)return;
             analysisHeld=value;pendingRelease=false;
         }
-        public bool CanShowGuide=>!IsPlaced && isActiveAndEnabled && grab!=null && grab.enabled && IsHeld;
         internal static List<FossilAssemblyPiece> ActivePieces=>activePieces;
+
+        internal static string GetDisplayName(FossilPartId part) => part switch
+        {
+            FossilPartId.Head => "Cranio", FossilPartId.Torso => "Torace",
+            FossilPartId.Pelvis => "Bacino", FossilPartId.Tail => "Coda",
+            FossilPartId.Foreleg_L => "Zampa anteriore sinistra", FossilPartId.Foreleg_R => "Zampa anteriore destra",
+            FossilPartId.Hindleg_L => "Zampa posteriore sinistra", FossilPartId.Hindleg_R => "Zampa posteriore destra",
+            _ => "Reperto"
+        };
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ClearRegistry()=>activePieces.Clear();

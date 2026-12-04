@@ -13,6 +13,7 @@
 - [TriceratopsGameplay](Gameplay/TriceratopsGameplay.md): montaggio, incastri, guida e premio.
 - [TeleportLocomotion](Gameplay/TeleportLocomotion.md): teletrasporto predisposto e movimento libero corrente.
 - [Interfaccia Quest](Gameplay/Interfaccia-Quest.md): analisi testuale, viewer 3D e chat IA.
+- [UIStyleGuide](Gameplay/UIStyleGuide.md): design system, palette calda, tipografia, ergonomia VR e regole per pannelli e HUD Hint.
 
 ## Sorgenti e ambiente
 

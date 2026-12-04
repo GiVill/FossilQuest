@@ -226,6 +226,7 @@ namespace FossilAR.Excavation
                 if (fossilColliders[i] != null) fossilColliders[i].enabled = colliderEnabled[i];
             body.useGravity = originalGravity; body.isKinematic = originalKinematic;
             body.detectCollisions = originalDetectCollisions;
+            ExcavationDropRecovery.Protect(body, currentGrab, parkUntilGrabbed: false);
             State = DigState.ReadyToCollect;
             currentGrab.enabled = true;
             onFossilReady.Invoke();

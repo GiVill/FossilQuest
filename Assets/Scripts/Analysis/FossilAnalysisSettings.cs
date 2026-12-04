@@ -13,14 +13,14 @@ public sealed class FossilAnalysisSettings : ScriptableObject
     [Range(256, 1024)] public int previewResolution = 768;
     [Header("Suggerimento vicino alla mano")]
     public TMP_FontAsset hintFont;
-    public string analyseHint = "Premi A per analizzare";
-    public string reviewedHint = "Premi A per rivedere l'analisi";
+    public string analyseHint = "Analizza reperto";
+    public string reviewedHint = "Rivedi analisi";
     [Tooltip("Offset in metri rispetto al controller, orientato come la testa.")]
     public Vector3 hintOffset = new Vector3(0, .13f, .06f);
-    public Vector2 hintSize = new Vector2(.36f, .065f);
+    public Vector2 hintSize = new Vector2(.27f, .056f);
     [Range(14, 36)] public float hintFontSize = 24;
-    public Color hintTextColor = new Color(.85f, .97f, 1);
-    public Color hintBackground = new Color(.035f, .065f, .08f, .94f);
+    public Color hintTextColor = new Color(.961f, .925f, .878f, 1);
+    public Color hintBackground = new Color(.114f, .086f, .071f, .95f);
     [Header("Trasferimento nel pannello")]
     [Min(.1f)] public float transferDuration = .75f;
     [Tooltip("Altezza dell'arco in metri. Il modello si muove, la camera resta ferma.")]

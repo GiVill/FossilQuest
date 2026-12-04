@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.XR.Interaction.Toolkit.Locomotion;
 using UnityEngine.XR.Interaction.Toolkit.Locomotion.Teleportation;
+using UnityEngine.XR.Interaction.Toolkit.Samples.StarterAssets;
 
 namespace FossilAR.Locomotion
 {
@@ -11,6 +12,7 @@ namespace FossilAR.Locomotion
     {
         [SerializeField] XROrigin origin;
         [SerializeField] TeleportationProvider teleportation;
+        [SerializeField] bool teleportEnabled = true;
         [SerializeField] CharacterController body;
         [SerializeField] Material fadeMaterial;
         [Tooltip("Only static obstacles: exclude the floor, held objects and teleport markers.")]
@@ -31,6 +33,10 @@ namespace FossilAR.Locomotion
             if (!origin) origin = GetComponent<XROrigin>();
             if (!body) body = GetComponent<CharacterController>();
             if (!teleportation) teleportation = GetComponentInChildren<TeleportationProvider>(true);
+            if (origin)
+                foreach (var controller in origin.GetComponentsInChildren<ControllerInputActionManager>(true))
+                    controller.teleportEnabled = teleportEnabled;
+            if (!teleportEnabled && teleportation) teleportation.enabled = false;
             if (!origin || !origin.Camera || !fadeMaterial)
             {
                 Debug.LogError("ComfortRig: assegna XR Origin, Camera e materiale della dissolvenza.", this);

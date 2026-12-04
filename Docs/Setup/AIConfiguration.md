@@ -5,7 +5,7 @@
 `LLMManager.Settings` espone un oggetto `AISettings` serializzabile con provider,
 modello Google, modello Groq, thinking, budget Google e System Prompt generale. I trasporti leggono
 questo oggetto senza copie proprie. Il budget Groq resta 512 token, come prima.
-Museum conserva provider e modello precedenti (`gemma-4-31b-it` normalizzato).
+Museum usa Groq con `qwen/qwen3.8-27b`.
 
 Esempio per la futura UI, sul thread Unity e a richiesta conclusa:
 
@@ -58,6 +58,26 @@ La domanda è consumata solo dopo una risposta riuscita, poi resta disabilitata.
 Alla riapertura si legge tutto lo storico e si riprende dalle domande rimaste.
 **Analizza modello** non rigenera introduzioni già riuscite. Per confrontare
 configurazioni su una conversazione nuova occorre una nuova partita.
+
+## Domande vocali nel museo
+
+Nella schermata di analisi, dopo l'introduzione del reperto, tieni premuto **A**
+sul controller destro e rilascialo per inviare la domanda. In Play Mode puoi
+usare anche **V**. Sul Quest consenti l'accesso al microfono al primo utilizzo.
+Un messaggio può durare fino a 20 secondi. Chiudere il pannello interrompe la
+registrazione, l'elaborazione o la riproduzione.
+
+In `Assets/Resources/Local/GroqCredentials.json`, lascia la chiave Groq in
+`apiKey` e inserisci la chiave di **Azure Speech** in `azureSpeechKey`.
+In Editor puoi usare anche la variabile `AZURE_SPEECH_KEY`, che ha precedenza.
+La risorsa Azure deve essere in **France Central** (`francecentral`).
+
+Groq trascrive in italiano con Whisper Large v3 Turbo. Il modello già
+selezionato in Unity risponde usando la scheda e la cronologia del reperto.
+Domanda e risposta vengono mostrate nella chat. Azure legge la risposta con
+**Isabella** (`it-IT-IsabellaNeural`). Le domande vocali sono aggiuntive
+rispetto ai tre approfondimenti. Se Azure non è configurato o non risponde,
+la risposta rimane disponibile in chat.
 
 ## Come salvare quando arriverà la UI
 

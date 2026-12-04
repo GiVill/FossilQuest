@@ -10,8 +10,6 @@ using UnityEngine.UIElements;
 using UnityEngine.XR.Interaction.Toolkit.Attachment;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
 using UnityEngine.XR.Interaction.Toolkit.Interactors.Casters;
-using UnityEngine.XR.Interaction.Toolkit.Locomotion;
-using UnityEngine.XR.Interaction.Toolkit.Locomotion.Gravity;
 using UnityEngine.XR.Interaction.Toolkit.UI;
 
 /// <summary>Explicit, undoable hookup of a placed Canvas to the existing analysis system.</summary>
@@ -59,23 +57,37 @@ public static class FossilMuseumSetup
         preview.rightController = caster ? caster.castOrigin : right.transform;
         preview.distance = 1.5f; preview.panelScale = 1;
         preview.attachments = origin.GetComponentsInChildren<InteractionAttachController>(true);
-        // XRI's input mediators and ray visuals must stay enabled for native Canvas hover, click and scrolling.
-        preview.suspendWhileOpen = origin.GetComponentsInChildren<LocomotionProvider>(true).Where(p => !(p is GravityProvider)).Cast<Behaviour>().ToArray();
         view.canvas.worldCamera = origin.Camera;
-        var system = systems.Length == 1 ? systems[0] : null;
-        if (!system)
-        {
-            var eventGo = new GameObject("XR UI EventSystem", typeof(EventSystem)); SceneManager.MoveGameObjectToScene(eventGo, scene);
-            Undo.RegisterCreatedObjectUndo(eventGo, "Crea EventSystem XR"); system = eventGo.GetComponent<EventSystem>();
-        }
-        var module = system.GetComponent<XRUIInputModule>() ?? Undo.AddComponent<XRUIInputModule>(system.gameObject);
-        Undo.RecordObject(module, "Configura input Canvas XR");
-        foreach (var other in system.GetComponents<BaseInputModule>()) if (other != module) { Undo.RecordObject(other, "Disabilita input UI duplicato"); other.enabled = false; }
-        module.enabled = true; module.enableXRInput = true; module.enableMouseInput = true;
-        module.enableTouchInput = module.enableGamepadInput = module.enableJoystickInput = false;
+        var module = ConfigureXRUI(scene, systems.SingleOrDefault());
         preview.Recenter();
         foreach (var item in new UnityEngine.Object[] { preview, scanner, view, view.canvas, view.transform, go.transform, module })
         { EditorUtility.SetDirty(item); PrefabUtility.RecordPrefabInstancePropertyModifications(item); }
         EditorSceneManager.MarkSceneDirty(scene); Undo.CollapseUndoOperations(group);
+    }
+
+    internal static XRUIInputModule ConfigureXRUI(Scene scene, EventSystem system)
+    {
+        if (!system)
+        {
+            var eventGo = new GameObject("XR UI EventSystem", typeof(EventSystem));
+            SceneManager.MoveGameObjectToScene(eventGo, scene);
+            Undo.RegisterCreatedObjectUndo(eventGo, "Crea EventSystem XR");
+            system = eventGo.GetComponent<EventSystem>();
+        }
+        var module = system.GetComponent<XRUIInputModule>() ?? Undo.AddComponent<XRUIInputModule>(system.gameObject);
+        Undo.RecordObject(module, "Configura input Canvas XR");
+        foreach (var other in system.GetComponents<BaseInputModule>())
+        {
+            if (other == module || !other.enabled) continue;
+            Undo.RecordObject(other, "Disabilita input UI duplicato");
+            other.enabled = false;
+            PrefabUtility.RecordPrefabInstancePropertyModifications(other);
+        }
+        module.enabled = true;
+        module.enableXRInput = true;
+        module.enableMouseInput = true;
+        module.enableTouchInput = module.enableGamepadInput = module.enableJoystickInput = false;
+        PrefabUtility.RecordPrefabInstancePropertyModifications(module);
+        return module;
     }
 }

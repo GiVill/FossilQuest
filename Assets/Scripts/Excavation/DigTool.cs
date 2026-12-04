@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.XR;
 using UnityEngine.XR.Interaction.Toolkit;
@@ -9,7 +10,10 @@ namespace FossilAR.Excavation
     [DisallowMultipleComponent, RequireComponent(typeof(XRGrabInteractable))]
     public sealed class DigTool : MonoBehaviour
     {
+        public event Action<Vector3, RockStrikeOutcome> Struck;
+
         [SerializeField] DigSite digSite;
+        [SerializeField] StratifiedDigSite stratifiedSite;
         [SerializeField] Transform toolTip;
         [Tooltip("Press Grip to equip; release the button and press Grip again to drop. Applies only while this tool is held.")]
         [SerializeField] bool toggleEquip = true;
@@ -34,6 +38,9 @@ namespace FossilAR.Excavation
         void Awake()
         {
             grab = GetComponent<XRGrabInteractable>();
+            ExcavationDropRecovery.IgnoreGrabbableCollisions(gameObject);
+            ExcavationDropRecovery.Protect(GetComponent<Rigidbody>(), grab, parkUntilGrabbed: false,
+                stratifiedSite ? stratifiedSite.RecoveryFloors : null);
         }
         void OnEnable()
         {
@@ -78,17 +85,38 @@ namespace FossilAR.Excavation
         void LateUpdate()
         {
             if (!toggleEquip && equipSession != null) ReleaseEquipSession();
-            if (toolTip == null || digSite == null || grab == null) return;
+            if (toolTip == null || (digSite == null && stratifiedSite == null) || grab == null) return;
             Vector3 current = toolTip.position;
             if (!hasPrevious) { previous = current; hasPrevious = true; return; }
             Vector3 delta = current - previous;
             tracker.Motion = motion; tracker.MinimumSpeed = minimumSpeed;
             tracker.StrokeDistance = strokeDistance; tracker.LiftToRearm = liftToRearm;
             tracker.Cooldown = cooldown; tracker.MaximumSampleDistance = maximumSampleDistance;
-            if (tracker.Sample(delta.magnitude, -delta.y, Time.deltaTime,
-                    grab.isSelected && digSite.CanDig && Time.time >= miningAllowedAt && HeldByInputHand(),
-                    digSite.IntersectsStroke(previous, current), Time.time))
-                if (digSite.TryDigStroke(previous, current)) PulseStroke();
+            bool held = grab.isSelected && Time.time >= miningAllowedAt && HeldByInputHand();
+            if (stratifiedSite)
+            {
+                BreakableExcavationRock rock = null;
+                Vector3 hitPoint = current;
+                bool hasRock = held && delta.sqrMagnitude <= maximumSampleDistance * maximumSampleDistance &&
+                    stratifiedSite.TryFindRockOnStroke(previous, current, transform, out rock, out hitPoint);
+                if (tracker.Sample(delta.magnitude, -delta.y, Time.deltaTime, held, true, Time.time,
+                        contact: hasRock))
+                {
+                    var outcome = rock != null ? rock.Strike(hitPoint) : RockStrikeOutcome.None;
+                    if (outcome != RockStrikeOutcome.None)
+                    {
+                        PulseStroke();
+                        Struck?.Invoke(hitPoint, outcome);
+                    }
+                }
+            }
+            else if (tracker.Sample(delta.magnitude, -delta.y, Time.deltaTime, held && digSite.CanDig,
+                         digSite.IntersectsStroke(previous, current), Time.time) &&
+                     digSite.TryDigStroke(previous, current))
+            {
+                PulseStroke();
+                Struck?.Invoke(current, RockStrikeOutcome.Hit);
+            }
             previous = current;
         }
 

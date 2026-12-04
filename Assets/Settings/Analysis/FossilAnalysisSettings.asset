@@ -15,13 +15,13 @@ MonoBehaviour:
   hologramMaterial: {fileID: 2100000, guid: 4235f008d5bf7c84aafa94a0b6d359b0, type: 2}
   previewResolution: 768
   hintFont: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  analyseHint: Premi A per analizzare
-  reviewedHint: Premi A per rivedere l'analisi
+  analyseHint: Analizza reperto
+  reviewedHint: Rivedi analisi
   hintOffset: {x: 0, y: 0.13, z: 0.06}
-  hintSize: {x: 0.36, y: 0.065}
+  hintSize: {x: 0.27, y: 0.056}
   hintFontSize: 24
-  hintTextColor: {r: 0.85, g: 0.97, b: 1, a: 1}
-  hintBackground: {r: 0.035, g: 0.065, b: 0.08, a: 0.94}
+  hintTextColor: {r: 0.961, g: 0.925, b: 0.878, a: 1}
+  hintBackground: {r: 0.114, g: 0.086, b: 0.071, a: 0.95}
   transferDuration: 0.75
   transferArc: 0.1
   transferEase:

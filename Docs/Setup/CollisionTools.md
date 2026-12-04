@@ -14,7 +14,8 @@ Python 3.10 a 64 bit. Dalla radice del progetto:
 ```
 
 Lo script installa le versioni di requirements.txt in Tools/Collision/.venv
-(CoACD 1.0.14 e NumPy 1.26.4), senza Git né installazioni globali.
+(CoACD, NumPy e fast-simplification), senza Git né installazioni globali.
+Rieseguire il comando per aggiornare una precedente installazione del tool.
 Non trasferire la .venv: ricrearla e, se necessario, scegliere il nuovo python.exe
 nelle opzioni della finestra. Python serve solo per generare nuovi collider;
 le mesh già applicate sono pronte e non richiedono dipendenze nella build Quest.
@@ -26,6 +27,13 @@ controllare l'anteprima soprattutto su corna e cavità. Meno volumi e vertici
 semplificano la collisione ma possono perdere precisione. La soglia CoACD non
 è una garanzia di errore massimo. Copertura e sporgenza sono stime su campioni.
 Usare il minimo sufficiente e misurare le prestazioni nel visore.
+
+Oltre 200.000 triangoli o 500.000 vertici il tool usa una copia temporanea
+della mesh, semplificata per CoACD. La qualità Rapida, Standard e Dettagliata
+punta rispettivamente a 15.000, 30.000 e 60.000 triangoli sulla copia.
+La finestra mostra i conteggi prima e dopo la preparazione. La copertura usa
+campioni del modello sorgente e la sporgenza è stimata sulla copia.
+Il limite d'ingresso è di tre milioni di triangoli o vertici per reperto.
 
 I collider applicati sono convessi e accompagnano il Rigidbody del reperto.
 La geometria visibile e le impostazioni di importazione rimangono intatte.

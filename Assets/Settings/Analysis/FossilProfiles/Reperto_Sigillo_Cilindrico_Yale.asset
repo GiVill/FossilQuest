@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f56ec8ce2c2340b1a368f85e4fd80217, type: 3}
+  m_Name: Reperto_Sigillo_Cilindrico_Yale
+  m_EditorClassIdentifier: Assembly-CSharp::FossilAR.Excavation.FossilAnalysisProfile
+  # Yale Peabody Museum, YPM BC.036944 (NCBS 00047) — https://sketchfab.com/3d-models/ypm-bc036944-ncbs-00047-b0b8bb0166eb429790d097837a40205b
+  prompt: |-
+    Il modello riproduce YPM BC.036944 (NCBS 00047), un sigillo cilindrico in marmo della collezione babilonese dello Yale Peabody Museum. Il museo lo attribuisce al periodo protodinastico III della Mesopotamia. La scheda descrive motivi tra cui un leone che attacca una gazzella, un uomo-scorpione e una divinità che rema su un’imbarcazione.
+
+    Spiega il funzionamento con un gesto semplice: facendo rotolare il cilindro sull’argilla umida, le incisioni lasciano una scena continua in rilievo. Per guidare l’osservazione, suggerisci di ruotare il modello per seguire i motivi lungo l’intera superficie. Come curiosità, spiega che sigilli di questo tipo potevano contrassegnare documenti o chiusure di contenitori.
+
+    Tieni separati i motivi descritti dal museo e le interpretazioni simboliche. Evita di assegnare il sigillo a una persona, di dare un nome alla divinità o di inventare un’iscrizione.

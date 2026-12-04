@@ -8,10 +8,12 @@ namespace FossilAR.Excavation
     // One reusable emitter per site; no per-hit GameObjects or debris colliders.
     public sealed class DigSoilParticles : IDisposable
     {
+        internal const float SpillGravity = .92f;
+
         readonly ParticleSystem particles;
         readonly Mesh grainMesh;
 
-        public DigSoilParticles(Transform owner, Material material)
+        public DigSoilParticles(Transform owner, Material material, LayerMask landingSurfaces = default)
         {
             var effect = new GameObject("Dig_SoilParticles");
             effect.transform.SetParent(owner, false);
@@ -33,6 +35,19 @@ namespace FossilAR.Excavation
             main.startRotation3D = true;
             main.startRotationX = main.startRotationY = main.startRotationZ =
                 new ParticleSystem.MinMaxCurve(0, Mathf.PI * 2);
+            if (landingSurfaces.value != 0)
+            {
+                main.gravityModifier = SpillGravity;
+                var collision = particles.collision;
+                collision.enabled = true;
+                collision.type = ParticleSystemCollisionType.World;
+                collision.collidesWith = landingSurfaces;
+                collision.bounce = .13f;
+                collision.dampen = .72f;
+                collision.lifetimeLoss = .38f;
+                collision.radiusScale = .65f;
+            }
+
             var emission = particles.emission; emission.enabled = false;
             var shape = particles.shape; shape.enabled = false;
             var size = particles.sizeOverLifetime;
@@ -61,6 +76,48 @@ namespace FossilAR.Excavation
                 var emit = new ParticleSystem.EmitParams {
                     position = point + normal * .025f + sideways * .035f,
                     velocity = normal * UnityEngine.Random.Range(.6f, 1f) + sideways * .3f
+                };
+                particles.Emit(emit, 1);
+            }
+        }
+
+        internal void EmitBurst(Vector3 point, Vector3 normal, Color color, int count, float speedScale = 1f)
+        {
+            if (particles == null || count <= 0) return;
+            if (!particles.isPlaying) particles.Play();
+            normal = normal.sqrMagnitude > .0001f ? normal.normalized : Vector3.up;
+            int clamped = Mathf.Clamp(count, 1, 24);
+            for (int i = 0; i < clamped; i++)
+            {
+                var sideways = Vector3.ProjectOnPlane(UnityEngine.Random.insideUnitSphere, normal);
+                var tint = Color.Lerp(color * .78f, color * 1.18f, UnityEngine.Random.value);
+                tint.a = 1;
+                var emit = new ParticleSystem.EmitParams
+                {
+                    position = point + normal * .02f + sideways * .045f,
+                    velocity = (normal * UnityEngine.Random.Range(.45f, .95f) + sideways * .38f) * speedScale,
+                    startLifetime = UnityEngine.Random.Range(.26f, .48f),
+                    startSize = UnityEngine.Random.Range(.01f, .028f),
+                    startColor = tint
+                };
+                particles.Emit(emit, 1);
+            }
+        }
+
+        internal void EmitSpill(Vector3 lip, Vector3 velocity, Color color)
+        {
+            if (!particles.isPlaying) particles.Play();
+            for (int i = 0; i < 28; i++)
+            {
+                var tint = Color.Lerp(color * .75f, color * 1.2f, UnityEngine.Random.value);
+                tint.a = 1;
+                var emit = new ParticleSystem.EmitParams
+                {
+                    position = lip + UnityEngine.Random.insideUnitSphere * .035f,
+                    velocity = velocity * UnityEngine.Random.Range(.65f, 1.3f) + UnityEngine.Random.insideUnitSphere * .22f,
+                    startLifetime = UnityEngine.Random.Range(.55f, .92f),
+                    startSize = UnityEngine.Random.Range(.008f, .036f),
+                    startColor = tint
                 };
                 particles.Emit(emit, 1);
             }

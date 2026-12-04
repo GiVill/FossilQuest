@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f56ec8ce2c2340b1a368f85e4fd80217, type: 3}
+  m_Name: Reperto_Felce_PRI_42681
+  m_EditorClassIdentifier: "Assembly-CSharp::FossilAR.Excavation.FossilAnalysisProfile
+    # Digital Atlas of Ancient Life, Crenulopteris acadica PRI 42681, parte e controparte
+    \u2014 https://www.digitalatlasofancientlife.org/vc/plantae/ferns/"
+  prompt: "|- Il modello presenta la parte e la controparte del fossile PRI 42681,
+    due superfici complementari dello stesso esemplare di Crenulopteris acadica.
+    Conservano una pinna della fronda composta, cio\xE8 una porzione della fronda
+    a sua volta suddivisa in pinnule. L\u2019originale proviene dal Pennsylvaniano,
+    la parte superiore del Carbonifero, della contea di Kankakee, Illinois."
+  useCustomPreviewRotation: 1
+  previewEulerRotation: {x: -87.7, y: 124.7, z: -112.1}
+  previewZoom: 1

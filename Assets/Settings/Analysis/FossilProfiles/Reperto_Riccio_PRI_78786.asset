@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f56ec8ce2c2340b1a368f85e4fd80217, type: 3}
+  m_Name: Reperto_Riccio_PRI_78786
+  m_EditorClassIdentifier: "Assembly-CSharp::FossilAR.Excavation.FossilAnalysisProfile
+    # Digital Atlas of Ancient Life, Clypeaster cortesei PRI 78786 \u2014 https://www.digitalatlasofancientlife.org/vc/echinodermata/echinoidea/"
+  prompt: "|- Il modello riproduce Clypeaster cortesei, PRI 78786, un riccio di mare
+    fossile del Miocene italiano. Quello che si conserva \xE8 il guscio rigido di
+    piastre calcaree. Questo tipo di riccio viveva sul fondale marino."
+  useCustomPreviewRotation: 1
+  previewEulerRotation: {x: -37.6, y: 97.7, z: 78.4}
+  previewZoom: 1

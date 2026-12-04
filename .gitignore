@@ -119,3 +119,7 @@ __pycache__/
 # Prototype API credentials: local only, never include in a commit.
 /Assets/Resources/Local/
 /Assets/Resources/Local.meta
+
+# Unity crash recovery backup scenes: local only, never include in a commit.
+/Assets/_Recovery/
+/Assets/_Recovery.meta

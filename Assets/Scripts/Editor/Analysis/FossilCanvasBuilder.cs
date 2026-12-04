@@ -10,9 +10,9 @@ public static class FossilCanvasBuilder
 {
     public const string PrefabPath = "Assets/Prefabs/UI/FossilAnalysisCanvas.prefab";
     static TMP_FontAsset font;
-    static readonly Color Ink = new Color(.91f, .95f, .96f);
-    static readonly Color Muted = new Color(.63f, .74f, .78f);
-    static readonly Color Accent = new Color(.81f, .68f, .43f);
+    internal static readonly Color Ink = new Color(.91f, .95f, .96f);
+    internal static readonly Color Muted = new Color(.63f, .74f, .78f);
+    internal static readonly Color Accent = new Color(.81f, .68f, .43f);
     [MenuItem("Tools/FossilAR/Seleziona prefab Canvas analisi")]
     public static void SelectPrefab() { Selection.activeObject = EnsurePrefab(); EditorGUIUtility.PingObject(Selection.activeObject); }
     public static GameObject EnsurePrefab()
@@ -20,8 +20,6 @@ public static class FossilCanvasBuilder
         var existing = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath);
         if (existing) return existing;
         Directory.CreateDirectory("Assets/Prefabs/UI"); AssetDatabase.Refresh();
-        font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset");
-        if (!font) throw new System.InvalidOperationException("Font TMP del progetto mancante.");
         var root = new GameObject("FossilAnalysisCanvas", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(CanvasGroup), typeof(TrackedDeviceGraphicRaycaster), typeof(FossilMuseumView));
         try
         {
@@ -77,23 +75,25 @@ public static class FossilCanvasBuilder
         }
         finally { Object.DestroyImmediate(root); }
     }
-    static RectTransform Rect(string name, Transform parent, float x, float y, float width, float height)
+    internal static RectTransform Rect(string name, Transform parent, float x, float y, float width, float height)
     {
         var rect = new GameObject(name, typeof(RectTransform)).GetComponent<RectTransform>(); rect.gameObject.layer = 5;
         rect.SetParent(parent, false); rect.anchorMin = rect.anchorMax = new Vector2(0, 1); rect.pivot = new Vector2(0, 1);
         rect.anchoredPosition = new Vector2(x, -y); rect.sizeDelta = new Vector2(width, height); return rect;
     }
-    static RectTransform Panel(string name, Transform parent, float x, float y, float width, float height, Color color)
+    internal static RectTransform Panel(string name, Transform parent, float x, float y, float width, float height, Color color)
     { var rect = Rect(name, parent, x, y, width, height); var image = rect.gameObject.AddComponent<Image>(); image.color = color; image.raycastTarget = false; return rect; }
-    static TMP_Text Text(string name, Transform parent, string text, float x, float y, float width, float height, float size, Color color)
+    internal static TMP_Text Text(string name, Transform parent, string text, float x, float y, float width, float height, float size, Color color)
     {
+        if (!font) font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset");
+        if (!font) throw new System.InvalidOperationException("Font TMP del progetto mancante.");
         var rect = Rect(name, parent, x, y, width, height); var label = rect.gameObject.AddComponent<TextMeshProUGUI>();
         label.font = font; label.fontSize = size; label.text = text; label.color = color; label.richText = false;
         label.enableAutoSizing = false; label.textWrappingMode = TextWrappingModes.Normal;
         label.overflowMode = TextOverflowModes.Overflow; label.raycastTarget = false; label.extraPadding = true;
         return label;
     }
-    static Button Button(string name, Transform parent, string title, float x, float y, float width, float height, float size)
+    internal static Button Button(string name, Transform parent, string title, float x, float y, float width, float height, float size)
     {
         var rect = Panel(name, parent, x, y, width, height, Color.white); var image = rect.GetComponent<Image>(); image.raycastTarget = true;
         var button = rect.gameObject.AddComponent<Button>(); button.targetGraphic = image;

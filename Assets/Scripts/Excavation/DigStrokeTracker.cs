@@ -23,7 +23,8 @@ namespace FossilAR.Excavation
             lastStroke = float.NegativeInfinity;
         }
 
-        public bool Sample(float movement, float downward, float deltaTime, bool held, bool intersectsZone, float now)
+        public bool Sample(float movement, float downward, float deltaTime, bool held, bool intersectsZone, float now,
+            bool contact = true)
         {
             if (!held) { Reset(); return false; }
             if (!wasHeld) { wasHeld = true; return false; }
@@ -42,7 +43,7 @@ namespace FossilAR.Excavation
                 distance = downward > 0 ? distance + downward : 0;
             else
                 distance += movement;
-            if (distance < StrokeDistance) return false;
+            if (distance < StrokeDistance || !contact) return false;
             distance = lift = 0;
             needsLift = Motion == DigMotion.DownwardStrike;
             lastStroke = now;

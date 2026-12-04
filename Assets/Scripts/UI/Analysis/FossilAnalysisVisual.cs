@@ -1,23 +1,21 @@
 using System.Collections.Generic;
-using FossilAR.Excavation;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 /// <summary>Non-destructive overlay. The original materials and collision geometry stay intact.</summary>
-[DisallowMultipleComponent, RequireComponent(typeof(FossilAssemblyPiece))]
+[DisallowMultipleComponent, RequireComponent(typeof(XRGrabInteractable))]
 public sealed class FossilAnalysisVisual : MonoBehaviour
 {
     public FossilAnalysisSettings settings;
     public const string OverlayName = "AnalysisHologram_Runtime";
     readonly List<MeshRenderer> overlays = new List<MeshRenderer>();
     readonly List<MeshRenderer> overlaySources = new List<MeshRenderer>();
-    FossilAssemblyPiece piece;
-    XRGrabInteractable grab;
+    IFossilAnalysisTarget target;
     public MeshRenderer[] SourceRenderers { get; private set; }
     void Awake()
     {
-        piece = GetComponent<FossilAssemblyPiece>(); grab = GetComponent<XRGrabInteractable>();
+        target = GetComponent<IFossilAnalysisTarget>();
         SourceRenderers = GetComponentsInChildren<MeshRenderer>(true);
         if (!settings || !settings.hologramMaterial) return;
         foreach (var renderer in SourceRenderers)
@@ -39,7 +37,7 @@ public sealed class FossilAnalysisVisual : MonoBehaviour
     }
     void LateUpdate()
     {
-        bool show = piece && !piece.IsAnalyzed && !piece.IsPlaced && grab && grab.enabled;
+        bool show = target?.IsAvailableForAnalysis == true && !target.Dialogue.HasIntroduction;
         for (int i = 0; i < overlays.Count; i++)
             if (overlays[i]) overlays[i].enabled = show && overlaySources[i] && overlaySources[i].enabled;
     }

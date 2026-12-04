@@ -1,0 +1,403 @@
+{
+  "versione": 1,
+  "uso": "Dopo il deposito del reperto, mescolare le tre opzioni e istanziarle nei punti labelSpawns. Confrontare idRispostaCorretta sul deposito della tessera nel labelSocket.",
+  "percorsi": "Relativi a Assets/Models/02_Museo.",
+  "postazioni": [
+    {
+      "id": "PRI_70598",
+      "banco": "Banco_Spirali",
+      "quizAnchor": "QuizAnchor_PRI_70598",
+      "specimenSocket": "SpecimenSocket_PRI_70598",
+      "labelSocket": "LabelSocket_PRI_70598",
+      "labelChoices": "LabelChoices_PRI_70598",
+      "labelSpawns": [
+        "LabelSpawn_PRI_70598_01",
+        "LabelSpawn_PRI_70598_02",
+        "LabelSpawn_PRI_70598_03"
+      ],
+      "idRispostaCorretta": "PRI_70598",
+      "mescolaOpzioni": true,
+      "opzioni": [
+        {
+          "id": "PRI_70598",
+          "titolo": "Ammonite",
+          "sottotitolo": "Perisphinctes sp.",
+          "glb": "Targhette/LabelCard_PRI_70598.glb"
+        },
+        {
+          "id": "Nautilo",
+          "titolo": "Nautilo",
+          "sottotitolo": "Nautilus sp.",
+          "glb": "Targhette/LabelCard_Nautilo.glb"
+        },
+        {
+          "id": "Chiocciola_marina",
+          "titolo": "Chiocciola marina",
+          "sottotitolo": "Naticarius sp.",
+          "glb": "Targhette/LabelCard_Chiocciola_marina.glb"
+        }
+      ],
+      "modelloEsposizione": "Reperti_Esposizione/Reperto_Esposizione_PRI_70598.glb"
+    },
+    {
+      "id": "PRI_70754",
+      "banco": "Banco_Spirali",
+      "quizAnchor": "QuizAnchor_PRI_70754",
+      "specimenSocket": "SpecimenSocket_PRI_70754",
+      "labelSocket": "LabelSocket_PRI_70754",
+      "labelChoices": "LabelChoices_PRI_70754",
+      "labelSpawns": [
+        "LabelSpawn_PRI_70754_01",
+        "LabelSpawn_PRI_70754_02",
+        "LabelSpawn_PRI_70754_03"
+      ],
+      "idRispostaCorretta": "PRI_70754",
+      "mescolaOpzioni": true,
+      "opzioni": [
+        {
+          "id": "PRI_70754",
+          "titolo": "Trilobite",
+          "sottotitolo": "Flexicalymene meeki",
+          "glb": "Targhette/LabelCard_PRI_70754.glb"
+        },
+        {
+          "id": "Isopode_marino",
+          "titolo": "Isopode marino",
+          "sottotitolo": "Bathynomus sp.",
+          "glb": "Targhette/LabelCard_Isopode_marino.glb"
+        },
+        {
+          "id": "Chitone",
+          "titolo": "Chitone",
+          "sottotitolo": "Chiton sp.",
+          "glb": "Targhette/LabelCard_Chitone.glb"
+        }
+      ],
+      "modelloEsposizione": "Reperti_Esposizione/Reperto_Esposizione_PRI_70754.glb"
+    },
+    {
+      "id": "PRI_76916",
+      "banco": "Banco_Simmetrie",
+      "quizAnchor": "QuizAnchor_PRI_76916",
+      "specimenSocket": "SpecimenSocket_PRI_76916",
+      "labelSocket": "LabelSocket_PRI_76916",
+      "labelChoices": "LabelChoices_PRI_76916",
+      "labelSpawns": [
+        "LabelSpawn_PRI_76916_01",
+        "LabelSpawn_PRI_76916_02",
+        "LabelSpawn_PRI_76916_03"
+      ],
+      "idRispostaCorretta": "PRI_76916",
+      "mescolaOpzioni": true,
+      "opzioni": [
+        {
+          "id": "PRI_76916",
+          "titolo": "Brachiopode",
+          "sottotitolo": "Leptaena rhomboidalis",
+          "glb": "Targhette/LabelCard_PRI_76916.glb"
+        },
+        {
+          "id": "Capasanta",
+          "titolo": "Capasanta",
+          "sottotitolo": "Pecten sp.",
+          "glb": "Targhette/LabelCard_Capasanta.glb"
+        },
+        {
+          "id": "Vongola",
+          "titolo": "Vongola",
+          "sottotitolo": "Venus sp.",
+          "glb": "Targhette/LabelCard_Vongola.glb"
+        }
+      ],
+      "modelloEsposizione": "Reperti_Esposizione/Reperto_Esposizione_PRI_76916.glb"
+    },
+    {
+      "id": "PRI_78786",
+      "banco": "Banco_Simmetrie",
+      "quizAnchor": "QuizAnchor_PRI_78786",
+      "specimenSocket": "SpecimenSocket_PRI_78786",
+      "labelSocket": "LabelSocket_PRI_78786",
+      "labelChoices": "LabelChoices_PRI_78786",
+      "labelSpawns": [
+        "LabelSpawn_PRI_78786_01",
+        "LabelSpawn_PRI_78786_02",
+        "LabelSpawn_PRI_78786_03"
+      ],
+      "idRispostaCorretta": "PRI_78786",
+      "mescolaOpzioni": true,
+      "opzioni": [
+        {
+          "id": "PRI_78786",
+          "titolo": "Riccio di mare",
+          "sottotitolo": "Clypeaster cortesei",
+          "glb": "Targhette/LabelCard_PRI_78786.glb"
+        },
+        {
+          "id": "Stella_marina",
+          "titolo": "Stella marina",
+          "sottotitolo": "Astropecten sp.",
+          "glb": "Targhette/LabelCard_Stella_marina.glb"
+        },
+        {
+          "id": "Corallo_a_disco",
+          "titolo": "Corallo a disco",
+          "sottotitolo": "Fungia sp.",
+          "glb": "Targhette/LabelCard_Corallo_a_disco.glb"
+        }
+      ],
+      "modelloEsposizione": "Reperti_Esposizione/Reperto_Esposizione_PRI_78786.glb"
+    },
+    {
+      "id": "PRI_42681",
+      "banco": "Banco_DentiFronde",
+      "quizAnchor": "QuizAnchor_PRI_42681",
+      "specimenSocket": "SpecimenSocket_PRI_42681",
+      "labelSocket": "LabelSocket_PRI_42681",
+      "labelChoices": "LabelChoices_PRI_42681",
+      "labelSpawns": [
+        "LabelSpawn_PRI_42681_01",
+        "LabelSpawn_PRI_42681_02",
+        "LabelSpawn_PRI_42681_03"
+      ],
+      "idRispostaCorretta": "PRI_42681",
+      "mescolaOpzioni": true,
+      "opzioni": [
+        {
+          "id": "PRI_42681",
+          "titolo": "Felce fossile",
+          "sottotitolo": "Crenulopteris acadica",
+          "glb": "Targhette/LabelCard_PRI_42681.glb"
+        },
+        {
+          "id": "Ramo_di_conifera",
+          "titolo": "Ramo di conifera",
+          "sottotitolo": "Walchia sp.",
+          "glb": "Targhette/LabelCard_Ramo_di_conifera.glb"
+        },
+        {
+          "id": "Foglie_di_calamite",
+          "titolo": "Foglie di calamite",
+          "sottotitolo": "Annularia sp.",
+          "glb": "Targhette/LabelCard_Foglie_di_calamite.glb"
+        }
+      ],
+      "modelloEsposizione": "Reperti_Esposizione/Reperto_Esposizione_PRI_42681.glb"
+    },
+    {
+      "id": "PRI_55188",
+      "banco": "Banco_DentiFronde",
+      "quizAnchor": "QuizAnchor_PRI_55188",
+      "specimenSocket": "SpecimenSocket_PRI_55188",
+      "labelSocket": "LabelSocket_PRI_55188",
+      "labelChoices": "LabelChoices_PRI_55188",
+      "labelSpawns": [
+        "LabelSpawn_PRI_55188_01",
+        "LabelSpawn_PRI_55188_02",
+        "LabelSpawn_PRI_55188_03"
+      ],
+      "idRispostaCorretta": "PRI_55188",
+      "mescolaOpzioni": true,
+      "opzioni": [
+        {
+          "id": "PRI_55188",
+          "titolo": "Dente di megalodonte",
+          "sottotitolo": "Carcharocles megalodon",
+          "glb": "Targhette/LabelCard_PRI_55188.glb"
+        },
+        {
+          "id": "Dente_di_squalo_bianco",
+          "titolo": "Dente di squalo bianco",
+          "sottotitolo": "Carcharodon carcharias",
+          "glb": "Targhette/LabelCard_Dente_di_squalo_bianco.glb"
+        },
+        {
+          "id": "Dente_di_mako",
+          "titolo": "Dente di mako",
+          "sottotitolo": "Isurus oxyrinchus",
+          "glb": "Targhette/LabelCard_Dente_di_mako.glb"
+        }
+      ],
+      "modelloEsposizione": "Reperti_Esposizione/Reperto_Esposizione_PRI_55188.glb"
+    },
+    {
+      "id": "Futuro_A",
+      "banco": "Banco_Futuri",
+      "quizAnchor": "QuizAnchor_Futuro_A",
+      "specimenSocket": "SpecimenSocket_Futuro_A",
+      "labelSocket": "LabelSocket_Futuro_A",
+      "labelChoices": "LabelChoices_Futuro_A",
+      "labelSpawns": [
+        "LabelSpawn_Futuro_A_01",
+        "LabelSpawn_Futuro_A_02",
+        "LabelSpawn_Futuro_A_03"
+      ],
+      "idRispostaCorretta": "Futuro_A",
+      "mescolaOpzioni": true,
+      "opzioni": [
+        {
+          "id": "Futuro_A",
+          "titolo": "Denario romano",
+          "sottotitolo": "Lupa e gemelli",
+          "glb": "Targhette/LabelCard_Futuro_A.glb"
+        },
+        {
+          "id": "Denario_di_Cesare",
+          "titolo": "Denario di Cesare",
+          "sottotitolo": "Elefante",
+          "glb": "Targhette/LabelCard_Denario_di_Cesare.glb"
+        },
+        {
+          "id": "Denario_dei_Dioscuri",
+          "titolo": "Denario dei Dioscuri",
+          "sottotitolo": "Due cavalieri",
+          "glb": "Targhette/LabelCard_Denario_dei_Dioscuri.glb"
+        }
+      ],
+      "modelloEsposizione": "Reperti_Esposizione/Reperto_Esposizione_Futuro_A.glb"
+    },
+    {
+      "id": "Futuro_B",
+      "banco": "Banco_Futuri",
+      "quizAnchor": "QuizAnchor_Futuro_B",
+      "specimenSocket": "SpecimenSocket_Futuro_B",
+      "labelSocket": "LabelSocket_Futuro_B",
+      "labelChoices": "LabelChoices_Futuro_B",
+      "labelSpawns": [
+        "LabelSpawn_Futuro_B_01",
+        "LabelSpawn_Futuro_B_02",
+        "LabelSpawn_Futuro_B_03"
+      ],
+      "idRispostaCorretta": "Futuro_B",
+      "mescolaOpzioni": true,
+      "opzioni": [
+        {
+          "id": "Futuro_B",
+          "titolo": "Tetradramma di Siracusa",
+          "sottotitolo": "Aretusa e delfini",
+          "glb": "Targhette/LabelCard_Futuro_B.glb"
+        },
+        {
+          "id": "Tetradramma_di_Atene",
+          "titolo": "Tetradramma di Atene",
+          "sottotitolo": "Atena e civetta",
+          "glb": "Targhette/LabelCard_Tetradramma_di_Atene.glb"
+        },
+        {
+          "id": "Statere_di_Corinto",
+          "titolo": "Statere di Corinto",
+          "sottotitolo": "Atena e Pegaso",
+          "glb": "Targhette/LabelCard_Statere_di_Corinto.glb"
+        }
+      ],
+      "modelloEsposizione": "Reperti_Esposizione/Reperto_Esposizione_Futuro_B.glb"
+    },
+    {
+      "id": "Kylix",
+      "banco": "Banco_Ceramiche",
+      "quizAnchor": "QuizAnchor_Kylix",
+      "specimenSocket": "SpecimenSocket_Kylix",
+      "labelSocket": "LabelSocket_Kylix",
+      "labelChoices": "LabelChoices_Kylix",
+      "labelSpawns": [
+        "LabelSpawn_Kylix_01",
+        "LabelSpawn_Kylix_02",
+        "LabelSpawn_Kylix_03"
+      ],
+      "idRispostaCorretta": "Kylix",
+      "mescolaOpzioni": true,
+      "opzioni": [
+        {
+          "id": "Kylix",
+          "titolo": "Kylix",
+          "sottotitolo": "Coppa bassa da vino",
+          "glb": "Targhette/LabelCard_Kylix.glb"
+        },
+        {
+          "id": "Skyphos",
+          "titolo": "Skyphos",
+          "sottotitolo": "Coppa profonda",
+          "glb": "Targhette/LabelCard_Skyphos.glb"
+        },
+        {
+          "id": "Kantharos",
+          "titolo": "Kantharos",
+          "sottotitolo": "Coppa ad anse alte",
+          "glb": "Targhette/LabelCard_Kantharos.glb"
+        }
+      ],
+      "modelloEsposizione": "Reperti_Esposizione/Reperto_Esposizione_Kylix.glb"
+    },
+    {
+      "id": "Lekythos_MET",
+      "banco": "Banco_Ceramiche",
+      "quizAnchor": "QuizAnchor_Lekythos_MET",
+      "specimenSocket": "SpecimenSocket_Lekythos_MET",
+      "labelSocket": "LabelSocket_Lekythos_MET",
+      "labelChoices": "LabelChoices_Lekythos_MET",
+      "labelSpawns": [
+        "LabelSpawn_Lekythos_MET_01",
+        "LabelSpawn_Lekythos_MET_02",
+        "LabelSpawn_Lekythos_MET_03"
+      ],
+      "idRispostaCorretta": "Lekythos_MET",
+      "mescolaOpzioni": true,
+      "opzioni": [
+        {
+          "id": "Lekythos_MET",
+          "titolo": "Lekythos",
+          "sottotitolo": "Flacone da olio",
+          "glb": "Targhette/LabelCard_Lekythos_MET.glb"
+        },
+        {
+          "id": "Alabastron",
+          "titolo": "Alabastron",
+          "sottotitolo": "Flacone da profumo",
+          "glb": "Targhette/LabelCard_Alabastron.glb"
+        },
+        {
+          "id": "Vaso_aryballisque",
+          "titolo": "Epichysis",
+          "sottotitolo": "Brocchetta da olio",
+          "glb": "Targhette/LabelCard_Vaso_aryballisque.glb"
+        }
+      ],
+      "modelloEsposizione": "Reperti_Esposizione/Reperto_Esposizione_Lekythos_MET.glb"
+    },
+    {
+      "id": "Vaso_aryballisque",
+      "banco": "Banco_Ceramiche",
+      "quizAnchor": "QuizAnchor_Vaso_aryballisque",
+      "specimenSocket": "SpecimenSocket_Vaso_aryballisque",
+      "labelSocket": "LabelSocket_Vaso_aryballisque",
+      "labelChoices": "LabelChoices_Vaso_aryballisque",
+      "labelSpawns": [
+        "LabelSpawn_Vaso_aryballisque_01",
+        "LabelSpawn_Vaso_aryballisque_02",
+        "LabelSpawn_Vaso_aryballisque_03"
+      ],
+      "idRispostaCorretta": "Vaso_aryballisque",
+      "mescolaOpzioni": true,
+      "opzioni": [
+        {
+          "id": "Vaso_aryballisque",
+          "titolo": "Epichysis",
+          "sottotitolo": "Brocchetta da olio",
+          "glb": "Targhette/LabelCard_Vaso_aryballisque.glb"
+        },
+        {
+          "id": "Oinochoe",
+          "titolo": "Oinochoe",
+          "sottotitolo": "Brocca da vino",
+          "glb": "Targhette/LabelCard_Oinochoe.glb"
+        },
+        {
+          "id": "Aryballos",
+          "titolo": "Aryballos",
+          "sottotitolo": "Vasetto globulare",
+          "glb": "Targhette/LabelCard_Aryballos.glb"
+        }
+      ],
+      "modelloEsposizione": "Reperti_Esposizione/Reperto_Esposizione_Vaso_aryballisque.glb"
+    }
+  ]
+}

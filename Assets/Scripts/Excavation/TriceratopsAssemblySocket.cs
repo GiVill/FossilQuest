@@ -11,7 +11,6 @@ namespace FossilAR.Excavation
         [SerializeField] Transform assembledModel;
         [SerializeField] Material guideMaterial;
         [SerializeField,Min(.05f)] float snapDistance=.35f;
-        [SerializeField,Min(.05f)] float guideDistance=.8f;
         Renderer[] visuals;
         Material[][] materials;
         ShadowCastingMode[] shadows;
@@ -38,8 +37,6 @@ namespace FossilAR.Excavation
             return Matches(piece) && anchor!=null && piece.AssemblyPivot!=null &&
                    (piece.AssemblyPivot.position-anchor.position).sqrMagnitude<=radius*radius;
         }
-        public bool WantsGuide(FossilAssemblyPiece piece)=>!IsFilled && guideMaterial!=null && piece!=null &&
-            piece.CanShowGuide && InRange(piece,guideDistance);
         public bool CanAccept(FossilAssemblyPiece piece,float now)=>!IsFilled && assembledModel!=null &&
             InRange(piece,snapDistance) && piece.CanDock(now);
         public bool TryPlace(FossilAssemblyPiece piece,float now)
@@ -49,7 +46,10 @@ namespace FossilAR.Excavation
             IsFilled=true;piece.CommitPlacement(transform);SetVisualState(2);return true;
         }
         public void ShowGuide(bool show)
-        {Initialize();SetVisualState(IsFilled?2:(show?1:0));}
+        {
+            Initialize();
+            SetVisualState(IsFilled ? 2 : (show && guideMaterial != null ? 1 : 0));
+        }
         public void HideForReward() {Initialize();SetVisualState(0);}
         void SetVisualState(int state)
         {

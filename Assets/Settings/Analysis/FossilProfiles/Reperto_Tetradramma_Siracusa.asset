@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f56ec8ce2c2340b1a368f85e4fd80217, type: 3}
+  m_Name: Reperto_Tetradramma_Siracusa
+  m_EditorClassIdentifier: "Assembly-CSharp::FossilAR.Excavation.FossilAnalysisProfile
+    # Frank McMains, scansione e identificazione dell\u2019esemplare \u2014 https://sketchfab.com/3d-models/silver-tetradrachm-of-syracuse-second-democracy-5cdb432e9f91474592b2ad23641a5aba"
+  prompt: "|- Il modello riproduce un tetradramma d\u2019argento coniato a Siracusa
+    in Sicilia durante la Seconda Democrazia. La scheda del modello data l\u2019esemplare
+    a circa il 440\u2013430 a.C. Una faccia mostra una quadriga, cio\xE8 un carro
+    a quattro cavalli, con Nike che incorona l\u2019auriga e una creatura marina,
+    il ketos, sotto la scena. L\u2019altra mostra la ninfa Aretusa circondata da
+    quattro delfini."
+  useCustomPreviewRotation: 1
+  previewEulerRotation: {x: -50, y: -79.7, z: -98.2}
+  previewZoom: 1

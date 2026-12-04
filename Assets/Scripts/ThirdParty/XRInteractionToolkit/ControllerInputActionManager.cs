@@ -100,6 +100,8 @@ namespace UnityEngine.XR.Interaction.Toolkit.Samples.StarterAssets
         [Tooltip("Event fired when the active ray interactor changes between interaction and teleport.")]
         UnityEvent<IXRRayProvider> m_RayInteractorChanged;
 
+        public bool teleportEnabled { get; set; } = true;
+
         public bool smoothMotionEnabled
         {
             get => m_SmoothMotionEnabled;
@@ -249,6 +251,9 @@ namespace UnityEngine.XR.Interaction.Toolkit.Samples.StarterAssets
 
         void OnStartTeleport(InputAction.CallbackContext context)
         {
+            if (!teleportEnabled)
+                return;
+
             m_PostponedDeactivateTeleport = false;
 
             if (m_TeleportInteractor != null)
@@ -265,6 +270,9 @@ namespace UnityEngine.XR.Interaction.Toolkit.Samples.StarterAssets
 
         void OnCancelTeleport(InputAction.CallbackContext context)
         {
+            if (!teleportEnabled)
+                return;
+
             // Do not deactivate the teleport interactor in this callback.
             // We delay turning off the teleport interactor in this callback so that
             // the teleport interactor has a chance to complete the teleport if needed.
@@ -282,6 +290,9 @@ namespace UnityEngine.XR.Interaction.Toolkit.Samples.StarterAssets
 
         void OnStartLocomotion(InputAction.CallbackContext context)
         {
+            if (!teleportEnabled && context.action == GetInputAction(m_TeleportMode))
+                return;
+
             m_LocomotionUsers.Add(context.action);
         }
 
@@ -459,8 +470,9 @@ namespace UnityEngine.XR.Interaction.Toolkit.Samples.StarterAssets
         {
             // Disable/enable Teleport and Turn when Move is enabled/disabled.
             SetEnabled(m_Move, m_SmoothMotionEnabled);
-            SetEnabled(m_TeleportMode, !m_SmoothMotionEnabled);
-            SetEnabled(m_TeleportModeCancel, !m_SmoothMotionEnabled);
+            bool canTeleport = teleportEnabled && !m_SmoothMotionEnabled;
+            SetEnabled(m_TeleportMode, canTeleport);
+            SetEnabled(m_TeleportModeCancel, canTeleport);
 
             // Disable ability to turn when using continuous movement
             SetEnabled(m_Turn, !m_SmoothMotionEnabled && m_SmoothTurnEnabled);

@@ -60,8 +60,7 @@ public sealed class LLMManager : MonoBehaviour
         if (string.IsNullOrWhiteSpace(fossilPrompt)) { completed?.Invoke("Configura il prompt del profilo del fossile."); return; }
         string systemPrompt = Settings.BuildSystemPrompt(fossilPrompt);
         string userQuestion = string.IsNullOrWhiteSpace(question) ? "Descrivi il reperto selezionato." : question;
-        // History is supplied by the fossil, never shared between specimens or
-        // truncated on panel close. At most four successful exchanges per fossil.
+        // History belongs to the fossil and is kept when its panel closes.
         var messages = new List<OllamaMessage>((history?.Count ?? 0) + 2) { new OllamaMessage("system", systemPrompt) };
         if (history != null) messages.AddRange(history);
         messages.Add(new OllamaMessage("user", userQuestion));

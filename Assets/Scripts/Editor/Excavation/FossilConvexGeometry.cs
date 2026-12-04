@@ -20,6 +20,8 @@ namespace FossilAR.Editor
         public Vector3[] vertices;
         public int[] indices;
         public FossilConvexSettings settings;
+
+        public bool UsesDenseInput => vertices.Length > 500_000 || indices.Length / 3 > 200_000;
     }
     [Serializable] public sealed class FossilConvexPart { public Vector3[] vertices; public int[] indices; }
     [Serializable] public sealed class FossilConvexResult
@@ -27,12 +29,15 @@ namespace FossilAR.Editor
         public string schema, status, error, inputHash, backendVersion;
         public FossilConvexPart[] parts;
         public FossilConvexSettings settings;
-        public int sourceVertices, sourceTriangles, totalVertices, totalTriangles;
+        public int sourceVertices, sourceTriangles, workingTriangles, totalVertices, totalTriangles;
         public float coveragePercent, estimatedMissMeters, estimatedExcessMeters, elapsedSeconds;
     }
 
     public static class FossilConvexGeometry
     {
+        // Keep the capture bounded even when the worker will simplify it.
+        const int MaxSourceElements = 3_000_000;
+
         public static void ValidateTarget(GameObject root)
         {
             if(root==null || EditorUtility.IsPersistent(root) || !root.scene.IsValid() || Application.isPlaying)
@@ -76,7 +81,8 @@ namespace FossilAR.Editor
             using(var array=MeshUtility.AcquireReadOnlyMeshData(mesh))
             {
                 var data=array[0]; int offset=vertices.Count;
-                if(offset+data.vertexCount>500000) throw new InvalidOperationException("Troppi vertici: seleziona un singolo fossile.");
+                if(data.vertexCount > MaxSourceElements - offset)
+                    throw new InvalidOperationException("Il modello supera il limite di 3 milioni di vertici per la generazione dei collider.");
                 using(var points=new NativeArray<Vector3>(data.vertexCount,Allocator.Temp))
                 {
                     data.GetVertices(points);
@@ -92,7 +98,8 @@ namespace FossilAR.Editor
                 {
                     var descriptor=data.GetSubMesh(sub);
                     if(descriptor.topology!=MeshTopology.Triangles) continue;
-                    if(indices.Count+descriptor.indexCount>600000) throw new InvalidOperationException("Oltre 200.000 triangoli: scegli un singolo pezzo.");
+                    if(descriptor.indexCount > MaxSourceElements * 3 - indices.Count)
+                        throw new InvalidOperationException("Il modello supera il limite di 3 milioni di triangoli per la generazione dei collider.");
                     using(var faces=new NativeArray<int>(descriptor.indexCount,Allocator.Temp))
                     {
                         data.GetIndices(faces,sub,true);

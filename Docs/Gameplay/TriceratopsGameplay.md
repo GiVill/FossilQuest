@@ -36,12 +36,12 @@ allineata; non viene eliminata per nascondere eventuali errori.
 
 ## Comportamento nel visore
 
-1. Scavare e raccogliere un pezzo, come prima.
-2. Portarlo vicino alla sua posizione sul basamento: entro 80 cm dal pivot
-   appare una guida azzurra trasparente della sola parte corretta.
+1. All'inizio della partita la sagoma azzurra mostra tutte le posizioni sul
+   basamento.
+2. Scavare, raccogliere un pezzo e portarlo verso la sua guida.
 3. Avvicinare il pezzo e rilasciare la presa entro 35 cm dall'ancora. Non è
    richiesta una rotazione precisa: l'incastro ripristina la posa anatomica.
-4. Il pezzo rimane montato, non è più afferrabile e i suoi collider di raccolta
+4. Il pezzo montato sostituisce la sua guida. I suoi collider di raccolta
    vengono disattivati. Pezzi errati o duplicati non vengono montati.
 5. Le otto parti possono essere posizionate in qualsiasi ordine. Al completamento,
    dopo 0,75 secondi, il puzzle viene sostituito dal modello animato. RiseUp è
@@ -61,8 +61,8 @@ La visualizzazione montata usa i materiali dei prefab preparati dall'utente.
 
 ## Regolazioni
 
-- Su ciascun Slot_*: Snap Distance e Guide Distance, in metri. Cambiare solo
-  questi valori se l'incastro è troppo facile o difficile; non spostare le ancore.
+- Su ciascun Slot_*: Snap Distance, in metri. Regola la distanza di rilascio
+  necessaria per montare il pezzo.
 - Su AssemblyGameplay > Triceratops Assembly Station: Reward Delay ed eventi
   On Piece Placed (conteggio, totale) e On Assembly Completed.
 - Su AssemblyGameplay > Triceratops Reward Sequence: Roar Sound facoltativo,

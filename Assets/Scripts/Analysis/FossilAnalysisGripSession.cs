@@ -12,15 +12,20 @@ public sealed class FossilAnalysisGripSession : MonoBehaviour, IXRSelectFilter, 
 {
     XRBaseInputInteractor hand;
     XRGrabInteractable owner;
+    XRGrabInteractable panelGrab;
     FossilAssemblyPiece piece;
     Rigidbody body;
     XRInputButtonReader selectInput;
     XRBaseInputInteractor.InputTriggerType originalTrigger;
-    bool leased, panelOpen, armed, dropping, parked, parking, bodySaved, physicalGrip;
+    bool leased, panelOpen, panelGripReady, armed, dropping, parked, parking, bodySaved, physicalGrip;
     bool originalKeepSelected, originalThrow, originalKinematic, originalGravity, originalCollisions;
     public bool canProcess => leased;
     public bool Process(IXRSelectInteractor interactor, IXRSelectInteractable interactable)
-        => !panelOpen && !dropping && ReferenceEquals(interactor, hand) && ReferenceEquals(interactable, owner);
+    {
+        if (dropping) return interactor is XRSocketInteractor && ReferenceEquals(interactable, owner);
+        if (!ReferenceEquals(interactor, hand)) return false;
+        return panelOpen ? panelGrab && ReferenceEquals(interactable, panelGrab) : ReferenceEquals(interactable, owner);
+    }
     public bool Owns(XRGrabInteractable fossil) => leased && !dropping && owner == fossil && owner && owner.isActiveAndEnabled;
 
     public static FossilAnalysisGripSession Acquire(XRBaseInputInteractor hand, XRGrabInteractable fossil)
@@ -34,6 +39,13 @@ public sealed class FossilAnalysisGripSession : MonoBehaviour, IXRSelectFilter, 
             session.panelOpen = true; session.armed = false; session.Park(); return session;
         }
         if (hand.isPerformingManualInteraction || hand.selectInput == null || hand.selectInput.bypass != null) return null;
+        session = BeginLease(hand, fossil, session);
+        session.Park();
+        return session;
+    }
+
+    static FossilAnalysisGripSession BeginLease(XRBaseInputInteractor hand, XRGrabInteractable fossil, FossilAnalysisGripSession session)
+    {
         if (!session) session = fossil.gameObject.AddComponent<FossilAnalysisGripSession>();
         session.hand = hand; session.owner = fossil; session.piece = fossil.GetComponent<FossilAssemblyPiece>();
         session.body = fossil.GetComponent<Rigidbody>(); session.selectInput = hand.selectInput;
@@ -45,7 +57,6 @@ public sealed class FossilAnalysisGripSession : MonoBehaviour, IXRSelectFilter, 
         session.selectInput.bypass = session;
         hand.selectFilters.Add(session); fossil.selectFilters.Add(session);
         if (session.piece) session.piece.SetAnalysisHeld(true);
-        session.Park();
         fossil.selectExited.AddListener(session.SelectionExited);
         return session;
     }
@@ -53,9 +64,16 @@ public sealed class FossilAnalysisGripSession : MonoBehaviour, IXRSelectFilter, 
     public void FinishAnalysis()
     {
         if (!leased) return;
+        AllowPanelGrab(null);
         panelOpen = false; armed = false;
         TryReequip();
         // A Grip already held when B is pressed must first be released.
+    }
+
+    internal void AllowPanelGrab(XRGrabInteractable grab)
+    {
+        panelGrab = grab;
+        panelGripReady = false;
     }
 
     void LateUpdate()
@@ -137,7 +155,14 @@ public sealed class FossilAnalysisGripSession : MonoBehaviour, IXRSelectFilter, 
         selectInput.ReadIsPerformed(); return physicalGrip;
     }
     bool IXRInputButtonReader.ReadIsPerformed()
-    { physicalGrip = selectInput.ReadIsPerformed(); return leased && !dropping; }
+    {
+        physicalGrip = selectInput.ReadIsPerformed();
+        if (!leased || dropping) return false;
+        if (!panelOpen || !panelGrab) return true;
+        // The grip used to hold the fossil must be released before it can select the panel.
+        if (!physicalGrip) panelGripReady = true;
+        return panelGripReady && physicalGrip;
+    }
     bool IXRInputButtonReader.ReadWasPerformedThisFrame() => false;
     bool IXRInputButtonReader.ReadWasCompletedThisFrame() => false;
     float IXRInputValueReader<float>.ReadValue() => leased && !dropping ? 1 : 0;
@@ -163,6 +188,7 @@ public sealed class FossilAnalysisGripSession : MonoBehaviour, IXRSelectFilter, 
             hand.selectFilters.Remove(this);
         }
         hand = null; owner = null; piece = null; body = null; selectInput = null;
+        AllowPanelGrab(null);
         panelOpen = false; armed = false; dropping = false; parked = false;
         enabled = false;
     }

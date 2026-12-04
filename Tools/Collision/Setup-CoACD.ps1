@@ -8,5 +8,5 @@ if (-not (Test-Path -LiteralPath $environmentPython)) {
 }
 & $environmentPython -m pip install --disable-pip-version-check --no-cache-dir --only-binary=:all: -r (Join-Path $collisionFolder 'requirements.txt')
 if ($LASTEXITCODE -ne 0) { throw 'Installazione CoACD non riuscita.' }
-& $environmentPython -c 'import coacd, numpy; print("CoACD pronto")'
+& $environmentPython -c 'import coacd, numpy, fast_simplification; print("CoACD pronto")'
 if ($LASTEXITCODE -ne 0) { throw 'Verifica CoACD non riuscita.' }

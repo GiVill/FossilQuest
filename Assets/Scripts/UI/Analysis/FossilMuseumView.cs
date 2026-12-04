@@ -7,7 +7,7 @@ using UnityEngine.UI;
 
 /// <summary>Authored uGUI view. Fossil sessions and network requests stay in the scanner.</summary>
 [DisallowMultipleComponent]
-public sealed class FossilMuseumView : MonoBehaviour
+public sealed class FossilMuseumView : MonoBehaviour, IFossilAnalysisView
 {
     public Canvas canvas;
     public CanvasGroup visibility;
@@ -24,7 +24,8 @@ public sealed class FossilMuseumView : MonoBehaviour
     readonly List<(Button button, UnityAction action)> bindings = new List<(Button, UnityAction)>();
     FossilDialogueSession dialogue;
     Action<int> ask;
-    bool busy, transferring;
+    bool busy, transferring, voiceBusy;
+    string voiceStatus;
     float waitingSince;
     int shownSeconds = -1;
     public bool IsOverModel => modelInput && modelInput.IsHovered;
@@ -66,7 +67,7 @@ public sealed class FossilMuseumView : MonoBehaviour
     {
         specimen.texture = image; specimen.color = image ? Color.white : Color.clear; specimenTitle.text = title;
         dialogue = null; ClearMessages(); AddMessage(description, false);
-        busy = false; RefreshControls();
+        busy = false; voiceBusy = false; voiceStatus = null; RefreshControls();
     }
     public void ShowDialogue(FossilDialogueSession session)
     {
@@ -75,7 +76,7 @@ public sealed class FossilMuseumView : MonoBehaviour
         FossilChatMessage latest = null;
         foreach (var exchange in session.Exchanges)
         {
-            if (exchange.QuestionId >= 0) AddMessage(exchange.Question, true);
+            if (exchange.QuestionId != FossilDialogueSession.IntroductionId) AddMessage(exchange.Question, true);
             latest = AddMessage(exchange.Answer, false);
         }
         if (!session.HasIntroduction) AddMessage("Il reperto è pronto per l'analisi.", false);
@@ -83,8 +84,8 @@ public sealed class FossilMuseumView : MonoBehaviour
     }
     void Ask(int id)
     {
-        if (busy || transferring || dialogue == null || !dialogue.CanAsk(id) || ask == null) return;
-        if (id >= 0) AddMessage(FossilDialogueSession.GetLabel(id), true);
+        if (busy || voiceBusy || transferring || dialogue == null || !dialogue.CanAsk(id) || ask == null) return;
+        if (id >= 0) AddMessage(dialogue.LabelFor(id), true);
         SetWaiting(); ask(id);
     }
     public void SetWaiting()
@@ -93,6 +94,8 @@ public sealed class FossilMuseumView : MonoBehaviour
     { busy = false; RefreshControls(); ScrollToStart(AddMessage(error, false, true)); }
     public void SetTransferring(bool value)
     { transferring = value; specimen.enabled = !value; if (modelInput) modelInput.enabled = !value; RefreshControls(); }
+    public void SetVoiceStatus(string message, bool blocksQuestions)
+    { voiceStatus = message; voiceBusy = blocksQuestions; RefreshControls(); }
     public void ClearImage()
     { if (specimen) { specimen.texture = null; specimen.color = Color.clear; } busy = false; if (modelInput) modelInput.ResetPointer(); }
     public bool TryGetModelFrame(out Vector3 center, out float side)
@@ -113,16 +116,18 @@ public sealed class FossilMuseumView : MonoBehaviour
         for (int i = 0; i < questionButtons.Length; i++)
         {
             bool available = dialogue != null && dialogue.CanAsk(i);
-            questionButtons[i].interactable = !busy && !transferring && available;
+            questionButtons[i].interactable = !busy && !voiceBusy && !transferring && available;
             var label = questionButtons[i].GetComponentInChildren<TMP_Text>();
-            label.text = FossilDialogueSession.GetLabel(i) + (dialogue != null && dialogue.HasIntroduction && !available ? "  /  Letta" : "");
+            label.text = (dialogue?.LabelFor(i) ?? FossilDialogueSession.GetLabel(i)) +
+                (dialogue != null && dialogue.HasIntroduction && !available ? "  /  Letta" : "");
         }
         foreach (var button in rotationButtons) button.interactable = !transferring;
-        introductionButton.interactable = !busy && !transferring && dialogue != null && dialogue.CanAsk(FossilDialogueSession.IntroductionId);
+        introductionButton.interactable = !busy && !voiceBusy && !transferring && dialogue != null && dialogue.CanAsk(FossilDialogueSession.IntroductionId);
         introductionButton.gameObject.SetActive(!transferring && dialogue?.HasIntroduction != true);
         int count = dialogue?.AnsweredCount ?? 0;
         progress.text = count == FossilDialogueSession.QuestionCount ? "Tutti gli approfondimenti sono nella chat" : "Esplora il reperto  /  " + count + " di 3";
-        if (!busy) status.text = transferring ? "Preparazione del reperto..." : "Grilletto: seleziona o ruota  /  Stick: scorri  /  B: chiudi  /  X: centra";
+        if (!busy) status.text = transferring ? "Preparazione del reperto..." : voiceStatus ??
+            "Tieni premuto A per parlare  /  Grilletto: seleziona  /  Stick: scorri  /  B: chiudi  /  X: centra";
     }
     FossilChatMessage AddMessage(string text, bool user, bool error = false)
     {

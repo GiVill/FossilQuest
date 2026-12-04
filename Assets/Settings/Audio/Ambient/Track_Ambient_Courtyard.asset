@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5dd73d379e602aa41bca698de667b454, type: 3}
+  m_Name: Track_Ambient_Courtyard
+  m_EditorClassIdentifier: Assembly-CSharp::FossilAR.Audio.AmbientTrack
+  clip: {fileID: 8300000, guid: a8f8b637b78a62e408372ef2594e2f2c, type: 3}
+  outputGroup: {fileID: 7685534961474225137, guid: a1d5be3d4388ebc46bbd326de6b0a759, type: 2}
+  volume: 0.12
+  fadeDuration: 1.8

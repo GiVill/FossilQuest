@@ -4,54 +4,53 @@
         <ui:VisualElement class="workspace">
             <ui:VisualElement name="specimen-card" class="card specimen-card">
                 <ui:VisualElement class="card-header">
-                    <ui:Label text="FR" class="brand-mark" />
-                    <ui:VisualElement class="header-copy">
-                        <ui:Label text="FOSSILREVIVE" class="eyebrow" />
-                        <ui:Label name="specimen-title" text="Reperto selezionato" class="specimen-title" />
+                    <ui:Label name="specimen-title" text="Reperto trovato" class="specimen-title" />
+                    <ui:VisualElement name="specimen-badge" class="specimen-badge hidden" picking-mode="Ignore">
+                        <ui:VisualElement class="specimen-badge-dot" picking-mode="Ignore" />
+                        <ui:Label text="Analizzato" class="specimen-badge-label" picking-mode="Ignore" />
                     </ui:VisualElement>
                 </ui:VisualElement>
                 <ui:VisualElement name="specimen-stage" class="specimen-stage">
                     <ui:Image name="specimen-image" class="specimen-image" picking-mode="Ignore" />
                 </ui:VisualElement>
-                <ui:Label text="Punta il modello e trascina con il grilletto per ruotarlo" class="model-hint" />
-                <ui:VisualElement class="model-controls">
-                    <ui:Button name="rotate-left" text="←" tooltip="Ruota a sinistra" />
-                    <ui:Button name="rotate-right" text="→" tooltip="Ruota a destra" />
-                    <ui:Button name="rotate-up" text="↑" tooltip="Ruota verso l'alto" />
-                    <ui:Button name="rotate-down" text="↓" tooltip="Ruota verso il basso" />
-                    <ui:Button name="reset-model" text="Reset" />
-                </ui:VisualElement>
-                <ui:Button name="analyze-model" text="Analizza modello" class="analyze-button" />
+                <ui:Label text="Punta il modello e tieni premuto il grilletto per ruotarlo." class="model-hint" />
+                <ui:Button name="reset-model" text="Ripristina vista" class="reset-button" />
             </ui:VisualElement>
             <ui:VisualElement name="assistant-card" class="card assistant-card">
                 <ui:VisualElement class="assistant-header">
-                    <ui:Label text="+" class="assistant-symbol" />
-                    <ui:VisualElement class="header-copy">
-                        <ui:Label text="Guida IA" class="assistant-name" />
-                        <ui:Label text="La tua guida alla scoperta" class="secondary subtitle" />
+                    <ui:VisualElement name="panel-handle" class="panel-handle">
+                        <ui:VisualElement class="brand-accent" picking-mode="Ignore" />
+                        <ui:VisualElement class="brand-stack" picking-mode="Ignore">
+                            <ui:VisualElement class="brand-wordmark" picking-mode="Ignore" />
+                            <ui:Label text="Guida paleontologica IA" class="brand-subtitle" picking-mode="Ignore" />
+                        </ui:VisualElement>
                     </ui:VisualElement>
-                    <ui:Button name="recenter" text="Centra" class="quiet-button" tooltip="Riporta il pannello davanti a te (X nel Quest)" />
+                    <ui:Button name="recenter" text="Centra" class="quiet-button" />
                     <ui:Button name="close-result" text="Chiudi" class="quiet-button" />
                 </ui:VisualElement>
                 <ui:ScrollView name="conversation" class="conversation" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Auto">
-                    <ui:Label text="ESPLORA. OSSERVA. CHIEDI." class="eyebrow conversation-heading" />
                     <ui:VisualElement name="messages" class="messages" />
                 </ui:ScrollView>
-                <ui:VisualElement name="thinking" class="thinking hidden">
-                    <ui:Label name="thinking-dots" text="•  •  •" class="thinking-dots" />
-                    <ui:Label name="thinking-status" text="Analisi del modello in corso…" class="secondary" />
+                <ui:VisualElement name="request-status" class="request-status hidden">
+                    <ui:Label name="thinking-status" class="status-text" />
+                    <ui:Button name="retry" text="Riprova" class="retry-button hidden" />
                 </ui:VisualElement>
-                <ui:VisualElement class="suggestions">
-                    <ui:Label name="suggestions-heading" text="ESPLORA IL REPERTO" class="eyebrow" />
-                    <ui:ScrollView name="suggestion-scroll" class="suggestion-scroll" mode="Horizontal" horizontal-scroller-visibility="Auto" vertical-scroller-visibility="Hidden">
-                      <ui:VisualElement class="suggestion-row">
-                        <ui:Button name="question-1" class="suggestion" />
-                        <ui:Button name="question-2" class="suggestion" />
-                        <ui:Button name="question-3" class="suggestion" />
-                      </ui:VisualElement>
-                    </ui:ScrollView>
+                <ui:VisualElement name="voice-cta" class="voice-cta">
+                    <ui:VisualElement class="voice-cta-left" picking-mode="Ignore">
+                        <ui:VisualElement name="voice-mic-circle" class="voice-mic-circle" picking-mode="Ignore">
+                            <ui:VisualElement class="voice-mic-icon" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="voice-text-stack" picking-mode="Ignore">
+                            <ui:Label name="voice-main-label" text="Fai una domanda alla guida" class="voice-main-label" picking-mode="Ignore" />
+                            <ui:Label name="voice-sub-label" text="Tieni premuto A o questo pulsante per parlare" class="voice-sub-label" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="voice-key-badge" class="voice-key-badge" picking-mode="Ignore">
+                        <ui:Label text="Tieni" class="voice-key-hint" picking-mode="Ignore" />
+                        <ui:Label text="A" class="voice-key-cap" picking-mode="Ignore" />
+                    </ui:VisualElement>
                 </ui:VisualElement>
-                <ui:Label name="interaction-hint" text="Grilletto: seleziona / ruota modello · Stick: scorri · B: chiudi · X: centra" class="controller-hints" />
+                <ui:Label text="Stick: scorri chat  ·  Grip sul titolo: sposta  ·  B: chiudi  ·  X: centra" class="controller-hints" />
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>

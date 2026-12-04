@@ -96,10 +96,13 @@ namespace FossilAR.Editor
             {
                 EditorGUILayout.Space();
                 EditorGUILayout.LabelField("Volumi: "+result.parts.Length+" / "+maximumHulls+" — triangoli totali: "+result.totalTriangles);
+                if(request.UsesDenseInput)
+                    EditorGUILayout.LabelField($"Triangoli del modello: {result.sourceTriangles:N0} → {result.workingTriangles:N0} per CoACD");
                 EditorGUILayout.LabelField("Copertura campioni: "+result.coveragePercent.ToString("F1")+" %");
-                EditorGUILayout.LabelField("Sporgenza stimata: "+(result.estimatedExcessMeters*100).ToString("F1")+" cm");
+                string excessLabel=request.UsesDenseInput ? "Sporgenza stimata sulla copia" : "Sporgenza stimata";
+                EditorGUILayout.LabelField(excessLabel+": "+(result.estimatedExcessMeters*100).ToString("F1")+" cm");
                 if(result.coveragePercent<98 || result.estimatedExcessMeters>detailCm*.01f)
-                    EditorGUILayout.HelpBox("Il risultato richiede un controllo visivo. Il limite dei volumi puo ridurre la precisione: prova piu volumi o una qualita maggiore.",MessageType.Warning);
+                    EditorGUILayout.HelpBox("Controlla i bordi sottili e le cavità nell'anteprima. Per seguire meglio la forma, riduci Dettaglio richiesto. Se raggiungi il limite dei volumi, aumentalo.",MessageType.Warning);
                 xray=EditorGUILayout.ToggleLeft("Mostra anteprima attraverso il modello",xray);
                 if(GUILayout.Button("Applica collider al fossile")) Apply();
             }

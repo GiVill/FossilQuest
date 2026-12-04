@@ -6,6 +6,7 @@ import importlib.metadata
 import json
 import os
 from pathlib import Path
+import struct
 import threading
 import time
 
@@ -17,6 +18,10 @@ import numpy as np
 import coacd
 
 SCHEMA = "fossilar.convex.v1"
+DENSE_MAGIC = b"FQCOACD1"
+DENSE_HEADER = struct.Struct("<8sIIIf")
+MAX_SOURCE_ELEMENTS = 3_000_000
+WORKING_TRIANGLES = (15_000, 30_000, 60_000)
 
 def stage(name):
     print("FOSSIL_COACD_STAGE " + name, flush=True)
@@ -27,14 +32,33 @@ def vectors(values):
 def packed(values):
     return [{"x": float(p[0]), "y": float(p[1]), "z": float(p[2])} for p in values]
 
+def read_request(raw):
+    if not raw.startswith(DENSE_MAGIC):
+        return json.loads(raw.decode("utf-8-sig"))
+    if len(raw) < DENSE_HEADER.size:
+        raise ValueError("Input binario incompleto.")
+    _, settings_size, vertex_count, index_count, root_scale = DENSE_HEADER.unpack_from(raw)
+    if (not 0 < settings_size <= 4096 or not 0 < vertex_count <= MAX_SOURCE_ELEMENTS
+            or not 0 < index_count <= 3 * MAX_SOURCE_ELEMENTS or index_count % 3
+            or not np.isfinite(root_scale) or root_scale <= 0):
+        raise ValueError("Intestazione della mesh non valida.")
+    vertices_at = DENSE_HEADER.size + settings_size
+    indices_at = vertices_at + 12 * vertex_count
+    if len(raw) != indices_at + 4 * index_count:
+        raise ValueError("Dimensione della mesh binaria non valida.")
+    return {
+        "schema": SCHEMA,
+        "settings": json.loads(raw[DENSE_HEADER.size:vertices_at]),
+        "vertices": np.frombuffer(raw, dtype="<f4", count=3 * vertex_count, offset=vertices_at).reshape(-1, 3),
+        "indices": np.frombuffer(raw, dtype="<i4", count=index_count, offset=indices_at),
+    }
+
 def clean_mesh(vertices, indices):
     if vertices.ndim != 2 or vertices.shape[1] != 3 or not np.isfinite(vertices).all():
         raise ValueError("Coordinate della mesh non valide.")
     faces = np.asarray(indices, dtype=np.int32).reshape(-1, 3)
     if not len(vertices) or not len(faces) or faces.min() < 0 or faces.max() >= len(vertices):
         raise ValueError("Indici della mesh non validi.")
-    if len(vertices) > 500_000 or len(faces) > 200_000:
-        raise ValueError("Seleziona un singolo reperto con meno di 200.000 triangoli.")
     # Weld FBX UV/normal seams on the working copy, at sub-micron precision.
     vertices, remap = np.unique(np.round(vertices, 7), axis=0, return_inverse=True)
     faces = remap[faces].astype(np.int32)
@@ -48,6 +72,22 @@ def clean_mesh(vertices, indices):
     if np.einsum("ij,ij->i", a, np.cross(b, c)).sum() < 0:
         faces = faces[:, [0, 2, 1]].copy()
     return vertices, faces
+
+def simplify_mesh(vertices, faces, target):
+    if len(faces) <= target:
+        return vertices, faces
+    try:
+        import fast_simplification
+    except ImportError as error:
+        raise ValueError("Per semplificare il modello aggiorna il Python del tool con Tools/Collision/Setup-CoACD.ps1.") from error
+    points, triangles = fast_simplification.simplify(vertices, faces, target_count=target)
+    if len(triangles) > 200_000:
+        raise ValueError("La copia semplificata supera ancora 200.000 triangoli. Usa una mesh di partenza più leggera.")
+    return clean_mesh(points, triangles.ravel())
+
+def sample_source(vertices, faces):
+    vertex_subset = vertices if len(vertices) <= 6000 else vertices[np.linspace(0, len(vertices)-1, 6000).astype(int)]
+    return np.vstack((vertex_subset, sample_surface(vertices, faces, 1500)))
 
 def sample_surface(vertices, faces, count, seed=0):
     rng = np.random.default_rng(seed)
@@ -126,7 +166,22 @@ def decompose(request):
     if not 1 <= count <= 64 or not .001 <= detail <= .3 or not 8 <= max_vertices <= 96 or quality not in (0, 1, 2):
         raise ValueError("Parametri di decomposizione non validi.")
     stage("Pulizia copia della mesh")
-    vertices, faces = clean_mesh(vectors(request["vertices"]), request["indices"])
+    vertices = request["vertices"]
+    vertices = vertices.astype(np.float64) if isinstance(vertices, np.ndarray) else vectors(vertices)
+    indices = request["indices"]
+    source_vertices, source_triangles = len(vertices), len(indices) // 3
+    if max(source_vertices, source_triangles) > MAX_SOURCE_ELEMENTS:
+        raise ValueError("Il modello supera il limite di 3 milioni di vertici o triangoli.")
+    vertices, faces = clean_mesh(vertices, indices)
+    dense = source_triangles > 200_000 or source_vertices > 500_000
+    if dense:
+        used, remap = np.unique(faces, return_inverse=True)
+        vertices = vertices[used]
+        faces = remap.reshape(-1, 3).astype(np.int32)
+    source_samples = sample_source(vertices, faces)
+    if dense:
+        stage("Semplificazione della copia della mesh")
+        vertices, faces = simplify_mesh(vertices, faces, WORKING_TRIANGLES[quality])
     stage("Decomposizione convessa CoACD")
     coacd.set_log_level("info" if os.environ.get("FOSSIL_COACD_TRACE") == "1" else "warn")
     parts = coacd.run_coacd(coacd.Mesh(vertices, faces), threshold=detail, real_metric=True,
@@ -149,13 +204,12 @@ def decompose(request):
         checked.append((points, triangles))
         result.append({"vertices": packed(points), "indices": triangles.ravel().tolist()})
     stage("Verifica geometria generata")
-    vertex_subset = vertices if len(vertices) <= 6000 else vertices[np.linspace(0, len(vertices)-1, 6000).astype(int)]
-    source_samples = np.vstack((vertex_subset, sample_surface(vertices, faces, 1500)))
     coverage, missed = estimate_coverage(source_samples, checked)
     hull_samples = np.vstack([sample_surface(p, f, max(24, 768//len(checked)), i+1) for i, (p, f) in enumerate(checked)])
     excess = estimate_outside(hull_samples, vertices, faces)
     return {"schema": SCHEMA, "status": "ok", "backendVersion": importlib.metadata.version("coacd"),
-        "parts": result, "sourceVertices": len(vertices), "sourceTriangles": len(faces),
+        "parts": result, "sourceVertices": source_vertices, "sourceTriangles": source_triangles,
+        "workingTriangles": len(faces),
         "totalVertices": sum(len(p) for p, _ in checked), "totalTriangles": sum(len(f) for _, f in checked),
         "coveragePercent": coverage, "estimatedMissMeters": missed, "estimatedExcessMeters": excess,
         "settings": settings}
@@ -174,10 +228,11 @@ def main():
             os._exit(124)
     threading.Thread(target=deadline, daemon=True).start()
     try:
-        raw = Path(args.input).read_bytes()
-        if len(raw) > 96*1024*1024:
+        input_path = Path(args.input)
+        if input_path.stat().st_size > 96*1024*1024:
             raise ValueError("Input troppo grande.")
-        request = json.loads(raw.decode("utf-8-sig"))
+        raw = input_path.read_bytes()
+        request = read_request(raw)
         response = decompose(request)
         response["inputHash"] = hashlib.sha256(raw).hexdigest()
         response["elapsedSeconds"] = time.monotonic()-start

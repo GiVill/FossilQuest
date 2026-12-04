@@ -30,9 +30,8 @@ namespace FossilAR.Editor
             if(!File.Exists(worker)) throw new FileNotFoundException("Worker CoACD non trovato.",worker);
             jobsRoot=Path.GetFullPath(Path.Combine(ProjectRoot,"Temp/ColliderJobs"));
             folder=Path.Combine(jobsRoot,Guid.NewGuid().ToString("N")); Directory.CreateDirectory(folder);
-            string input=Path.Combine(folder,"input.json"); output=Path.Combine(folder,"output.json");
-            var bytes=new UTF8Encoding(false).GetBytes(JsonUtility.ToJson(request));
-            InputHash=Hash(bytes); File.WriteAllBytes(input,bytes);
+            string input=Path.Combine(folder,request.UsesDenseInput ? "input.mesh" : "input.json");
+            output=Path.Combine(folder,"output.json");
             var start=new ProcessStartInfo {FileName=python,Arguments=Quote(worker)+" --input "+Quote(input)+" --output "+Quote(output),
                 WorkingDirectory=ProjectRoot,UseShellExecute=false,CreateNoWindow=true,RedirectStandardOutput=true,RedirectStandardError=true};
             start.EnvironmentVariables["PYTHONUTF8"]="1";
@@ -43,10 +42,41 @@ namespace FossilAR.Editor
             process.OutputDataReceived+=Receive; process.ErrorDataReceived+=Receive;
             try
             {
+                InputHash=WriteInput(request,input);
                 if(!process.Start()) throw new InvalidOperationException("Impossibile avviare CoACD.");
                 process.BeginOutputReadLine(); process.BeginErrorReadLine();
             }
             catch { Dispose(); throw; }
+        }
+        static string WriteInput(FossilConvexRequest request,string path)
+        {
+            if(!request.UsesDenseInput)
+            {
+                var bytes=Encoding.UTF8.GetBytes(JsonUtility.ToJson(request));
+                File.WriteAllBytes(path,bytes);
+                return Hash(bytes);
+            }
+
+            // Compact little-endian input avoids serializing millions of JSON values in the Editor.
+            byte[] settings=Encoding.UTF8.GetBytes(JsonUtility.ToJson(request.settings));
+            using(var writer=new BinaryWriter(File.Create(path)))
+            {
+                writer.Write(Encoding.ASCII.GetBytes("FQCOACD1"));
+                writer.Write(settings.Length);
+                writer.Write(request.vertices.Length);
+                writer.Write(request.indices.Length);
+                writer.Write(request.rootScale);
+                writer.Write(settings);
+                foreach(var vertex in request.vertices)
+                {
+                    writer.Write(vertex.x);
+                    writer.Write(vertex.y);
+                    writer.Write(vertex.z);
+                }
+                foreach(int index in request.indices) writer.Write(index);
+            }
+            using(var input=File.OpenRead(path))
+            using(var hash=SHA256.Create()) return FormatHash(hash.ComputeHash(input));
         }
         void Receive(object sender,DataReceivedEventArgs args)
         {
@@ -102,6 +132,7 @@ namespace FossilAR.Editor
         }
         static string Quote(string value)=>"\""+value.Replace("\"","\\\"")+"\"";
         public static string Hash(byte[] bytes)
-        { using(var hash=SHA256.Create()) return BitConverter.ToString(hash.ComputeHash(bytes)).Replace("-","").ToLowerInvariant(); }
+        { using(var hash=SHA256.Create()) return FormatHash(hash.ComputeHash(bytes)); }
+        static string FormatHash(byte[] hash)=>BitConverter.ToString(hash).Replace("-","").ToLowerInvariant();
     }
 }

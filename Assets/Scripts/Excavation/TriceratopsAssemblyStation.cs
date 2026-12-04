@@ -8,6 +8,7 @@ namespace FossilAR.Excavation
     public sealed class TriceratopsAssemblyStation : MonoBehaviour
     {
         [Serializable] public sealed class AssemblyProgressEvent:UnityEvent<int,int>{}
+        public event Action<Vector3, int, int> PieceSnapped;
         [SerializeField] TriceratopsAssemblySocket[] sockets=Array.Empty<TriceratopsAssemblySocket>();
         [SerializeField] TriceratopsRewardSequence reward;
         [SerializeField,Min(0)] float rewardDelay=.75f;
@@ -24,6 +25,15 @@ namespace FossilAR.Excavation
         public UnityEvent Completed=>onAssemblyCompleted;
 
         void Awake()=>Initialize();
+
+        void OnEnable()
+        {
+            Initialize();
+            if (!initialized || rewardStarted) return;
+            foreach (var socket in sockets)
+                socket.ShowGuide(true);
+        }
+
         public void Initialize()
         {
             if(initialized)return;
@@ -52,13 +62,6 @@ namespace FossilAR.Excavation
                 var piece=pieces[i];if(piece==null)continue;
                 TryPlace(piece,now);
             }
-            foreach(var socket in sockets)
-            {
-                bool guide=false;
-                if(!completionRaised)for(int i=0;i<pieces.Count;i++)
-                    if(socket.WantsGuide(pieces[i])){guide=true;break;}
-                if(!rewardStarted)socket.ShowGuide(guide);
-            }
             TickReward(now);
         }
         public bool TryPlace(FossilAssemblyPiece piece,float now)
@@ -67,7 +70,9 @@ namespace FossilAR.Excavation
             foreach(var socket in sockets)
             {
                 if(!socket.TryPlace(piece,now))continue;
-                PlacedCount++;onPiecePlaced.Invoke(PlacedCount,sockets.Length);
+                PlacedCount++;
+                PieceSnapped?.Invoke(socket.Anchor.position, PlacedCount, sockets.Length);
+                onPiecePlaced.Invoke(PlacedCount,sockets.Length);
                 Debug.Log("Triceratops: "+socket.PartId+" montato — "+PlacedCount+"/"+sockets.Length,this);
                 if(PlacedCount==sockets.Length)
                 {

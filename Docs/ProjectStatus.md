@@ -28,7 +28,7 @@ Il rig mostra i controller, senza modelli aggiunti di mani.
 
 Otto prefab definitivi con collider composti e incastri configurati.
 **Scala approvata: non ridimensionare.** Base **2,7 × 5,2 m**.
-Guida entro **80 cm**, rilascio entro **35 cm** per montare il pezzo corretto.
+Sagoma visibile dall'inizio, rilascio entro **35 cm** per montare il pezzo corretto.
 Ordine libero, duplicati bloccati, fisica disattivata sul pezzo montato.
 Al completamento: **RiseUp → Roar**, poi posa finale in piedi.
 Nessun audio del ruggito assegnato; nessun salvataggio fra sessioni.
@@ -41,7 +41,7 @@ Guide: [Excavation](Gameplay/Excavation.md),
 
 ## Analisi IA corrente
 
-Solo testo, **nessuna immagine alle API**. Ogni pezzo usa il proprio
+Il modello riceve testo e **nessuna immagine**. Ogni pezzo usa il proprio
 `FossilAnalysisProfile` in `Assets/Settings/Analysis/FossilProfiles`.
 Schema: profilo + System Prompt generale in `AISettings` → `LLMManager` →
 `ILLMClient` → provider scelto. Il System Prompt è modificabile nell'Inspector
@@ -56,7 +56,7 @@ introduzione e tre domande (**Com'era da vivo?**, **Come lo sappiamo?**,
 **Raccontami una curiosità**). Le domande si disabilitano dopo una risposta
 riuscita, in qualsiasi ordine. La riapertura ripristina tutta la chat e le
 domande rimaste, senza chiamate automatiche. L'introduzione non si rigenera;
-a tre risposte la chat resta in sola lettura. Errori/annullamenti non consumano
+a tre risposte restano disponibili le domande vocali. Errori/annullamenti non consumano
 domande. Ogni richiesta riceve l'intero storico del reperto, isolato dagli
 altri fossili e conservato anche cambiando provider/modello. Nessun salvataggio.
 
@@ -73,6 +73,10 @@ Android Internet Access è Require. Nessun SDK Google/Firebase aggiunto.
 
 A destro apre l'analisi solo con un fossile impugnato. Viewer 3D e trasferimento
 sono locali; il reperto non analizzato mostra un overlay ciano.
+Con il pannello aperto, una nuova pressione prolungata di A registra una
+domanda libera. Al rilascio Groq trascrive in italiano, il modello corrente
+risponde in chat e Azure Speech la legge con Isabella. La configurazione della
+chiave è in [AIConfiguration](Setup/AIConfiguration.md).
 La versione di Museum salvata contiene ancora UIDocument/UIRenderer del pannello
 precedente. Su richiesta dell'utente la migrazione Canvas si consegna come
 prefab separato da posizionare manualmente: non modificare Museum automaticamente.

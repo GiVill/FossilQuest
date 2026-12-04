@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: edcfe568cc405ee43ae12892bf0ae25d, type: 3}
+  m_Name: MuseumUIAudioProfile
+  m_EditorClassIdentifier: Assembly-CSharp::FossilAR.UI.MuseumUIAudioProfile
+  uiMixerGroup: {fileID: -109816997761504476, guid: a1d5be3d4388ebc46bbd326de6b0a759, type: 2}
+  hoverClip: {fileID: 8300000, guid: 0fc778884623f8f46b68e1a961700ac7, type: 3}
+  hoverVolume: 0.14
+  hoverPitch: 1.12
+  clickClips:
+  - {fileID: 8300000, guid: 1b5c36044a4d26a42ba1063cac9a02ed, type: 3}
+  - {fileID: 8300000, guid: 3587a50ee854fe241ad7d196c08cd354, type: 3}
+  clickVolume: 0.36
+  toggleClip: {fileID: 8300000, guid: 14f5804a2e1e0fd4ea3fde1dddb89e54, type: 3}
+  toggleVolume: 0.34
+  panelOpenClip: {fileID: 8300000, guid: f067965ce3c9c8748a58692cf1489cc2, type: 3}
+  panelOpenVolume: 0.34
+  panelCloseClip: {fileID: 8300000, guid: fd351ddb6328ad34785e80f55e8584ec, type: 3}
+  panelCloseVolume: 0.3
+  micStartClip: {fileID: 8300000, guid: f8fe4eaa07cb7e548824774da9a4c4ff, type: 3}
+  micStartVolume: 0.42
+  micStopClip: {fileID: 8300000, guid: 5d833f3e07612b2458f911fbf1535f5b, type: 3}
+  micStopVolume: 0.3
+  confirmClip: {fileID: 8300000, guid: 6a2193dcb82392444942c3011febf227, type: 3}
+  confirmVolume: 0.38
+  errorClip: {fileID: 8300000, guid: 8b2c83a78d60dc74fbb1c94e6535e80b, type: 3}
+  errorVolume: 0.32
