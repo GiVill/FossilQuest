@@ -187,8 +187,10 @@ namespace FossilAR.Editor
             if (origins.Length != 1) throw new InvalidOperationException("Apri Museum con un solo XR Origin.");
             var origin = origins[0];
             var ground = roots.SelectMany(r => r.GetComponentsInChildren<Collider>(true))
-                .Where(c => c.enabled && !c.isTrigger && (c.name == "FloorCollider" || c.name == "Cave_Earth")).ToArray();
-            if (ground.Length < 2) throw new InvalidOperationException("Mancano i collider FloorCollider e Cave_Earth.");
+                .Where(c => c.enabled && !c.isTrigger &&
+                    (c.name == "FloorCollider" || c.name == "Cave_Earth" ||
+                     c.name == "Museum_ContinuousFloor" || c.name == "Courtyard_Continuous_Sand")).ToArray();
+            if (ground.Length == 0) throw new InvalidOperationException("Mancano i collider del pavimento (Museo/Cortile).");
             var teleport = origin.GetComponentInChildren<TeleportationProvider>(true);
             var snap = origin.GetComponentInChildren<SnapTurnProvider>(true);
             var gravity = origin.GetComponentInChildren<GravityProvider>(true);
@@ -238,13 +240,19 @@ namespace FossilAR.Editor
             Undo.RecordObject(gravity, "Appoggi statici"); Set(gravity, "m_SphereCastLayerMask", 1 << walkable); Dirty(gravity);
             Undo.RecordObject(origin, "Tracking dal pavimento");
             origin.RequestedTrackingOriginMode = XROrigin.TrackingOriginMode.Floor;
-            origin.CameraYOffset = 1.7f; Dirty(origin);
+            origin.CameraYOffset = 1.58f; Dirty(origin);
             Undo.RecordObject(origin.CameraFloorOffsetObject.transform, "Offset Floor");
             origin.CameraFloorOffsetObject.transform.localPosition = Vector3.zero; Dirty(origin.CameraFloorOffsetObject.transform);
             Undo.RecordObject(body, "Capsula comfort");
-            body.radius = .2f; body.height = 1.7f; body.skinWidth = .02f;
-            body.stepOffset = .1f; body.center = new Vector3(0,.87f,0);
+            body.radius = .2f; body.height = 1.65f; body.skinWidth = .02f;
+            body.stepOffset = .1f; body.center = new Vector3(0,.845f,0);
             body.excludeLayers = body.excludeLayers.value | (1 << objects) | (1 << target); Dirty(body);
+
+            var heightCalibration = origin.GetComponent<PlayerHeightCalibration>();
+            if (!heightCalibration) heightCalibration = Undo.AddComponent<PlayerHeightCalibration>(origin.gameObject);
+            Undo.RecordObject(heightCalibration, "Calibrazione altezza XR");
+            Set(heightCalibration, "origin", origin);
+            Dirty(heightCalibration);
 
             var comfort = origin.GetComponent<ComfortRig>();
             if (!comfort) comfort = Undo.AddComponent<ComfortRig>(origin.gameObject);

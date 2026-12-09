@@ -21639,6 +21639,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 496223394}
     m_Modifications:
+    - target: {fileID: -848772258958378102, guid: a0d619628511e2242b42d7ecda3338d9, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 3230667798853576698, guid: a0d619628511e2242b42d7ecda3338d9, type: 3}
       propertyPath: m_Name
       value: Museo
@@ -31249,7 +31253,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1178791450436251564, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       propertyPath: m_CameraYOffset
-      value: 1.7
+      value: 1.58
       objectReference: {fileID: 0}
     - target: {fileID: 1178791450436251564, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       propertyPath: m_RequestedTrackingOriginMode
@@ -31265,7 +31269,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1717954561962503726, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: -0.26592708
       objectReference: {fileID: 0}
     - target: {fileID: 1717954561962503726, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       propertyPath: m_LocalPosition.z
@@ -31337,7 +31341,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6232745470614056090, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       propertyPath: m_Height
-      value: 1.7
+      value: 1.65
       objectReference: {fileID: 0}
     - target: {fileID: 6232745470614056090, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       propertyPath: m_Radius
@@ -31345,7 +31349,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6232745470614056090, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       propertyPath: m_Center.y
-      value: 0.87
+      value: 0.845
       objectReference: {fileID: 0}
     - target: {fileID: 6232745470614056090, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       propertyPath: m_SkinWidth
@@ -31382,6 +31386,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1717954561962503725, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1970291543}
+    - targetCorrespondingSourceObject: {fileID: 1717954561962503725, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1970291544}
     - targetCorrespondingSourceObject: {fileID: 1767192433, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       insertIndex: -1
       addedObject: {fileID: 516116335}
@@ -31441,6 +31448,24 @@ MonoBehaviour:
   headMargin: 0.08
   fadeInTime: 0.1
   fadeOutTime: 0.12
+--- !u!114 &1970291544
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1970291539}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e4a9c2b8f1d4e6a9b3c5d7e8f0a1b2c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FossilAR.Locomotion.PlayerHeightCalibration
+  origin: {fileID: 1970291542}
+  targetEyeHeight: 1.58
+  standingMinHeight: 1.38
+  standingMaxHeight: 2
+  settleDuration: 0.25
+  maxWaitDuration: 3
 --- !u!1 &1973920827 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -7966848437461704748, guid: 3ed488ab57e998f4d99cd26453258796, type: 3}
@@ -34105,6 +34130,10 @@ PrefabInstance:
     - target: {fileID: 3201649820584915385, guid: 466bc95cf80585e4ab0aea4c4e571cde, type: 3}
       propertyPath: m_Name
       value: Cortile
+      objectReference: {fileID: 0}
+    - target: {fileID: 7710376362295229217, guid: 466bc95cf80585e4ab0aea4c4e571cde, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

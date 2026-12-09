@@ -180,7 +180,9 @@ namespace FossilAR.Editor.UI
 
         private static XRSetupResult CreateXRAndPassthroughRig(Scene scene, Material fadeMat)
         {
-            var arSessionGo = new GameObject("AR Session", typeof(ARSession), typeof(ARInputManager));
+            // Su OpenXR l'XRInputSubsystem è già avviato e gestito da OpenXRLoader per tutta l'app:
+            // non aggiungere ARInputManager qui, altrimenti OnDisable() lo ferma al cambio scena verso Museum.
+            var arSessionGo = new GameObject("AR Session", typeof(ARSession));
             SceneManager.MoveGameObjectToScene(arSessionGo, scene);
 
             var interactionMgrGo = new GameObject("XR Interaction Manager", typeof(XRInteractionManager));
@@ -198,6 +200,13 @@ namespace FossilAR.Editor.UI
                 provider.enabled = false;
 
             var origin = rigInstance.GetComponentInChildren<XROrigin>(true);
+            if (origin)
+            {
+                origin.RequestedTrackingOriginMode = XROrigin.TrackingOriginMode.Floor;
+                origin.CameraYOffset = 1.58f;
+                if (origin.CameraFloorOffsetObject)
+                    origin.CameraFloorOffsetObject.transform.localPosition = Vector3.zero;
+            }
             var cam = origin && origin.Camera ? origin.Camera : rigInstance.GetComponentInChildren<Camera>(true);
             if (!cam)
                 throw new InvalidOperationException("Main Camera non trovata nel rig XR.");

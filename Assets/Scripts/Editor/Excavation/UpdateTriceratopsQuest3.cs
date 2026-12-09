@@ -258,19 +258,8 @@ namespace FossilAR.Editor
             if (controller == null)
                 return null;
 
-            var clips = AssetDatabase.LoadAllAssetsAtPath(AnimatedFbxPath)
-                .OfType<AnimationClip>()
-                .Where(c => !c.name.StartsWith("__preview", StringComparison.Ordinal))
-                .ToArray();
-
-            AnimationClip FindClip(string clipName) =>
-                clips.FirstOrDefault(c =>
-                    c.name == clipName ||
-                    c.name.EndsWith("|" + clipName, StringComparison.Ordinal) ||
-                    c.name.EndsWith("_" + clipName, StringComparison.Ordinal));
-
-            var rise = FindClip("RiseUp");
-            var roar = FindClip("Roar");
+            var rise = TriceratopsAssemblySetup.FindClip("RiseUp");
+            var roar = TriceratopsAssemblySetup.FindClip("Roar");
             if (rise != null && roar != null)
             {
                 foreach (var cs in controller.layers[0].stateMachine.states)

@@ -105,11 +105,47 @@ namespace FossilAR.Editor
         {
             var clips=AssetDatabase.LoadAllAssetsAtPath(ModelFolder+"Triceratops_Animated.fbx").OfType<AnimationClip>()
                 .Where(c=>!c.name.StartsWith("__preview",StringComparison.Ordinal)).ToArray();
-            var matches=clips.Where(c=>c.name==name || c.name.EndsWith("|"+name,StringComparison.Ordinal) ||
-                c.name.EndsWith("_"+name,StringComparison.Ordinal)).ToArray();
-            if(matches.Length!=1 || matches[0].length<=0)
+            var matches=clips.Where(c=>c.length>0 && (c.name==name || c.name.EndsWith("|"+name,StringComparison.Ordinal) ||
+                c.name.EndsWith("_"+name,StringComparison.Ordinal))).ToArray();
+            if(matches.Length==0)
                 throw new InvalidOperationException("Clip "+name+" non trovata. Clip importate: "+string.Join(", ",clips.Select(c=>c.name)));
-            return matches[0];
+            if(matches.Length==1)
+                return matches[0];
+
+            // Blender NLA exports can produce multiple takes per clip name (empty wrapper nodes vs
+            // the actual armature rig). Pick the take that actually animates bones/transforms.
+            AnimationClip best=null;
+            int bestMoving=-1, bestTotal=-1;
+            bool bestIsRig=false;
+            foreach(var clip in matches)
+            {
+                var bindings=AnimationUtility.GetCurveBindings(clip);
+                int moving=0;
+                for(int i=0;i<bindings.Length;i++)
+                {
+                    var curve=AnimationUtility.GetEditorCurve(clip,bindings[i]);
+                    if(curve==null || curve.length<2)continue;
+                    float min=float.PositiveInfinity, max=float.NegativeInfinity;
+                    var keys=curve.keys;
+                    for(int k=0;k<keys.Length;k++)
+                    {
+                        float v=keys[k].value;
+                        if(v<min)min=v;
+                        if(v>max)max=v;
+                    }
+                    if(max-min>1e-4f)moving++;
+                }
+                bool isRig=clip.name.StartsWith("Triceratops_FinalRig|",StringComparison.Ordinal);
+                if(moving>bestMoving ||
+                   (moving==bestMoving && isRig && !bestIsRig) ||
+                   (moving==bestMoving && isRig==bestIsRig && bindings.Length>bestTotal))
+                {
+                    best=clip;bestMoving=moving;bestTotal=bindings.Length;bestIsRig=isRig;
+                }
+            }
+            if(best==null || bestMoving<=0)
+                throw new InvalidOperationException("Nessuna clip "+name+" contiene curve animate. Clip importate: "+string.Join(", ",matches.Select(c=>c.name)));
+            return best;
         }
         static AnimatorController EnsureController()
         {
