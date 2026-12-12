@@ -1,0 +1,3518 @@
+{
+  "textures": [
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/sand_01_nor_gl_2k__b8298e9007.jpg",
+      "originalName": "sand_01_nor_gl_2k",
+      "width": 2048,
+      "height": 2048,
+      "isSrgb": false,
+      "isNormal": true,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/Sand01_Warm_Color__52f65f0894.png",
+      "originalName": "Sand01_Warm_Color",
+      "width": 2048,
+      "height": 2048,
+      "isSrgb": true,
+      "isNormal": false,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/sand_01_rough_2k__568eee4572.png",
+      "originalName": "sand_01_rough_2k",
+      "width": 2048,
+      "height": 2048,
+      "isSrgb": false,
+      "isNormal": false,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Normale_1K__0a36bb309b.png",
+      "originalName": "FQ_Roccia_secca_Normale_1K",
+      "width": 1024,
+      "height": 1024,
+      "isSrgb": false,
+      "isNormal": true,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Colore_1K__5d747a6007.png",
+      "originalName": "FQ_Roccia_secca_Colore_1K",
+      "width": 1024,
+      "height": 1024,
+      "isSrgb": true,
+      "isNormal": false,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/FQ_Cemento_Museo_NM_512__602d62da5a.png",
+      "originalName": "FQ_Cemento_Museo_NM_512",
+      "width": 512,
+      "height": 512,
+      "isSrgb": false,
+      "isNormal": true,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/MuseumFloor_Concrete_Color__f3e54acc89.png",
+      "originalName": "MuseumFloor_Concrete_Color",
+      "width": 492,
+      "height": 492,
+      "isSrgb": true,
+      "isNormal": false,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/FQ_Cemento_Museo_ORM_512__c71f8dbf7a.png",
+      "originalName": "FQ_Cemento_Museo_ORM_512",
+      "width": 512,
+      "height": 512,
+      "isSrgb": false,
+      "isNormal": false,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/Image_2__4ded10572e.png",
+      "originalName": "Image_2",
+      "width": 2048,
+      "height": 2048,
+      "isSrgb": false,
+      "isNormal": true,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/Image_0__bb072c1f46.png",
+      "originalName": "Image_0",
+      "width": 2048,
+      "height": 2048,
+      "isSrgb": true,
+      "isNormal": false,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/Image_1__168a967b40.png",
+      "originalName": "Image_1",
+      "width": 2048,
+      "height": 2048,
+      "isSrgb": false,
+      "isNormal": false,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/FQ_Intonaco_Museo_NM_512__d2c69f29e7.png",
+      "originalName": "FQ_Intonaco_Museo_NM_512",
+      "width": 512,
+      "height": 512,
+      "isSrgb": false,
+      "isNormal": true,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/Cartellone_Ceramiche_greche_Larghezza_2_94_m__2b1841af5c.png",
+      "originalName": "Cartellone · Ceramiche greche · Larghezza 2,94 m",
+      "width": 2048,
+      "height": 754,
+      "isSrgb": true,
+      "isNormal": false,
+      "isPoster": true
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/FQ_Alluminio_Museo_NM_512__652a8fbeb7.png",
+      "originalName": "FQ_Alluminio_Museo_NM_512",
+      "width": 512,
+      "height": 512,
+      "isSrgb": false,
+      "isNormal": true,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/FQ_Ardesia_Museo_NM_512__64a6298cd3.png",
+      "originalName": "FQ_Ardesia_Museo_NM_512",
+      "width": 512,
+      "height": 512,
+      "isSrgb": false,
+      "isNormal": true,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/Cartellone_Fossili_animali_e_vegetali_Cinzel__132ae07006.png",
+      "originalName": "Cartellone · Fossili animali e vegetali · Cinzel",
+      "width": 2048,
+      "height": 859,
+      "isSrgb": true,
+      "isNormal": false,
+      "isPoster": true
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/Cartellone_Monete_antiche_Cinzel__abe35b328c.png",
+      "originalName": "Cartellone · Monete antiche · Cinzel",
+      "width": 2048,
+      "height": 855,
+      "isSrgb": true,
+      "isNormal": false,
+      "isPoster": true
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/Cartellone_Ricci_e_brachiopodi_Cinzel__d090c68f3f.png",
+      "originalName": "Cartellone · Ricci e brachiopodi · Cinzel",
+      "width": 2048,
+      "height": 859,
+      "isSrgb": true,
+      "isNormal": false,
+      "isPoster": true
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/Cartellone_Fossili_marini_Cinzel__e8ca16a5c9.png",
+      "originalName": "Cartellone · Fossili marini · Cinzel",
+      "width": 2048,
+      "height": 859,
+      "isSrgb": true,
+      "isNormal": false,
+      "isPoster": true
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/B01_S01_Denario_Romano_Texture_03__cd0e5fb0ae.png",
+      "originalName": "B01_S01_Denario_Romano_Texture_03",
+      "width": 1024,
+      "height": 1024,
+      "isSrgb": true,
+      "isNormal": false,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/Baked_Denario_Romano_NM_1K__9f4cb65e00.png",
+      "originalName": "Baked_Denario_Romano_NM_1K",
+      "width": 1024,
+      "height": 1024,
+      "isSrgb": false,
+      "isNormal": true,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/B01_S01_Denario_Romano_Texture_01__6aa8414f72.png",
+      "originalName": "B01_S01_Denario_Romano_Texture_01",
+      "width": 1024,
+      "height": 1024,
+      "isSrgb": true,
+      "isNormal": false,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/B01_S01_Denario_Romano_Texture_02__1c04d6c312.png",
+      "originalName": "B01_S01_Denario_Romano_Texture_02",
+      "width": 1024,
+      "height": 1024,
+      "isSrgb": false,
+      "isNormal": false,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/Baked_Tetradramma_NM_1K__25f86d3e1a.png",
+      "originalName": "Baked_Tetradramma_NM_1K",
+      "width": 1024,
+      "height": 1024,
+      "isSrgb": false,
+      "isNormal": true,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/B02_S01_Tetradramma_Siracusa_Texture_02__e7d81b1a70.png",
+      "originalName": "B02_S01_Tetradramma_Siracusa_Texture_02",
+      "width": 1024,
+      "height": 1024,
+      "isSrgb": false,
+      "isNormal": false,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/B02_S01_Tetradramma_Siracusa_Texture_01__094fe74227.jpg",
+      "originalName": "B02_S01_Tetradramma_Siracusa_Texture_01",
+      "width": 1024,
+      "height": 1024,
+      "isSrgb": true,
+      "isNormal": false,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/B05_S02_Kylix_Texture_02__fd0d2b3ce5.png",
+      "originalName": "B05_S02_Kylix_Texture_02",
+      "width": 1024,
+      "height": 1024,
+      "isSrgb": true,
+      "isNormal": false,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/Baked_Kylix_NM_1K__d037e3d80f.png",
+      "originalName": "Baked_Kylix_NM_1K",
+      "width": 1024,
+      "height": 1024,
+      "isSrgb": false,
+      "isNormal": true,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/B05_S02_Kylix_Texture_01__94fa3a8554.jpg",
+      "originalName": "B05_S02_Kylix_Texture_01",
+      "width": 1024,
+      "height": 1024,
+      "isSrgb": true,
+      "isNormal": false,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/B05_S02_Kylix_Texture_03__b9c5722759.png",
+      "originalName": "B05_S02_Kylix_Texture_03",
+      "width": 1024,
+      "height": 1024,
+      "isSrgb": false,
+      "isNormal": false,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/Baked_Lekythos_MET_NM_1K__880b62a943.png",
+      "originalName": "Baked_Lekythos_MET_NM_1K",
+      "width": 1024,
+      "height": 1024,
+      "isSrgb": false,
+      "isNormal": true,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/B04_S02_Lekythos_MET_Texture_01__e65c7d9f58.png",
+      "originalName": "B04_S02_Lekythos_MET_Texture_01",
+      "width": 1024,
+      "height": 1024,
+      "isSrgb": true,
+      "isNormal": false,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/PRI_fern_NM_1K__f07fd18eba.png",
+      "originalName": "PRI_fern_NM_1K",
+      "width": 1024,
+      "height": 1024,
+      "isSrgb": false,
+      "isNormal": true,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/PRI_fern_ORM_1K__00ea3c7ae6.png",
+      "originalName": "PRI_fern_ORM_1K",
+      "width": 1024,
+      "height": 1024,
+      "isSrgb": false,
+      "isNormal": false,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/fern__86bd221d76.jpg",
+      "originalName": "fern",
+      "width": 1024,
+      "height": 1024,
+      "isSrgb": true,
+      "isNormal": false,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/PRI_counter_NM_1K__6b88304094.png",
+      "originalName": "PRI_counter_NM_1K",
+      "width": 1024,
+      "height": 1024,
+      "isSrgb": false,
+      "isNormal": true,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/PRI_counter_ORM_1K__3a53de3dc9.png",
+      "originalName": "PRI_counter_ORM_1K",
+      "width": 1024,
+      "height": 1024,
+      "isSrgb": false,
+      "isNormal": false,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/counter__b4bf7e1600.jpg",
+      "originalName": "counter",
+      "width": 1024,
+      "height": 1024,
+      "isSrgb": true,
+      "isNormal": false,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/PRI_tooth_NM_1K__1ef19ba4f4.png",
+      "originalName": "PRI_tooth_NM_1K",
+      "width": 1024,
+      "height": 1024,
+      "isSrgb": false,
+      "isNormal": true,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/PRI_tooth_ORM_1K__7dafa81dfe.png",
+      "originalName": "PRI_tooth_ORM_1K",
+      "width": 1024,
+      "height": 1024,
+      "isSrgb": false,
+      "isNormal": false,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/tooth__e8b9112f67.jpg",
+      "originalName": "tooth",
+      "width": 1024,
+      "height": 1024,
+      "isSrgb": true,
+      "isNormal": false,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/PRI_Ammonite_NM_1K__3de44b8b44.png",
+      "originalName": "PRI_Ammonite_NM_1K",
+      "width": 1024,
+      "height": 1024,
+      "isSrgb": false,
+      "isNormal": true,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/PRI_Ammonite_ORM_1K__92d694c828.png",
+      "originalName": "PRI_Ammonite_ORM_1K",
+      "width": 1024,
+      "height": 1024,
+      "isSrgb": false,
+      "isNormal": false,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/Ammonite__1646ef2f49.jpg",
+      "originalName": "Ammonite",
+      "width": 1024,
+      "height": 1024,
+      "isSrgb": true,
+      "isNormal": false,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/PRI_Trilobite_NM_1K__ac81b4855e.png",
+      "originalName": "PRI_Trilobite_NM_1K",
+      "width": 1024,
+      "height": 1024,
+      "isSrgb": false,
+      "isNormal": true,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/PRI_Trilobite_ORM_1K__1e378957a7.png",
+      "originalName": "PRI_Trilobite_ORM_1K",
+      "width": 1024,
+      "height": 1024,
+      "isSrgb": false,
+      "isNormal": false,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/Trilobite__09b7f71ab8.jpg",
+      "originalName": "Trilobite",
+      "width": 1024,
+      "height": 1024,
+      "isSrgb": true,
+      "isNormal": false,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/PRI_Brachiopod_NM_1K__adde38a8b7.png",
+      "originalName": "PRI_Brachiopod_NM_1K",
+      "width": 1024,
+      "height": 1024,
+      "isSrgb": false,
+      "isNormal": true,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/PRI_Brachiopod_ORM_1K__2a25498bb3.png",
+      "originalName": "PRI_Brachiopod_ORM_1K",
+      "width": 1024,
+      "height": 1024,
+      "isSrgb": false,
+      "isNormal": false,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/Brachiopod__ef442748da.jpg",
+      "originalName": "Brachiopod",
+      "width": 1024,
+      "height": 1024,
+      "isSrgb": true,
+      "isNormal": false,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/PRI_Echinoid_NM_1K__f525c04f61.png",
+      "originalName": "PRI_Echinoid_NM_1K",
+      "width": 1024,
+      "height": 1024,
+      "isSrgb": false,
+      "isNormal": true,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/PRI_Echinoid_ORM_1K__1ec2287741.png",
+      "originalName": "PRI_Echinoid_ORM_1K",
+      "width": 1024,
+      "height": 1024,
+      "isSrgb": false,
+      "isNormal": false,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/Echinoid__58c28fc445.jpg",
+      "originalName": "Echinoid",
+      "width": 1024,
+      "height": 1024,
+      "isSrgb": true,
+      "isNormal": false,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/Vaso_orig_NM__3e56f8b060.png",
+      "originalName": "Vaso_orig_NM",
+      "width": 1024,
+      "height": 1024,
+      "isSrgb": false,
+      "isNormal": true,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/B02_S02_Vaso_aryballisque_Texture_02__6f679bee4b.png",
+      "originalName": "B02_S02_Vaso_aryballisque_Texture_02",
+      "width": 1024,
+      "height": 1024,
+      "isSrgb": false,
+      "isNormal": false,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/B02_S02_Vaso_aryballisque_Texture_01__5d6134562a.jpg",
+      "originalName": "B02_S02_Vaso_aryballisque_Texture_01",
+      "width": 1024,
+      "height": 1024,
+      "isSrgb": true,
+      "isNormal": false,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/FQ_Terra_Scavo_Normale_1K__8676bed645.png",
+      "originalName": "FQ_Terra_Scavo_Normale_1K",
+      "width": 1024,
+      "height": 1024,
+      "isSrgb": false,
+      "isNormal": true,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/B01_Strato_01_Integro_BaseColor__15c7890bfb.png",
+      "originalName": "B01_Strato_01_Integro_BaseColor",
+      "width": 1024,
+      "height": 1024,
+      "isSrgb": true,
+      "isNormal": false,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/FossilQuest_Buca_01_Terra_BaseColor__82c38c6b8e.png",
+      "originalName": "FossilQuest_Buca_01_Terra_BaseColor",
+      "width": 2048,
+      "height": 2048,
+      "isSrgb": true,
+      "isNormal": false,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/B01_Strato_02_Integro_BaseColor__4a9e82b6ce.png",
+      "originalName": "B01_Strato_02_Integro_BaseColor",
+      "width": 1024,
+      "height": 1024,
+      "isSrgb": true,
+      "isNormal": false,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/B01_Strato_03_Integro_BaseColor__05de709502.png",
+      "originalName": "B01_Strato_03_Integro_BaseColor",
+      "width": 1024,
+      "height": 1024,
+      "isSrgb": true,
+      "isNormal": false,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/B02_Strato_01_Integro_BaseColor__b1776390c2.png",
+      "originalName": "B02_Strato_01_Integro_BaseColor",
+      "width": 1024,
+      "height": 1024,
+      "isSrgb": true,
+      "isNormal": false,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/FossilQuest_Buca_02_Terra_BaseColor__917517c12e.png",
+      "originalName": "FossilQuest_Buca_02_Terra_BaseColor",
+      "width": 2048,
+      "height": 2048,
+      "isSrgb": true,
+      "isNormal": false,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/B02_Strato_02_Integro_BaseColor__071cee74fb.png",
+      "originalName": "B02_Strato_02_Integro_BaseColor",
+      "width": 1024,
+      "height": 1024,
+      "isSrgb": true,
+      "isNormal": false,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/B02_Strato_03_Integro_BaseColor__0e39836a9e.png",
+      "originalName": "B02_Strato_03_Integro_BaseColor",
+      "width": 1024,
+      "height": 1024,
+      "isSrgb": true,
+      "isNormal": false,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/B03_Strato_01_Integro_BaseColor__8e074cbedb.png",
+      "originalName": "B03_Strato_01_Integro_BaseColor",
+      "width": 1024,
+      "height": 1024,
+      "isSrgb": true,
+      "isNormal": false,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/FossilQuest_Buca_03_Terra_BaseColor__8b8d679010.png",
+      "originalName": "FossilQuest_Buca_03_Terra_BaseColor",
+      "width": 2048,
+      "height": 2048,
+      "isSrgb": true,
+      "isNormal": false,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/B03_Strato_02_Integro_BaseColor__e5069a37dd.png",
+      "originalName": "B03_Strato_02_Integro_BaseColor",
+      "width": 1024,
+      "height": 1024,
+      "isSrgb": true,
+      "isNormal": false,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/B03_Strato_03_Integro_BaseColor__ad6b2bd625.png",
+      "originalName": "B03_Strato_03_Integro_BaseColor",
+      "width": 1024,
+      "height": 1024,
+      "isSrgb": true,
+      "isNormal": false,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/B04_Strato_01_Integro_BaseColor__b20fe34644.png",
+      "originalName": "B04_Strato_01_Integro_BaseColor",
+      "width": 1024,
+      "height": 1024,
+      "isSrgb": true,
+      "isNormal": false,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/FossilQuest_Buca_04_Terra_BaseColor__3c9ce7525b.png",
+      "originalName": "FossilQuest_Buca_04_Terra_BaseColor",
+      "width": 2048,
+      "height": 2048,
+      "isSrgb": true,
+      "isNormal": false,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/B04_Strato_02_Integro_BaseColor__8f51cedc70.png",
+      "originalName": "B04_Strato_02_Integro_BaseColor",
+      "width": 1024,
+      "height": 1024,
+      "isSrgb": true,
+      "isNormal": false,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/B04_Strato_03_Integro_BaseColor__4ad55e1cc6.png",
+      "originalName": "B04_Strato_03_Integro_BaseColor",
+      "width": 1024,
+      "height": 1024,
+      "isSrgb": true,
+      "isNormal": false,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/B05_Strato_01_Integro_BaseColor__9b4b60a783.png",
+      "originalName": "B05_Strato_01_Integro_BaseColor",
+      "width": 1024,
+      "height": 1024,
+      "isSrgb": true,
+      "isNormal": false,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/FossilQuest_Buca_05_Terra_BaseColor__5eaece74df.png",
+      "originalName": "FossilQuest_Buca_05_Terra_BaseColor",
+      "width": 2048,
+      "height": 2048,
+      "isSrgb": true,
+      "isNormal": false,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/B05_Strato_02_Integro_BaseColor__35223bc9d8.png",
+      "originalName": "B05_Strato_02_Integro_BaseColor",
+      "width": 1024,
+      "height": 1024,
+      "isSrgb": true,
+      "isNormal": false,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/B05_Strato_03_Integro_BaseColor__147802f836.png",
+      "originalName": "B05_Strato_03_Integro_BaseColor",
+      "width": 1024,
+      "height": 1024,
+      "isSrgb": true,
+      "isNormal": false,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/FQ_Terra_FX_Normale_512__88a4a4c208.png",
+      "originalName": "FQ_Terra_FX_Normale_512",
+      "width": 512,
+      "height": 512,
+      "isSrgb": false,
+      "isNormal": true,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/FQ_Terra_FX_Colore_512__a6f89d64fd.png",
+      "originalName": "FQ_Terra_FX_Colore_512",
+      "width": 512,
+      "height": 512,
+      "isSrgb": true,
+      "isNormal": false,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/FQ_Legno_Attrezzi_NM_512__839421eeb8.png",
+      "originalName": "FQ_Legno_Attrezzi_NM_512",
+      "width": 512,
+      "height": 512,
+      "isSrgb": false,
+      "isNormal": true,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/FQ_Legno_Attrezzi_ORM_512__b77d8b07f1.png",
+      "originalName": "FQ_Legno_Attrezzi_ORM_512",
+      "width": 512,
+      "height": 512,
+      "isSrgb": false,
+      "isNormal": false,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/FQ_Legno_Attrezzi_BC_512__f7562dd460.png",
+      "originalName": "FQ_Legno_Attrezzi_BC_512",
+      "width": 512,
+      "height": 512,
+      "isSrgb": true,
+      "isNormal": false,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/FQ_Ghiera_Pennello_NM_512__3c1d5583b0.png",
+      "originalName": "FQ_Ghiera_Pennello_NM_512",
+      "width": 512,
+      "height": 512,
+      "isSrgb": false,
+      "isNormal": true,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/FQ_Ghiera_Pennello_ORM_512__67b84a81e1.png",
+      "originalName": "FQ_Ghiera_Pennello_ORM_512",
+      "width": 512,
+      "height": 512,
+      "isSrgb": false,
+      "isNormal": false,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/FQ_Ghiera_Pennello_BC_512__ad7ecdf7ef.png",
+      "originalName": "FQ_Ghiera_Pennello_BC_512",
+      "width": 512,
+      "height": 512,
+      "isSrgb": true,
+      "isNormal": false,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/FQ_Setole_Pennello_NM_512__6eaef9a933.png",
+      "originalName": "FQ_Setole_Pennello_NM_512",
+      "width": 512,
+      "height": 512,
+      "isSrgb": false,
+      "isNormal": true,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/FQ_Setole_Pennello_ORM_512__0bafec26a4.png",
+      "originalName": "FQ_Setole_Pennello_ORM_512",
+      "width": 512,
+      "height": 512,
+      "isSrgb": false,
+      "isNormal": false,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/FQ_Setole_Pennello_BC_512__0046a37b46.png",
+      "originalName": "FQ_Setole_Pennello_BC_512",
+      "width": 512,
+      "height": 512,
+      "isSrgb": true,
+      "isNormal": false,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/FQ_Acciaio_Attrezzi_NM_512__e9842670b7.png",
+      "originalName": "FQ_Acciaio_Attrezzi_NM_512",
+      "width": 512,
+      "height": 512,
+      "isSrgb": false,
+      "isNormal": true,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/FQ_Acciaio_Attrezzi_ORM_512__91bc6395e8.png",
+      "originalName": "FQ_Acciaio_Attrezzi_ORM_512",
+      "width": 512,
+      "height": 512,
+      "isSrgb": false,
+      "isNormal": false,
+      "isPoster": false
+    },
+    {
+      "assetPath": "Assets/Textures/Quest3_ASTC/FQ_Acciaio_Attrezzi_BC_512__efabbdff5d.png",
+      "originalName": "FQ_Acciaio_Attrezzi_BC_512",
+      "width": 512,
+      "height": 512,
+      "isSrgb": true,
+      "isNormal": false,
+      "isPoster": false
+    }
+  ],
+  "glbs": [
+    {
+      "glbAssetPath": "Assets/Models/01_Ambiente/Cortile.glb",
+      "materials": [
+        {
+          "materialName": "Courtyard_Sand01_PolyHaven",
+          "sharedMaterialAssetName": "Courtyard_Sand01_PolyHaven__0026dfbe3f",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/Sand01_Warm_Color__52f65f0894.png"
+            },
+            {
+              "slotName": "metallicRoughnessTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/sand_01_rough_2k__568eee4572.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/sand_01_nor_gl_2k__b8298e9007.jpg"
+            }
+          ]
+        },
+        {
+          "materialName": "Mat_Mesa_Arenaria_Stratificata",
+          "sharedMaterialAssetName": "Mat_Mesa_Arenaria_Stratificata__76f6a1907f",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Colore_1K__5d747a6007.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Normale_1K__0a36bb309b.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Mat_Mesa_Salvia_Arida",
+          "sharedMaterialAssetName": "Mat_Mesa_Salvia_Arida__bf8bad250a",
+          "slots": []
+        },
+        {
+          "materialName": "Mat_Mesa_Erba_Secca",
+          "sharedMaterialAssetName": "Mat_Mesa_Erba_Secca__0812e18e43",
+          "slots": []
+        }
+      ]
+    },
+    {
+      "glbAssetPath": "Assets/Models/01_Ambiente/Museo.glb",
+      "materials": [
+        {
+          "materialName": "Insegna · Bronzo brunito",
+          "sharedMaterialAssetName": "Insegna_Bronzo_brunito__ce731dd026",
+          "slots": []
+        },
+        {
+          "materialName": "Insegna · Bordo bronzo satinato",
+          "sharedMaterialAssetName": "Insegna_Bordo_bronzo_satinato__9627596a48",
+          "slots": []
+        },
+        {
+          "materialName": "Insegna · Lettere avorio",
+          "sharedMaterialAssetName": "Insegna_Lettere_avorio__041f29b337",
+          "slots": []
+        },
+        {
+          "materialName": "Insegna · Targa museo",
+          "sharedMaterialAssetName": "Insegna_Targa_museo__33da20c1b7",
+          "slots": []
+        },
+        {
+          "materialName": "Museum_Floor_Clean_Concrete",
+          "sharedMaterialAssetName": "Museum_Floor_Clean_Concrete__ebdcb74b62",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/MuseumFloor_Concrete_Color__f3e54acc89.png"
+            },
+            {
+              "slotName": "metallicRoughnessTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Cemento_Museo_ORM_512__c71f8dbf7a.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Cemento_Museo_NM_512__602d62da5a.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Gallery_Baked",
+          "sharedMaterialAssetName": "Gallery_Baked__c00a458ccf",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/Image_0__bb072c1f46.png"
+            },
+            {
+              "slotName": "metallicRoughnessTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/Image_1__168a967b40.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/Image_2__4ded10572e.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Museum_Interior_Plaster",
+          "sharedMaterialAssetName": "Museum_Interior_Plaster__cfd390c795",
+          "slots": [
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Intonaco_Museo_NM_512__d2c69f29e7.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "glbAssetPath": "Assets/Models/01_Ambiente/Recinto.glb",
+      "materials": [
+        {
+          "materialName": "Recinto_Arenaria_Dorata",
+          "sharedMaterialAssetName": "Recinto_Arenaria_Dorata__d319a264fd",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Colore_1K__5d747a6007.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Normale_1K__0a36bb309b.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Recinto_Arenaria_Chiara",
+          "sharedMaterialAssetName": "Recinto_Arenaria_Chiara__c7ba75ab34",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Colore_1K__5d747a6007.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Normale_1K__0a36bb309b.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Recinto_Arenaria_Bruna",
+          "sharedMaterialAssetName": "Recinto_Arenaria_Bruna__896f99f528",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Colore_1K__5d747a6007.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Normale_1K__0a36bb309b.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "glbAssetPath": "Assets/Models/02_Museo/Banco_Ceramiche.glb",
+      "materials": [
+        {
+          "materialName": "Stand museale · Smalto grigio perla",
+          "sharedMaterialAssetName": "Stand_museale_Smalto_grigio_perla__e2ec98b8fc",
+          "slots": []
+        },
+        {
+          "materialName": "Stand museale · Grafite",
+          "sharedMaterialAssetName": "Stand_museale_Grafite__f65ab9a8ce",
+          "slots": []
+        },
+        {
+          "materialName": "Cartellone · Ceramiche greche",
+          "sharedMaterialAssetName": "Cartellone_Ceramiche_greche__b8a07f032a",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/Cartellone_Ceramiche_greche_Larghezza_2_94_m__2b1841af5c.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Cartelloni · Terracotta opaca",
+          "sharedMaterialAssetName": "Cartelloni_Terracotta_opaca__0f65a7dd41",
+          "slots": []
+        },
+        {
+          "materialName": "Stand museale · Alluminio satinato",
+          "sharedMaterialAssetName": "Stand_museale_Alluminio_satinato__e933aa69af",
+          "slots": [
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Alluminio_Museo_NM_512__652a8fbeb7.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Stand museale · Disco magnetico satinato",
+          "sharedMaterialAssetName": "Stand_museale_Disco_magnetico_satinato__38970cf7fb",
+          "slots": [
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Ardesia_Museo_NM_512__64a6298cd3.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Stand museale · Anello indicatore",
+          "sharedMaterialAssetName": "Stand_museale_Anello_indicatore__33ab027d4c",
+          "slots": []
+        },
+        {
+          "materialName": "Stand museale · Piano antracite opaco",
+          "sharedMaterialAssetName": "Stand_museale_Piano_antracite_opaco__93443d3082",
+          "slots": [
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Ardesia_Museo_NM_512__64a6298cd3.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Stand museale · Profilo azzurro",
+          "sharedMaterialAssetName": "Stand_museale_Profilo_azzurro__c4a4c94cc6",
+          "slots": []
+        }
+      ]
+    },
+    {
+      "glbAssetPath": "Assets/Models/02_Museo/Banco_DentiFronde.glb",
+      "materials": [
+        {
+          "materialName": "Stand museale · Smalto grigio perla",
+          "sharedMaterialAssetName": "Stand_museale_Smalto_grigio_perla__e2ec98b8fc",
+          "slots": []
+        },
+        {
+          "materialName": "Cartelloni · Terracotta opaca",
+          "sharedMaterialAssetName": "Cartelloni_Terracotta_opaca__0f65a7dd41",
+          "slots": []
+        },
+        {
+          "materialName": "Stand museale · Grafite",
+          "sharedMaterialAssetName": "Stand_museale_Grafite__f65ab9a8ce",
+          "slots": []
+        },
+        {
+          "materialName": "Cartellone · Fossili animali e vegetali",
+          "sharedMaterialAssetName": "Cartellone_Fossili_animali_e_vegetali__7efd94a812",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/Cartellone_Fossili_animali_e_vegetali_Cinzel__132ae07006.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Stand museale · Piano antracite opaco",
+          "sharedMaterialAssetName": "Stand_museale_Piano_antracite_opaco__93443d3082",
+          "slots": [
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Ardesia_Museo_NM_512__64a6298cd3.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Stand museale · Profilo azzurro",
+          "sharedMaterialAssetName": "Stand_museale_Profilo_azzurro__c4a4c94cc6",
+          "slots": []
+        },
+        {
+          "materialName": "Stand museale · Alluminio satinato",
+          "sharedMaterialAssetName": "Stand_museale_Alluminio_satinato__e933aa69af",
+          "slots": [
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Alluminio_Museo_NM_512__652a8fbeb7.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Stand museale · Disco magnetico satinato",
+          "sharedMaterialAssetName": "Stand_museale_Disco_magnetico_satinato__38970cf7fb",
+          "slots": [
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Ardesia_Museo_NM_512__64a6298cd3.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Stand museale · Anello indicatore",
+          "sharedMaterialAssetName": "Stand_museale_Anello_indicatore__33ab027d4c",
+          "slots": []
+        },
+        {
+          "materialName": "Stand museale · Gomma di appoggio",
+          "sharedMaterialAssetName": "Stand_museale_Gomma_di_appoggio__6bb1583a2e",
+          "slots": []
+        }
+      ]
+    },
+    {
+      "glbAssetPath": "Assets/Models/02_Museo/Banco_Futuri.glb",
+      "materials": [
+        {
+          "materialName": "Stand museale · Smalto grigio perla",
+          "sharedMaterialAssetName": "Stand_museale_Smalto_grigio_perla__e2ec98b8fc",
+          "slots": []
+        },
+        {
+          "materialName": "Stand museale · Grafite",
+          "sharedMaterialAssetName": "Stand_museale_Grafite__f65ab9a8ce",
+          "slots": []
+        },
+        {
+          "materialName": "Cartellone · Monete antiche",
+          "sharedMaterialAssetName": "Cartellone_Monete_antiche__17188dafd7",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/Cartellone_Monete_antiche_Cinzel__abe35b328c.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Cartelloni · Terracotta opaca",
+          "sharedMaterialAssetName": "Cartelloni_Terracotta_opaca__0f65a7dd41",
+          "slots": []
+        },
+        {
+          "materialName": "Stand museale · Piano antracite opaco",
+          "sharedMaterialAssetName": "Stand_museale_Piano_antracite_opaco__93443d3082",
+          "slots": [
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Ardesia_Museo_NM_512__64a6298cd3.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Stand museale · Profilo azzurro",
+          "sharedMaterialAssetName": "Stand_museale_Profilo_azzurro__c4a4c94cc6",
+          "slots": []
+        },
+        {
+          "materialName": "Stand museale · Alluminio satinato",
+          "sharedMaterialAssetName": "Stand_museale_Alluminio_satinato__e933aa69af",
+          "slots": [
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Alluminio_Museo_NM_512__652a8fbeb7.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Stand museale · Disco magnetico satinato",
+          "sharedMaterialAssetName": "Stand_museale_Disco_magnetico_satinato__38970cf7fb",
+          "slots": [
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Ardesia_Museo_NM_512__64a6298cd3.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Stand museale · Anello indicatore",
+          "sharedMaterialAssetName": "Stand_museale_Anello_indicatore__33ab027d4c",
+          "slots": []
+        }
+      ]
+    },
+    {
+      "glbAssetPath": "Assets/Models/02_Museo/Banco_Simmetrie.glb",
+      "materials": [
+        {
+          "materialName": "Stand museale · Smalto grigio perla",
+          "sharedMaterialAssetName": "Stand_museale_Smalto_grigio_perla__e2ec98b8fc",
+          "slots": []
+        },
+        {
+          "materialName": "Cartelloni · Terracotta opaca",
+          "sharedMaterialAssetName": "Cartelloni_Terracotta_opaca__0f65a7dd41",
+          "slots": []
+        },
+        {
+          "materialName": "Stand museale · Grafite",
+          "sharedMaterialAssetName": "Stand_museale_Grafite__f65ab9a8ce",
+          "slots": []
+        },
+        {
+          "materialName": "Cartellone · Ricci e brachiopodi",
+          "sharedMaterialAssetName": "Cartellone_Ricci_e_brachiopodi__a8da232d99",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/Cartellone_Ricci_e_brachiopodi_Cinzel__d090c68f3f.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Stand museale · Piano antracite opaco",
+          "sharedMaterialAssetName": "Stand_museale_Piano_antracite_opaco__93443d3082",
+          "slots": [
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Ardesia_Museo_NM_512__64a6298cd3.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Stand museale · Profilo azzurro",
+          "sharedMaterialAssetName": "Stand_museale_Profilo_azzurro__c4a4c94cc6",
+          "slots": []
+        },
+        {
+          "materialName": "Stand museale · Alluminio satinato",
+          "sharedMaterialAssetName": "Stand_museale_Alluminio_satinato__e933aa69af",
+          "slots": [
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Alluminio_Museo_NM_512__652a8fbeb7.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Stand museale · Disco magnetico satinato",
+          "sharedMaterialAssetName": "Stand_museale_Disco_magnetico_satinato__38970cf7fb",
+          "slots": [
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Ardesia_Museo_NM_512__64a6298cd3.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Stand museale · Anello indicatore",
+          "sharedMaterialAssetName": "Stand_museale_Anello_indicatore__33ab027d4c",
+          "slots": []
+        },
+        {
+          "materialName": "Stand museale · Gomma di appoggio",
+          "sharedMaterialAssetName": "Stand_museale_Gomma_di_appoggio__6bb1583a2e",
+          "slots": []
+        }
+      ]
+    },
+    {
+      "glbAssetPath": "Assets/Models/02_Museo/Banco_Spirali.glb",
+      "materials": [
+        {
+          "materialName": "Stand museale · Smalto grigio perla",
+          "sharedMaterialAssetName": "Stand_museale_Smalto_grigio_perla__e2ec98b8fc",
+          "slots": []
+        },
+        {
+          "materialName": "Cartelloni · Terracotta opaca",
+          "sharedMaterialAssetName": "Cartelloni_Terracotta_opaca__0f65a7dd41",
+          "slots": []
+        },
+        {
+          "materialName": "Stand museale · Grafite",
+          "sharedMaterialAssetName": "Stand_museale_Grafite__f65ab9a8ce",
+          "slots": []
+        },
+        {
+          "materialName": "Cartellone · Fossili marini",
+          "sharedMaterialAssetName": "Cartellone_Fossili_marini__f8469811f0",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/Cartellone_Fossili_marini_Cinzel__e8ca16a5c9.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Stand museale · Piano antracite opaco",
+          "sharedMaterialAssetName": "Stand_museale_Piano_antracite_opaco__93443d3082",
+          "slots": [
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Ardesia_Museo_NM_512__64a6298cd3.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Stand museale · Profilo azzurro",
+          "sharedMaterialAssetName": "Stand_museale_Profilo_azzurro__c4a4c94cc6",
+          "slots": []
+        },
+        {
+          "materialName": "Stand museale · Alluminio satinato",
+          "sharedMaterialAssetName": "Stand_museale_Alluminio_satinato__e933aa69af",
+          "slots": [
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Alluminio_Museo_NM_512__652a8fbeb7.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Stand museale · Disco magnetico satinato",
+          "sharedMaterialAssetName": "Stand_museale_Disco_magnetico_satinato__38970cf7fb",
+          "slots": [
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Ardesia_Museo_NM_512__64a6298cd3.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Stand museale · Anello indicatore",
+          "sharedMaterialAssetName": "Stand_museale_Anello_indicatore__33ab027d4c",
+          "slots": []
+        },
+        {
+          "materialName": "Stand museale · Gomma di appoggio",
+          "sharedMaterialAssetName": "Stand_museale_Gomma_di_appoggio__6bb1583a2e",
+          "slots": []
+        }
+      ]
+    },
+    {
+      "glbAssetPath": "Assets/Models/02_Museo/Pedana_Triceratopo.glb",
+      "materials": [
+        {
+          "materialName": "Stand museale · Grafite",
+          "sharedMaterialAssetName": "Stand_museale_Grafite__f65ab9a8ce",
+          "slots": []
+        },
+        {
+          "materialName": "Stand museale · Alluminio satinato",
+          "sharedMaterialAssetName": "Stand_museale_Alluminio_satinato__e933aa69af",
+          "slots": [
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Alluminio_Museo_NM_512__652a8fbeb7.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Stand museale · Smalto grigio perla",
+          "sharedMaterialAssetName": "Stand_museale_Smalto_grigio_perla__e2ec98b8fc",
+          "slots": []
+        },
+        {
+          "materialName": "Triceratopo · Piano ardesia satinata",
+          "sharedMaterialAssetName": "Triceratopo_Piano_ardesia_satinata__f5908cb9df",
+          "slots": [
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Ardesia_Museo_NM_512__64a6298cd3.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Stand museale · Inchiostro ardesia",
+          "sharedMaterialAssetName": "Stand_museale_Inchiostro_ardesia__f01df68e76",
+          "slots": []
+        }
+      ]
+    },
+    {
+      "glbAssetPath": "Assets/Models/02_Museo/Reperti_Esposizione/Reperto_Esposizione_Futuro_A.glb",
+      "materials": [
+        {
+          "materialName": "B01_S01_Denario_Romano_APM05166_aligned",
+          "sharedMaterialAssetName": "B01_S01_Denario_Romano_APM05166_aligned__abd70459f5",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/B01_S01_Denario_Romano_Texture_01__6aa8414f72.png"
+            },
+            {
+              "slotName": "metallicRoughnessTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/B01_S01_Denario_Romano_Texture_02__1c04d6c312.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/Baked_Denario_Romano_NM_1K__9f4cb65e00.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "glbAssetPath": "Assets/Models/02_Museo/Reperti_Esposizione/Reperto_Esposizione_Futuro_B.glb",
+      "materials": [
+        {
+          "materialName": "B02_S01_Tetradramma_Siracusa_material0",
+          "sharedMaterialAssetName": "B02_S01_Tetradramma_Siracusa_material0__f273d0cccb",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/B02_S01_Tetradramma_Siracusa_Texture_01__094fe74227.jpg"
+            },
+            {
+              "slotName": "metallicRoughnessTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/B02_S01_Tetradramma_Siracusa_Texture_02__e7d81b1a70.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/Baked_Tetradramma_NM_1K__25f86d3e1a.png"
+            },
+            {
+              "slotName": "occlusionTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/B02_S01_Tetradramma_Siracusa_Texture_02__e7d81b1a70.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "glbAssetPath": "Assets/Models/02_Museo/Reperti_Esposizione/Reperto_Esposizione_Kylix.glb",
+      "materials": [
+        {
+          "materialName": "B05_S02_Kylix_1915.718_Kylix_Mats",
+          "sharedMaterialAssetName": "B05_S02_Kylix_1915_718_Kylix_Mats__56f7baf51a",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/B05_S02_Kylix_Texture_01__94fa3a8554.jpg"
+            },
+            {
+              "slotName": "metallicRoughnessTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/B05_S02_Kylix_Texture_03__b9c5722759.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/Baked_Kylix_NM_1K__d037e3d80f.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "glbAssetPath": "Assets/Models/02_Museo/Reperti_Esposizione/Reperto_Esposizione_Lekythos_MET.glb",
+      "materials": [
+        {
+          "materialName": "B04_S02_Lekythos_MET_Material",
+          "sharedMaterialAssetName": "B04_S02_Lekythos_MET_Material__ce98a2662c",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/B04_S02_Lekythos_MET_Texture_01__e65c7d9f58.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/Baked_Lekythos_MET_NM_1K__880b62a943.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "glbAssetPath": "Assets/Models/02_Museo/Reperti_Esposizione/Reperto_Esposizione_PRI_42681.glb",
+      "materials": [
+        {
+          "materialName": "PRI_fern_Albedo",
+          "sharedMaterialAssetName": "PRI_fern_Albedo__23499e27ea",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/fern__86bd221d76.jpg"
+            },
+            {
+              "slotName": "metallicRoughnessTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/PRI_fern_ORM_1K__00ea3c7ae6.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/PRI_fern_NM_1K__f07fd18eba.png"
+            },
+            {
+              "slotName": "occlusionTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/PRI_fern_ORM_1K__00ea3c7ae6.png"
+            }
+          ]
+        },
+        {
+          "materialName": "PRI_counter_Albedo",
+          "sharedMaterialAssetName": "PRI_counter_Albedo__4d4f528588",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/counter__b4bf7e1600.jpg"
+            },
+            {
+              "slotName": "metallicRoughnessTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/PRI_counter_ORM_1K__3a53de3dc9.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/PRI_counter_NM_1K__6b88304094.png"
+            },
+            {
+              "slotName": "occlusionTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/PRI_counter_ORM_1K__3a53de3dc9.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "glbAssetPath": "Assets/Models/02_Museo/Reperti_Esposizione/Reperto_Esposizione_PRI_55188.glb",
+      "materials": [
+        {
+          "materialName": "PRI_tooth_Albedo",
+          "sharedMaterialAssetName": "PRI_tooth_Albedo__94df019e71",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/tooth__e8b9112f67.jpg"
+            },
+            {
+              "slotName": "metallicRoughnessTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/PRI_tooth_ORM_1K__7dafa81dfe.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/PRI_tooth_NM_1K__1ef19ba4f4.png"
+            },
+            {
+              "slotName": "occlusionTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/PRI_tooth_ORM_1K__7dafa81dfe.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "glbAssetPath": "Assets/Models/02_Museo/Reperti_Esposizione/Reperto_Esposizione_PRI_70598.glb",
+      "materials": [
+        {
+          "materialName": "PRI_Ammonite_Albedo",
+          "sharedMaterialAssetName": "PRI_Ammonite_Albedo__382bcaea4a",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/Ammonite__1646ef2f49.jpg"
+            },
+            {
+              "slotName": "metallicRoughnessTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/PRI_Ammonite_ORM_1K__92d694c828.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/PRI_Ammonite_NM_1K__3de44b8b44.png"
+            },
+            {
+              "slotName": "occlusionTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/PRI_Ammonite_ORM_1K__92d694c828.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "glbAssetPath": "Assets/Models/02_Museo/Reperti_Esposizione/Reperto_Esposizione_PRI_70754.glb",
+      "materials": [
+        {
+          "materialName": "PRI_Trilobite_Albedo",
+          "sharedMaterialAssetName": "PRI_Trilobite_Albedo__4ab097de29",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/Trilobite__09b7f71ab8.jpg"
+            },
+            {
+              "slotName": "metallicRoughnessTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/PRI_Trilobite_ORM_1K__1e378957a7.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/PRI_Trilobite_NM_1K__ac81b4855e.png"
+            },
+            {
+              "slotName": "occlusionTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/PRI_Trilobite_ORM_1K__1e378957a7.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "glbAssetPath": "Assets/Models/02_Museo/Reperti_Esposizione/Reperto_Esposizione_PRI_76916.glb",
+      "materials": [
+        {
+          "materialName": "PRI_Brachiopod_Albedo",
+          "sharedMaterialAssetName": "PRI_Brachiopod_Albedo__ebcd835fcd",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/Brachiopod__ef442748da.jpg"
+            },
+            {
+              "slotName": "metallicRoughnessTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/PRI_Brachiopod_ORM_1K__2a25498bb3.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/PRI_Brachiopod_NM_1K__adde38a8b7.png"
+            },
+            {
+              "slotName": "occlusionTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/PRI_Brachiopod_ORM_1K__2a25498bb3.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "glbAssetPath": "Assets/Models/02_Museo/Reperti_Esposizione/Reperto_Esposizione_PRI_78786.glb",
+      "materials": [
+        {
+          "materialName": "PRI_Echinoid_Albedo",
+          "sharedMaterialAssetName": "PRI_Echinoid_Albedo__5e1a830bee",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/Echinoid__58c28fc445.jpg"
+            },
+            {
+              "slotName": "metallicRoughnessTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/PRI_Echinoid_ORM_1K__1ec2287741.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/PRI_Echinoid_NM_1K__f525c04f61.png"
+            },
+            {
+              "slotName": "occlusionTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/PRI_Echinoid_ORM_1K__1ec2287741.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "glbAssetPath": "Assets/Models/02_Museo/Reperti_Esposizione/Reperto_Esposizione_Vaso_aryballisque.glb",
+      "materials": [
+        {
+          "materialName": "B02_S02_Vaso_aryballisque_defaultMat",
+          "sharedMaterialAssetName": "B02_S02_Vaso_aryballisque_defaultMat__f8138658b0",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/B02_S02_Vaso_aryballisque_Texture_01__5d6134562a.jpg"
+            },
+            {
+              "slotName": "metallicRoughnessTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/B02_S02_Vaso_aryballisque_Texture_02__6f679bee4b.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/Vaso_orig_NM__3e56f8b060.png"
+            },
+            {
+              "slotName": "occlusionTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/B02_S02_Vaso_aryballisque_Texture_02__6f679bee4b.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "glbAssetPath": "Assets/Models/02_Museo/Supporto_Strumenti_Scavo.glb",
+      "materials": [
+        {
+          "materialName": "Cartelloni · Terracotta opaca",
+          "sharedMaterialAssetName": "Cartelloni_Terracotta_opaca__a8725c4d8a",
+          "slots": []
+        },
+        {
+          "materialName": "Cartelloni · Fondo bruno",
+          "sharedMaterialAssetName": "Cartelloni_Fondo_bruno__d6cffe8eda",
+          "slots": []
+        },
+        {
+          "materialName": "Cartelloni · Filetto sabbia",
+          "sharedMaterialAssetName": "Cartelloni_Filetto_sabbia__fd0fa082a3",
+          "slots": []
+        },
+        {
+          "materialName": "Ottone patinato",
+          "sharedMaterialAssetName": "Ottone_patinato__aed7827441",
+          "slots": []
+        },
+        {
+          "materialName": "Cartelloni · Avorio",
+          "sharedMaterialAssetName": "Cartelloni_Avorio__257c18e438",
+          "slots": []
+        },
+        {
+          "materialName": "Ferro brunito",
+          "sharedMaterialAssetName": "Ferro_brunito__e00e03d6cf",
+          "slots": []
+        },
+        {
+          "materialName": "Gomma da presa",
+          "sharedMaterialAssetName": "Gomma_da_presa__f361f834c7",
+          "slots": []
+        }
+      ]
+    },
+    {
+      "glbAssetPath": "Assets/Models/03_Buche/Buca_01/Buca_01.glb",
+      "materials": [
+        {
+          "materialName": "B01_Strato_01_Integro_Terra",
+          "sharedMaterialAssetName": "B01_Strato_01_Integro_Terra__9e9578046b",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/B01_Strato_01_Integro_BaseColor__15c7890bfb.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Terra_Scavo_Normale_1K__8676bed645.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Buca01_Scavabile_01_Superficie_area_scavo",
+          "sharedMaterialAssetName": "Buca01_Scavabile_01_Superficie_area_scavo__c969fe2688",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FossilQuest_Buca_01_Terra_BaseColor__82c38c6b8e.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Terra_Scavo_Normale_1K__8676bed645.png"
+            }
+          ]
+        },
+        {
+          "materialName": "B01_Strato_02_Integro_Terra",
+          "sharedMaterialAssetName": "B01_Strato_02_Integro_Terra__06c84ea796",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/B01_Strato_02_Integro_BaseColor__4a9e82b6ce.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Terra_Scavo_Normale_1K__8676bed645.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Buca01_Scavabile_02_Terracotta",
+          "sharedMaterialAssetName": "Buca01_Scavabile_02_Terracotta__cb6bfc6b6b",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FossilQuest_Buca_01_Terra_BaseColor__82c38c6b8e.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Terra_Scavo_Normale_1K__8676bed645.png"
+            }
+          ]
+        },
+        {
+          "materialName": "B01_Strato_03_Integro_Terra",
+          "sharedMaterialAssetName": "B01_Strato_03_Integro_Terra__a509a0c71b",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/B01_Strato_03_Integro_BaseColor__05de709502.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Terra_Scavo_Normale_1K__8676bed645.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Buca01_Scavabile_03_Bruno_scuro",
+          "sharedMaterialAssetName": "Buca01_Scavabile_03_Bruno_scuro__f73954808b",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FossilQuest_Buca_01_Terra_BaseColor__82c38c6b8e.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Terra_Scavo_Normale_1K__8676bed645.png"
+            }
+          ]
+        },
+        {
+          "materialName": "B01_Sedimento_01_Sabbia_ocra",
+          "sharedMaterialAssetName": "B01_Sedimento_01_Sabbia_ocra__a4c2ac150c",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/Sand01_Warm_Color__52f65f0894.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/sand_01_nor_gl_2k__b8298e9007.jpg"
+            }
+          ]
+        },
+        {
+          "materialName": "B01_Sedimento_02_Terracotta",
+          "sharedMaterialAssetName": "B01_Sedimento_02_Terracotta__fa472dfc6e",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/Sand01_Warm_Color__52f65f0894.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/sand_01_nor_gl_2k__b8298e9007.jpg"
+            }
+          ]
+        },
+        {
+          "materialName": "B01_Sedimento_03_Bruno_scuro",
+          "sharedMaterialAssetName": "B01_Sedimento_03_Bruno_scuro__0c98195bc6",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/Sand01_Warm_Color__52f65f0894.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/sand_01_nor_gl_2k__b8298e9007.jpg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "glbAssetPath": "Assets/Models/03_Buche/Buca_01/Rocce/B01_Roccia_01.glb",
+      "materials": [
+        {
+          "materialName": "Nodulo_Arenaria_1",
+          "sharedMaterialAssetName": "Nodulo_Arenaria_1__14c5e21910",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Colore_1K__5d747a6007.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Normale_1K__0a36bb309b.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Nodulo_Arenaria_2",
+          "sharedMaterialAssetName": "Nodulo_Arenaria_2__11de08269b",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Colore_1K__5d747a6007.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Normale_1K__0a36bb309b.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Nodulo_Arenaria_3",
+          "sharedMaterialAssetName": "Nodulo_Arenaria_3__f96a2a233e",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Colore_1K__5d747a6007.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Normale_1K__0a36bb309b.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Nodulo_Arenaria_4",
+          "sharedMaterialAssetName": "Nodulo_Arenaria_4__34e17db80e",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Colore_1K__5d747a6007.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Normale_1K__0a36bb309b.png"
+            }
+          ]
+        },
+        {
+          "materialName": "PRI_Ammonite_Albedo",
+          "sharedMaterialAssetName": "PRI_Ammonite_Albedo__382bcaea4a",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/Ammonite__1646ef2f49.jpg"
+            },
+            {
+              "slotName": "metallicRoughnessTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/PRI_Ammonite_ORM_1K__92d694c828.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/PRI_Ammonite_NM_1K__3de44b8b44.png"
+            },
+            {
+              "slotName": "occlusionTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/PRI_Ammonite_ORM_1K__92d694c828.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "glbAssetPath": "Assets/Models/03_Buche/Buca_01/Rocce/B01_Roccia_02.glb",
+      "materials": [
+        {
+          "materialName": "Nodulo_Ocra_1",
+          "sharedMaterialAssetName": "Nodulo_Ocra_1__cfd1c949e6",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Colore_1K__5d747a6007.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Normale_1K__0a36bb309b.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Nodulo_Ocra_2",
+          "sharedMaterialAssetName": "Nodulo_Ocra_2__94d45f9b64",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Colore_1K__5d747a6007.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Normale_1K__0a36bb309b.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Nodulo_Ocra_3",
+          "sharedMaterialAssetName": "Nodulo_Ocra_3__56e1dd79dd",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Colore_1K__5d747a6007.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Normale_1K__0a36bb309b.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Nodulo_Ocra_4",
+          "sharedMaterialAssetName": "Nodulo_Ocra_4__f7baf5a37a",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Colore_1K__5d747a6007.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Normale_1K__0a36bb309b.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "glbAssetPath": "Assets/Models/03_Buche/Buca_02/Buca_02.glb",
+      "materials": [
+        {
+          "materialName": "B02_Strato_01_Integro_Terra",
+          "sharedMaterialAssetName": "B02_Strato_01_Integro_Terra__92439712f8",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/B02_Strato_01_Integro_BaseColor__b1776390c2.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Terra_Scavo_Normale_1K__8676bed645.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Buca02_Scavabile_01_Superficie_area_scavo",
+          "sharedMaterialAssetName": "Buca02_Scavabile_01_Superficie_area_scavo__5dcadc2576",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FossilQuest_Buca_02_Terra_BaseColor__917517c12e.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Terra_Scavo_Normale_1K__8676bed645.png"
+            }
+          ]
+        },
+        {
+          "materialName": "B02_Strato_02_Integro_Terra",
+          "sharedMaterialAssetName": "B02_Strato_02_Integro_Terra__51a231947b",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/B02_Strato_02_Integro_BaseColor__071cee74fb.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Terra_Scavo_Normale_1K__8676bed645.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Buca02_Scavabile_02_Terracotta",
+          "sharedMaterialAssetName": "Buca02_Scavabile_02_Terracotta__f5dbce8805",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FossilQuest_Buca_02_Terra_BaseColor__917517c12e.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Terra_Scavo_Normale_1K__8676bed645.png"
+            }
+          ]
+        },
+        {
+          "materialName": "B02_Strato_03_Integro_Terra",
+          "sharedMaterialAssetName": "B02_Strato_03_Integro_Terra__3c450a0986",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/B02_Strato_03_Integro_BaseColor__0e39836a9e.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Terra_Scavo_Normale_1K__8676bed645.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Buca02_Scavabile_03_Bruno_scuro",
+          "sharedMaterialAssetName": "Buca02_Scavabile_03_Bruno_scuro__1ce2f314ea",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FossilQuest_Buca_02_Terra_BaseColor__917517c12e.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Terra_Scavo_Normale_1K__8676bed645.png"
+            }
+          ]
+        },
+        {
+          "materialName": "B02_Sedimento_01_Sabbia_ocra",
+          "sharedMaterialAssetName": "B02_Sedimento_01_Sabbia_ocra__c479eba869",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/Sand01_Warm_Color__52f65f0894.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/sand_01_nor_gl_2k__b8298e9007.jpg"
+            }
+          ]
+        },
+        {
+          "materialName": "B02_Sedimento_02_Terracotta",
+          "sharedMaterialAssetName": "B02_Sedimento_02_Terracotta__49c5b6c3fa",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/Sand01_Warm_Color__52f65f0894.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/sand_01_nor_gl_2k__b8298e9007.jpg"
+            }
+          ]
+        },
+        {
+          "materialName": "B02_Sedimento_03_Bruno_scuro",
+          "sharedMaterialAssetName": "B02_Sedimento_03_Bruno_scuro__e58e8cfd80",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/Sand01_Warm_Color__52f65f0894.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/sand_01_nor_gl_2k__b8298e9007.jpg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "glbAssetPath": "Assets/Models/03_Buche/Buca_02/Reperti/B02_S01_Tetradramma_Siracusa.glb",
+      "materials": [
+        {
+          "materialName": "B02_S01_Tetradramma_Siracusa_material0",
+          "sharedMaterialAssetName": "B02_S01_Tetradramma_Siracusa_material0__5c10e9dfad",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/B02_S01_Tetradramma_Siracusa_Texture_01__094fe74227.jpg"
+            },
+            {
+              "slotName": "metallicRoughnessTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/B02_S01_Tetradramma_Siracusa_Texture_02__e7d81b1a70.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/Baked_Tetradramma_NM_1K__25f86d3e1a.png"
+            },
+            {
+              "slotName": "occlusionTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/B02_S01_Tetradramma_Siracusa_Texture_02__e7d81b1a70.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "glbAssetPath": "Assets/Models/03_Buche/Buca_02/Reperti/B02_S02_Vaso_aryballisque.glb",
+      "materials": [
+        {
+          "materialName": "B02_S02_Vaso_aryballisque_defaultMat",
+          "sharedMaterialAssetName": "B02_S02_Vaso_aryballisque_defaultMat__f8138658b0",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/B02_S02_Vaso_aryballisque_Texture_01__5d6134562a.jpg"
+            },
+            {
+              "slotName": "metallicRoughnessTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/B02_S02_Vaso_aryballisque_Texture_02__6f679bee4b.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/Vaso_orig_NM__3e56f8b060.png"
+            },
+            {
+              "slotName": "occlusionTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/B02_S02_Vaso_aryballisque_Texture_02__6f679bee4b.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "glbAssetPath": "Assets/Models/03_Buche/Buca_02/Rocce/B02_Roccia_01.glb",
+      "materials": [
+        {
+          "materialName": "Nodulo_Calcare_1",
+          "sharedMaterialAssetName": "Nodulo_Calcare_1__e2c71db4ec",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Colore_1K__5d747a6007.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Normale_1K__0a36bb309b.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Nodulo_Calcare_2",
+          "sharedMaterialAssetName": "Nodulo_Calcare_2__ffd8772aee",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Colore_1K__5d747a6007.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Normale_1K__0a36bb309b.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Nodulo_Calcare_3",
+          "sharedMaterialAssetName": "Nodulo_Calcare_3__bfc3312f95",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Colore_1K__5d747a6007.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Normale_1K__0a36bb309b.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Nodulo_Calcare_4",
+          "sharedMaterialAssetName": "Nodulo_Calcare_4__f7a36ab1b8",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Colore_1K__5d747a6007.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Normale_1K__0a36bb309b.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "glbAssetPath": "Assets/Models/03_Buche/Buca_02/Rocce/B02_Roccia_02.glb",
+      "materials": [
+        {
+          "materialName": "Nodulo_Ocra_1",
+          "sharedMaterialAssetName": "Nodulo_Ocra_1__cfd1c949e6",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Colore_1K__5d747a6007.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Normale_1K__0a36bb309b.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Nodulo_Ocra_2",
+          "sharedMaterialAssetName": "Nodulo_Ocra_2__94d45f9b64",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Colore_1K__5d747a6007.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Normale_1K__0a36bb309b.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Nodulo_Ocra_3",
+          "sharedMaterialAssetName": "Nodulo_Ocra_3__56e1dd79dd",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Colore_1K__5d747a6007.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Normale_1K__0a36bb309b.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Nodulo_Ocra_4",
+          "sharedMaterialAssetName": "Nodulo_Ocra_4__f7baf5a37a",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Colore_1K__5d747a6007.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Normale_1K__0a36bb309b.png"
+            }
+          ]
+        },
+        {
+          "materialName": "PRI_Trilobite_Albedo",
+          "sharedMaterialAssetName": "PRI_Trilobite_Albedo__4ab097de29",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/Trilobite__09b7f71ab8.jpg"
+            },
+            {
+              "slotName": "metallicRoughnessTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/PRI_Trilobite_ORM_1K__1e378957a7.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/PRI_Trilobite_NM_1K__ac81b4855e.png"
+            },
+            {
+              "slotName": "occlusionTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/PRI_Trilobite_ORM_1K__1e378957a7.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "glbAssetPath": "Assets/Models/03_Buche/Buca_03/Buca_03.glb",
+      "materials": [
+        {
+          "materialName": "B03_Strato_01_Integro_Terra",
+          "sharedMaterialAssetName": "B03_Strato_01_Integro_Terra__d653882456",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/B03_Strato_01_Integro_BaseColor__8e074cbedb.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Terra_Scavo_Normale_1K__8676bed645.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Buca03_Scavabile_01_Superficie_area_scavo",
+          "sharedMaterialAssetName": "Buca03_Scavabile_01_Superficie_area_scavo__6ce3b15964",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FossilQuest_Buca_03_Terra_BaseColor__8b8d679010.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Terra_Scavo_Normale_1K__8676bed645.png"
+            }
+          ]
+        },
+        {
+          "materialName": "B03_Strato_02_Integro_Terra",
+          "sharedMaterialAssetName": "B03_Strato_02_Integro_Terra__c6851695a8",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/B03_Strato_02_Integro_BaseColor__e5069a37dd.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Terra_Scavo_Normale_1K__8676bed645.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Buca03_Scavabile_02_Terracotta",
+          "sharedMaterialAssetName": "Buca03_Scavabile_02_Terracotta__efe7986de8",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FossilQuest_Buca_03_Terra_BaseColor__8b8d679010.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Terra_Scavo_Normale_1K__8676bed645.png"
+            }
+          ]
+        },
+        {
+          "materialName": "B03_Strato_03_Integro_Terra",
+          "sharedMaterialAssetName": "B03_Strato_03_Integro_Terra__ee2952df5e",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/B03_Strato_03_Integro_BaseColor__ad6b2bd625.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Terra_Scavo_Normale_1K__8676bed645.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Buca03_Scavabile_03_Bruno_scuro",
+          "sharedMaterialAssetName": "Buca03_Scavabile_03_Bruno_scuro__4b16951ad8",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FossilQuest_Buca_03_Terra_BaseColor__8b8d679010.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Terra_Scavo_Normale_1K__8676bed645.png"
+            }
+          ]
+        },
+        {
+          "materialName": "B03_Sedimento_01_Sabbia_ocra",
+          "sharedMaterialAssetName": "B03_Sedimento_01_Sabbia_ocra__54f086d0d6",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/Sand01_Warm_Color__52f65f0894.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/sand_01_nor_gl_2k__b8298e9007.jpg"
+            }
+          ]
+        },
+        {
+          "materialName": "B03_Sedimento_02_Terracotta",
+          "sharedMaterialAssetName": "B03_Sedimento_02_Terracotta__cf512d2ba0",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/Sand01_Warm_Color__52f65f0894.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/sand_01_nor_gl_2k__b8298e9007.jpg"
+            }
+          ]
+        },
+        {
+          "materialName": "B03_Sedimento_03_Bruno_scuro",
+          "sharedMaterialAssetName": "B03_Sedimento_03_Bruno_scuro__3311f68022",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/Sand01_Warm_Color__52f65f0894.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/sand_01_nor_gl_2k__b8298e9007.jpg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "glbAssetPath": "Assets/Models/03_Buche/Buca_03/Rocce/B03_Roccia_01.glb",
+      "materials": [
+        {
+          "materialName": "Nodulo_Ocra_1",
+          "sharedMaterialAssetName": "Nodulo_Ocra_1__cfd1c949e6",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Colore_1K__5d747a6007.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Normale_1K__0a36bb309b.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Nodulo_Ocra_2",
+          "sharedMaterialAssetName": "Nodulo_Ocra_2__94d45f9b64",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Colore_1K__5d747a6007.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Normale_1K__0a36bb309b.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Nodulo_Ocra_3",
+          "sharedMaterialAssetName": "Nodulo_Ocra_3__56e1dd79dd",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Colore_1K__5d747a6007.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Normale_1K__0a36bb309b.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Nodulo_Ocra_4",
+          "sharedMaterialAssetName": "Nodulo_Ocra_4__f7baf5a37a",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Colore_1K__5d747a6007.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Normale_1K__0a36bb309b.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "glbAssetPath": "Assets/Models/03_Buche/Buca_03/Rocce/B03_Roccia_02.glb",
+      "materials": [
+        {
+          "materialName": "Nodulo_Calcare_1",
+          "sharedMaterialAssetName": "Nodulo_Calcare_1__e2c71db4ec",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Colore_1K__5d747a6007.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Normale_1K__0a36bb309b.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Nodulo_Calcare_2",
+          "sharedMaterialAssetName": "Nodulo_Calcare_2__ffd8772aee",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Colore_1K__5d747a6007.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Normale_1K__0a36bb309b.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Nodulo_Calcare_3",
+          "sharedMaterialAssetName": "Nodulo_Calcare_3__bfc3312f95",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Colore_1K__5d747a6007.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Normale_1K__0a36bb309b.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Nodulo_Calcare_4",
+          "sharedMaterialAssetName": "Nodulo_Calcare_4__f7a36ab1b8",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Colore_1K__5d747a6007.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Normale_1K__0a36bb309b.png"
+            }
+          ]
+        },
+        {
+          "materialName": "PRI_Echinoid_Albedo",
+          "sharedMaterialAssetName": "PRI_Echinoid_Albedo__5e1a830bee",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/Echinoid__58c28fc445.jpg"
+            },
+            {
+              "slotName": "metallicRoughnessTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/PRI_Echinoid_ORM_1K__1ec2287741.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/PRI_Echinoid_NM_1K__f525c04f61.png"
+            },
+            {
+              "slotName": "occlusionTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/PRI_Echinoid_ORM_1K__1ec2287741.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "glbAssetPath": "Assets/Models/03_Buche/Buca_04/Buca_04.glb",
+      "materials": [
+        {
+          "materialName": "B04_Strato_01_Integro_Terra",
+          "sharedMaterialAssetName": "B04_Strato_01_Integro_Terra__c5ab012e13",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/B04_Strato_01_Integro_BaseColor__b20fe34644.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Terra_Scavo_Normale_1K__8676bed645.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Buca04_Scavabile_01_Superficie_area_scavo",
+          "sharedMaterialAssetName": "Buca04_Scavabile_01_Superficie_area_scavo__45b7acbb59",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FossilQuest_Buca_04_Terra_BaseColor__3c9ce7525b.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Terra_Scavo_Normale_1K__8676bed645.png"
+            }
+          ]
+        },
+        {
+          "materialName": "B04_Strato_02_Integro_Terra",
+          "sharedMaterialAssetName": "B04_Strato_02_Integro_Terra__0c5b0e004c",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/B04_Strato_02_Integro_BaseColor__8f51cedc70.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Terra_Scavo_Normale_1K__8676bed645.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Buca04_Scavabile_02_Terracotta",
+          "sharedMaterialAssetName": "Buca04_Scavabile_02_Terracotta__3794ccd081",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FossilQuest_Buca_04_Terra_BaseColor__3c9ce7525b.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Terra_Scavo_Normale_1K__8676bed645.png"
+            }
+          ]
+        },
+        {
+          "materialName": "B04_Strato_03_Integro_Terra",
+          "sharedMaterialAssetName": "B04_Strato_03_Integro_Terra__5254745391",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/B04_Strato_03_Integro_BaseColor__4ad55e1cc6.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Terra_Scavo_Normale_1K__8676bed645.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Buca04_Scavabile_03_Bruno_scuro",
+          "sharedMaterialAssetName": "Buca04_Scavabile_03_Bruno_scuro__69c1725eb4",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FossilQuest_Buca_04_Terra_BaseColor__3c9ce7525b.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Terra_Scavo_Normale_1K__8676bed645.png"
+            }
+          ]
+        },
+        {
+          "materialName": "B04_Sedimento_01_Sabbia_ocra",
+          "sharedMaterialAssetName": "B04_Sedimento_01_Sabbia_ocra__825baca8ba",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/Sand01_Warm_Color__52f65f0894.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/sand_01_nor_gl_2k__b8298e9007.jpg"
+            }
+          ]
+        },
+        {
+          "materialName": "B04_Sedimento_02_Terracotta",
+          "sharedMaterialAssetName": "B04_Sedimento_02_Terracotta__501e943e74",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/Sand01_Warm_Color__52f65f0894.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/sand_01_nor_gl_2k__b8298e9007.jpg"
+            }
+          ]
+        },
+        {
+          "materialName": "B04_Sedimento_03_Bruno_scuro",
+          "sharedMaterialAssetName": "B04_Sedimento_03_Bruno_scuro__f1def55f5e",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/Sand01_Warm_Color__52f65f0894.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/sand_01_nor_gl_2k__b8298e9007.jpg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "glbAssetPath": "Assets/Models/03_Buche/Buca_04/Reperti/B04_S02_Lekythos_MET.glb",
+      "materials": [
+        {
+          "materialName": "B04_S02_Lekythos_MET_Material",
+          "sharedMaterialAssetName": "B04_S02_Lekythos_MET_Material__ce98a2662c",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/B04_S02_Lekythos_MET_Texture_01__e65c7d9f58.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/Baked_Lekythos_MET_NM_1K__880b62a943.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "glbAssetPath": "Assets/Models/03_Buche/Buca_04/Rocce/B04_Roccia_01.glb",
+      "materials": [
+        {
+          "materialName": "Nodulo_Calcare_1",
+          "sharedMaterialAssetName": "Nodulo_Calcare_1__e2c71db4ec",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Colore_1K__5d747a6007.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Normale_1K__0a36bb309b.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Nodulo_Calcare_2",
+          "sharedMaterialAssetName": "Nodulo_Calcare_2__ffd8772aee",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Colore_1K__5d747a6007.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Normale_1K__0a36bb309b.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Nodulo_Calcare_3",
+          "sharedMaterialAssetName": "Nodulo_Calcare_3__bfc3312f95",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Colore_1K__5d747a6007.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Normale_1K__0a36bb309b.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Nodulo_Calcare_4",
+          "sharedMaterialAssetName": "Nodulo_Calcare_4__f7a36ab1b8",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Colore_1K__5d747a6007.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Normale_1K__0a36bb309b.png"
+            }
+          ]
+        },
+        {
+          "materialName": "PRI_Brachiopod_Albedo",
+          "sharedMaterialAssetName": "PRI_Brachiopod_Albedo__ebcd835fcd",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/Brachiopod__ef442748da.jpg"
+            },
+            {
+              "slotName": "metallicRoughnessTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/PRI_Brachiopod_ORM_1K__2a25498bb3.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/PRI_Brachiopod_NM_1K__adde38a8b7.png"
+            },
+            {
+              "slotName": "occlusionTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/PRI_Brachiopod_ORM_1K__2a25498bb3.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "glbAssetPath": "Assets/Models/03_Buche/Buca_04/Rocce/B04_Roccia_02.glb",
+      "materials": [
+        {
+          "materialName": "ConcrezioneFelce_Terra",
+          "sharedMaterialAssetName": "ConcrezioneFelce_Terra__ceddd0bc04",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Colore_1K__5d747a6007.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Normale_1K__0a36bb309b.png"
+            }
+          ]
+        },
+        {
+          "materialName": "ConcrezioneFelce_Ocra",
+          "sharedMaterialAssetName": "ConcrezioneFelce_Ocra__f58ee25264",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Colore_1K__5d747a6007.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Normale_1K__0a36bb309b.png"
+            }
+          ]
+        },
+        {
+          "materialName": "ConcrezioneFelce_Bruna",
+          "sharedMaterialAssetName": "ConcrezioneFelce_Bruna__87b3e36581",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Colore_1K__5d747a6007.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Normale_1K__0a36bb309b.png"
+            }
+          ]
+        },
+        {
+          "materialName": "PRI_fern_Albedo",
+          "sharedMaterialAssetName": "PRI_fern_Albedo__23499e27ea",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/fern__86bd221d76.jpg"
+            },
+            {
+              "slotName": "metallicRoughnessTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/PRI_fern_ORM_1K__00ea3c7ae6.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/PRI_fern_NM_1K__f07fd18eba.png"
+            },
+            {
+              "slotName": "occlusionTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/PRI_fern_ORM_1K__00ea3c7ae6.png"
+            }
+          ]
+        },
+        {
+          "materialName": "PRI_counter_Albedo",
+          "sharedMaterialAssetName": "PRI_counter_Albedo__4d4f528588",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/counter__b4bf7e1600.jpg"
+            },
+            {
+              "slotName": "metallicRoughnessTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/PRI_counter_ORM_1K__3a53de3dc9.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/PRI_counter_NM_1K__6b88304094.png"
+            },
+            {
+              "slotName": "occlusionTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/PRI_counter_ORM_1K__3a53de3dc9.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "glbAssetPath": "Assets/Models/03_Buche/Buca_05/Buca_05.glb",
+      "materials": [
+        {
+          "materialName": "B05_Strato_01_Integro_Terra",
+          "sharedMaterialAssetName": "B05_Strato_01_Integro_Terra__bd41625cd2",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/B05_Strato_01_Integro_BaseColor__9b4b60a783.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Terra_Scavo_Normale_1K__8676bed645.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Buca05_Scavabile_01_Superficie_area_scavo",
+          "sharedMaterialAssetName": "Buca05_Scavabile_01_Superficie_area_scavo__c4bd39c064",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FossilQuest_Buca_05_Terra_BaseColor__5eaece74df.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Terra_Scavo_Normale_1K__8676bed645.png"
+            }
+          ]
+        },
+        {
+          "materialName": "B05_Strato_02_Integro_Terra",
+          "sharedMaterialAssetName": "B05_Strato_02_Integro_Terra__cb50af854c",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/B05_Strato_02_Integro_BaseColor__35223bc9d8.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Terra_Scavo_Normale_1K__8676bed645.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Buca05_Scavabile_02_Terracotta",
+          "sharedMaterialAssetName": "Buca05_Scavabile_02_Terracotta__d514177cb0",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FossilQuest_Buca_05_Terra_BaseColor__5eaece74df.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Terra_Scavo_Normale_1K__8676bed645.png"
+            }
+          ]
+        },
+        {
+          "materialName": "B05_Strato_03_Integro_Terra",
+          "sharedMaterialAssetName": "B05_Strato_03_Integro_Terra__583371e05b",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/B05_Strato_03_Integro_BaseColor__147802f836.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Terra_Scavo_Normale_1K__8676bed645.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Buca05_Scavabile_03_Bruno_scuro",
+          "sharedMaterialAssetName": "Buca05_Scavabile_03_Bruno_scuro__c057d5bb1e",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FossilQuest_Buca_05_Terra_BaseColor__5eaece74df.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Terra_Scavo_Normale_1K__8676bed645.png"
+            }
+          ]
+        },
+        {
+          "materialName": "B05_Sedimento_01_Sabbia_ocra",
+          "sharedMaterialAssetName": "B05_Sedimento_01_Sabbia_ocra__5cc1bc4885",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/Sand01_Warm_Color__52f65f0894.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/sand_01_nor_gl_2k__b8298e9007.jpg"
+            }
+          ]
+        },
+        {
+          "materialName": "B05_Sedimento_02_Terracotta",
+          "sharedMaterialAssetName": "B05_Sedimento_02_Terracotta__418531f36c",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/Sand01_Warm_Color__52f65f0894.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/sand_01_nor_gl_2k__b8298e9007.jpg"
+            }
+          ]
+        },
+        {
+          "materialName": "B05_Sedimento_03_Bruno_scuro",
+          "sharedMaterialAssetName": "B05_Sedimento_03_Bruno_scuro__1d770e3eee",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/Sand01_Warm_Color__52f65f0894.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/sand_01_nor_gl_2k__b8298e9007.jpg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "glbAssetPath": "Assets/Models/03_Buche/Buca_05/Rocce/B05_Roccia_01.glb",
+      "materials": [
+        {
+          "materialName": "Nodulo_Ocra_1",
+          "sharedMaterialAssetName": "Nodulo_Ocra_1__cfd1c949e6",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Colore_1K__5d747a6007.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Normale_1K__0a36bb309b.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Nodulo_Ocra_2",
+          "sharedMaterialAssetName": "Nodulo_Ocra_2__94d45f9b64",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Colore_1K__5d747a6007.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Normale_1K__0a36bb309b.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Nodulo_Ocra_3",
+          "sharedMaterialAssetName": "Nodulo_Ocra_3__56e1dd79dd",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Colore_1K__5d747a6007.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Normale_1K__0a36bb309b.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Nodulo_Ocra_4",
+          "sharedMaterialAssetName": "Nodulo_Ocra_4__f7baf5a37a",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Colore_1K__5d747a6007.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Normale_1K__0a36bb309b.png"
+            }
+          ]
+        },
+        {
+          "materialName": "PRI_tooth_Albedo",
+          "sharedMaterialAssetName": "PRI_tooth_Albedo__94df019e71",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/tooth__e8b9112f67.jpg"
+            },
+            {
+              "slotName": "metallicRoughnessTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/PRI_tooth_ORM_1K__7dafa81dfe.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/PRI_tooth_NM_1K__1ef19ba4f4.png"
+            },
+            {
+              "slotName": "occlusionTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/PRI_tooth_ORM_1K__7dafa81dfe.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "glbAssetPath": "Assets/Models/03_Buche/Buca_05/Rocce/B05_Roccia_02.glb",
+      "materials": [
+        {
+          "materialName": "Nodulo_Arenaria_1",
+          "sharedMaterialAssetName": "Nodulo_Arenaria_1__14c5e21910",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Colore_1K__5d747a6007.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Normale_1K__0a36bb309b.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Nodulo_Arenaria_2",
+          "sharedMaterialAssetName": "Nodulo_Arenaria_2__11de08269b",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Colore_1K__5d747a6007.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Normale_1K__0a36bb309b.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Nodulo_Arenaria_3",
+          "sharedMaterialAssetName": "Nodulo_Arenaria_3__f96a2a233e",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Colore_1K__5d747a6007.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Normale_1K__0a36bb309b.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Nodulo_Arenaria_4",
+          "sharedMaterialAssetName": "Nodulo_Arenaria_4__34e17db80e",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Colore_1K__5d747a6007.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Roccia_secca_Normale_1K__0a36bb309b.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "glbAssetPath": "Assets/Models/05_Effetti/FX_Cumulo_temporaneo_01.glb",
+      "materials": [
+        {
+          "materialName": "FX_Terra_01_Superficie",
+          "sharedMaterialAssetName": "FX_Terra_01_Superficie__d972d56a94",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Terra_FX_Colore_512__a6f89d64fd.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Terra_FX_Normale_512__88a4a4c208.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "glbAssetPath": "Assets/Models/05_Effetti/FX_Cumulo_temporaneo_02.glb",
+      "materials": [
+        {
+          "materialName": "FX_Terra_02_Terracotta",
+          "sharedMaterialAssetName": "FX_Terra_02_Terracotta__7c75eff985",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Terra_FX_Colore_512__a6f89d64fd.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Terra_FX_Normale_512__88a4a4c208.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "glbAssetPath": "Assets/Models/05_Effetti/FX_Cumulo_temporaneo_03.glb",
+      "materials": [
+        {
+          "materialName": "FX_Terra_03_Bruno_scuro",
+          "sharedMaterialAssetName": "FX_Terra_03_Bruno_scuro__ce9fc72b73",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Terra_FX_Colore_512__a6f89d64fd.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Terra_FX_Normale_512__88a4a4c208.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "glbAssetPath": "Assets/Models/05_Effetti/FX_Frammento_terra.glb",
+      "materials": [
+        {
+          "materialName": "FX_Terra_01_Superficie",
+          "sharedMaterialAssetName": "FX_Terra_01_Superficie__e61aeaa706",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Terra_FX_Colore_512__a6f89d64fd.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Terra_FX_Normale_512__88a4a4c208.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "glbAssetPath": "Assets/Models/05_Effetti/FX_Palata_lama_01.glb",
+      "materials": [
+        {
+          "materialName": "FX_Terra_01_Superficie",
+          "sharedMaterialAssetName": "FX_Terra_01_Superficie__d972d56a94",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Terra_FX_Colore_512__a6f89d64fd.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Terra_FX_Normale_512__88a4a4c208.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "glbAssetPath": "Assets/Models/05_Effetti/FX_Palata_lama_02.glb",
+      "materials": [
+        {
+          "materialName": "FX_Terra_02_Terracotta",
+          "sharedMaterialAssetName": "FX_Terra_02_Terracotta__7c75eff985",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Terra_FX_Colore_512__a6f89d64fd.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Terra_FX_Normale_512__88a4a4c208.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "glbAssetPath": "Assets/Models/05_Effetti/FX_Palata_lama_03.glb",
+      "materials": [
+        {
+          "materialName": "FX_Terra_03_Bruno_scuro",
+          "sharedMaterialAssetName": "FX_Terra_03_Bruno_scuro__ce9fc72b73",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Terra_FX_Colore_512__a6f89d64fd.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Terra_FX_Normale_512__88a4a4c208.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "glbAssetPath": "Assets/Models/Tools/Pennello_Archeologo.glb",
+      "materials": [
+        {
+          "materialName": "Mat_Attrezzo_Legno",
+          "sharedMaterialAssetName": "Mat_Attrezzo_Legno__f41e108e1e",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Legno_Attrezzi_BC_512__f7562dd460.png"
+            },
+            {
+              "slotName": "metallicRoughnessTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Legno_Attrezzi_ORM_512__b77d8b07f1.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Legno_Attrezzi_NM_512__839421eeb8.png"
+            },
+            {
+              "slotName": "occlusionTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Legno_Attrezzi_ORM_512__b77d8b07f1.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Mat_Attrezzo_Ghiera",
+          "sharedMaterialAssetName": "Mat_Attrezzo_Ghiera__7acb5eff8f",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Ghiera_Pennello_BC_512__ad7ecdf7ef.png"
+            },
+            {
+              "slotName": "metallicRoughnessTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Ghiera_Pennello_ORM_512__67b84a81e1.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Ghiera_Pennello_NM_512__3c1d5583b0.png"
+            },
+            {
+              "slotName": "occlusionTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Ghiera_Pennello_ORM_512__67b84a81e1.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Mat_Attrezzo_Setole",
+          "sharedMaterialAssetName": "Mat_Attrezzo_Setole__d69f5a10e5",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Setole_Pennello_BC_512__0046a37b46.png"
+            },
+            {
+              "slotName": "metallicRoughnessTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Setole_Pennello_ORM_512__0bafec26a4.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Setole_Pennello_NM_512__6eaef9a933.png"
+            },
+            {
+              "slotName": "occlusionTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Setole_Pennello_ORM_512__0bafec26a4.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "glbAssetPath": "Assets/Models/Tools/Pickaxe.glb",
+      "materials": [
+        {
+          "materialName": "Mat_Attrezzo_Legno_Scuro",
+          "sharedMaterialAssetName": "Mat_Attrezzo_Legno_Scuro__bb7b6de077",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Legno_Attrezzi_BC_512__f7562dd460.png"
+            },
+            {
+              "slotName": "metallicRoughnessTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Legno_Attrezzi_ORM_512__b77d8b07f1.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Legno_Attrezzi_NM_512__839421eeb8.png"
+            },
+            {
+              "slotName": "occlusionTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Legno_Attrezzi_ORM_512__b77d8b07f1.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Mat_Attrezzo_Acciaio",
+          "sharedMaterialAssetName": "Mat_Attrezzo_Acciaio__948c89cfb1",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Acciaio_Attrezzi_BC_512__efabbdff5d.png"
+            },
+            {
+              "slotName": "metallicRoughnessTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Acciaio_Attrezzi_ORM_512__91bc6395e8.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Acciaio_Attrezzi_NM_512__e9842670b7.png"
+            },
+            {
+              "slotName": "occlusionTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Acciaio_Attrezzi_ORM_512__91bc6395e8.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "glbAssetPath": "Assets/Models/Tools/Spade by CreativeTrio - 570CC3ij3V.glb",
+      "materials": [
+        {
+          "materialName": "Mat_Attrezzo_Legno",
+          "sharedMaterialAssetName": "Mat_Attrezzo_Legno__f41e108e1e",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Legno_Attrezzi_BC_512__f7562dd460.png"
+            },
+            {
+              "slotName": "metallicRoughnessTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Legno_Attrezzi_ORM_512__b77d8b07f1.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Legno_Attrezzi_NM_512__839421eeb8.png"
+            },
+            {
+              "slotName": "occlusionTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Legno_Attrezzi_ORM_512__b77d8b07f1.png"
+            }
+          ]
+        },
+        {
+          "materialName": "Mat_Attrezzo_Acciaio",
+          "sharedMaterialAssetName": "Mat_Attrezzo_Acciaio__948c89cfb1",
+          "slots": [
+            {
+              "slotName": "baseColorTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Acciaio_Attrezzi_BC_512__efabbdff5d.png"
+            },
+            {
+              "slotName": "metallicRoughnessTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Acciaio_Attrezzi_ORM_512__91bc6395e8.png"
+            },
+            {
+              "slotName": "normalTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Acciaio_Attrezzi_NM_512__e9842670b7.png"
+            },
+            {
+              "slotName": "occlusionTexture",
+              "textureAssetPath": "Assets/Textures/Quest3_ASTC/FQ_Acciaio_Attrezzi_ORM_512__91bc6395e8.png"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

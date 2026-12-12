@@ -1,0 +1,2 @@
+# Preserve manual repository metadata without including it in file searches.
+/.git-manual/

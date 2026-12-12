@@ -1,0 +1,618 @@
+.museum-shell {
+    flex-grow: 1;
+    width: 100%;
+    height: 100%;
+    color: rgb(245, 236, 224);
+    font-size: 24px;
+}
+
+.workspace {
+    flex-direction: row;
+    flex-grow: 1;
+    min-height: 0;
+    padding: 12px;
+}
+
+.card {
+    background-color: rgb(29, 22, 18);
+    border-width: 1.5px;
+    border-color: rgba(224, 190, 151, 0.28);
+    border-radius: 24px;
+    overflow: hidden;
+}
+
+.specimen-card {
+    width: 32.5%;
+    flex-shrink: 0;
+}
+
+.assistant-card {
+    flex-grow: 1;
+    min-width: 0;
+    min-height: 0;
+    flex-basis: 0;
+    margin-left: 20px;
+}
+
+.card-header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 20px 14px;
+    flex-shrink: 0;
+}
+
+.specimen-title {
+    font-size: 27px;
+    -unity-font-style: bold;
+    color: rgb(245, 236, 224);
+    white-space: normal;
+    flex-shrink: 1;
+}
+
+.specimen-badge {
+    flex-direction: row;
+    align-items: center;
+    padding: 4px 12px;
+    border-radius: 14px;
+    border-width: 1px;
+    border-color: rgba(142, 153, 70, 0.50);
+    background-color: rgb(39, 46, 27);
+    flex-shrink: 0;
+    margin-left: 8px;
+}
+
+.specimen-badge-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 4px;
+    background-color: rgb(142, 153, 70);
+    margin-right: 7px;
+}
+
+.specimen-badge-label {
+    font-size: 14px;
+    -unity-font-style: bold;
+    color: rgb(200, 212, 124);
+    margin: 0;
+    padding: 0;
+}
+
+.specimen-stage {
+    flex-grow: 1;
+    min-height: 0;
+    overflow: hidden;
+    background-color: rgb(18, 14, 12);
+    border-width: 1px;
+    border-color: rgba(224, 190, 151, 0.14);
+    margin: 0 12px 12px;
+    border-radius: 16px;
+}
+
+.specimen-image {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.model-hint {
+    flex-shrink: 0;
+    font-size: 17px;
+    color: rgb(185, 166, 148);
+    white-space: normal;
+    margin: 0 16px 12px;
+}
+
+.reset-button {
+    flex-shrink: 0;
+    margin: 0 12px 22px;
+    min-height: 52px;
+}
+
+Button {
+    margin: 0;
+    border-width: 1px;
+    border-color: rgba(224, 190, 151, 0.28);
+    border-radius: 12px;
+    color: rgb(245, 236, 224);
+    font-size: 20px;
+    background-color: rgb(51, 38, 32);
+    padding: 10px 14px;
+}
+
+Button:hover,
+Button:focus {
+    background-color: rgb(72, 54, 45);
+    border-color: rgb(202, 132, 97);
+}
+
+Button:active {
+    background-color: rgb(89, 66, 54);
+    border-color: rgb(224, 190, 151);
+}
+
+Button:disabled {
+    opacity: 0.55;
+}
+
+.assistant-header {
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 0;
+    padding: 18px 22px;
+    border-bottom-width: 1px;
+    border-bottom-color: rgba(224, 190, 151, 0.18);
+}
+
+.panel-handle {
+    flex-direction: row;
+    align-items: center;
+    flex-grow: 1;
+    flex-basis: 0;
+    min-width: 0;
+    min-height: 52px;
+    border-radius: 10px;
+    padding: 4px 8px 4px 0;
+}
+
+.panel-handle:hover,
+.panel-handle.grabbed {
+    background-color: rgba(224, 190, 151, 0.08);
+}
+
+.brand-accent {
+    width: 6px;
+    height: 44px;
+    border-radius: 3px;
+    background-color: rgb(224, 190, 151);
+    margin-right: 14px;
+    flex-shrink: 0;
+}
+
+.brand-stack {
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+}
+
+.brand-wordmark {
+    width: 210px;
+    height: 33px;
+    background-image: url("FossilQuest_Wordmark.png");
+    -unity-background-scale-mode: scale-to-fit;
+    margin: 0;
+    padding: 0;
+    flex-shrink: 0;
+}
+
+.brand-title {
+    font-size: 29px;
+    -unity-font-style: bold;
+    color: rgb(245, 236, 224);
+    margin: 0;
+    padding: 0;
+}
+
+.brand-subtitle {
+    font-size: 14px;
+    color: rgb(224, 190, 151);
+    margin: 2px 0 0;
+    padding: 0;
+}
+
+.quiet-button {
+    flex-shrink: 0;
+    font-size: 18px;
+    min-height: 46px;
+    margin-left: 10px;
+    padding: 8px 18px;
+    background-color: rgba(0, 0, 0, 0);
+    border-color: rgba(224, 190, 151, 0.30);
+}
+
+.conversation {
+    flex-grow: 1;
+    min-height: 0;
+    padding: 16px 22px 8px;
+}
+
+.messages {
+    flex-shrink: 0;
+}
+
+.message {
+    flex-shrink: 0;
+    max-width: 92%;
+    align-self: flex-start;
+    border-radius: 16px;
+    border-width: 1px;
+    border-color: rgba(224, 190, 151, 0.14);
+    padding: 14px 18px;
+    margin-bottom: 14px;
+    background-color: rgb(39, 31, 26);
+}
+
+.message.user {
+    align-self: flex-end;
+    background-color: rgb(74, 47, 34);
+    border-color: rgba(202, 132, 97, 0.45);
+    border-bottom-right-radius: 4px;
+}
+
+.message.assistant {
+    border-top-left-radius: 4px;
+}
+
+.message-role {
+    font-size: 13px;
+    -unity-font-style: bold;
+    color: rgb(202, 132, 97);
+    margin: 0 0 5px;
+    padding: 0;
+}
+
+.message.user .message-role {
+    color: rgb(224, 190, 151);
+}
+
+.message-text {
+    margin: 0;
+    padding: 0;
+    font-size: 22px;
+    color: rgb(245, 236, 224);
+    white-space: normal;
+}
+
+.message-group {
+    flex-direction: column;
+    align-items: flex-start;
+    max-width: 92%;
+    margin-bottom: 14px;
+    flex-shrink: 0;
+}
+
+.message-group > .message {
+    max-width: 100%;
+    margin-bottom: 0;
+}
+
+.message-actions {
+    flex-direction: row;
+    align-items: center;
+    margin: 6px 0 0 6px;
+    flex-shrink: 0;
+}
+
+Button.message-audio-btn {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    min-width: 40px;
+    padding: 6px 11px;
+    border-radius: 10px;
+    border-width: 1px;
+    border-color: rgba(0, 0, 0, 0);
+    background-color: rgba(0, 0, 0, 0);
+    font-size: 14px;
+    color: rgb(185, 166, 148);
+}
+
+Button.message-audio-btn:hover,
+Button.message-audio-btn:focus {
+    background-color: rgba(224, 190, 151, 0.10);
+    border-color: rgba(224, 190, 151, 0.24);
+    color: rgb(245, 236, 224);
+}
+
+Button.message-audio-btn:active {
+    background-color: rgba(224, 190, 151, 0.18);
+    border-color: rgba(224, 190, 151, 0.36);
+}
+
+Button.message-audio-btn.loading {
+    background-color: rgba(224, 190, 151, 0.10);
+    border-color: rgba(224, 190, 151, 0.28);
+    color: rgb(224, 190, 151);
+}
+
+Button.message-audio-btn.playing {
+    background-color: rgb(39, 46, 27);
+    border-color: rgba(142, 153, 70, 0.55);
+    color: rgb(200, 212, 124);
+}
+
+Button.message-audio-btn.playing:hover,
+Button.message-audio-btn.playing:focus {
+    background-color: rgb(49, 58, 34);
+    border-color: rgb(170, 184, 88);
+    color: rgb(222, 232, 154);
+}
+
+Button.message-audio-btn.voice-off {
+    opacity: 0.45;
+    background-color: rgba(0, 0, 0, 0);
+    border-color: rgba(0, 0, 0, 0);
+}
+
+.message-audio-icon {
+    width: 20px;
+    height: 20px;
+    background-image: url("Icon_Speaker.png");
+    -unity-background-scale-mode: scale-to-fit;
+    -unity-background-image-tint-color: rgb(185, 166, 148);
+    flex-shrink: 0;
+}
+
+Button.message-audio-btn:hover .message-audio-icon,
+Button.message-audio-btn:focus .message-audio-icon {
+    -unity-background-image-tint-color: rgb(245, 236, 224);
+}
+
+Button.message-audio-btn.loading .message-audio-icon {
+    -unity-background-image-tint-color: rgb(224, 190, 151);
+}
+
+Button.message-audio-btn.playing .message-audio-icon {
+    width: 15px;
+    height: 15px;
+    background-image: url("Icon_Stop.png");
+    -unity-background-image-tint-color: rgb(200, 212, 124);
+}
+
+Button.message-audio-btn.voice-off .message-audio-icon {
+    background-image: url("Icon_SpeakerOff.png");
+    -unity-background-image-tint-color: rgb(156, 138, 122);
+}
+
+.message-audio-label {
+    display: none;
+    margin: 0 0 0 7px;
+    padding: 0;
+    font-size: 14px;
+    -unity-font-style: bold;
+    color: rgb(245, 236, 224);
+}
+
+Button.message-audio-btn:hover .message-audio-label,
+Button.message-audio-btn:focus .message-audio-label,
+Button.message-audio-btn.loading .message-audio-label,
+Button.message-audio-btn.playing .message-audio-label {
+    display: flex;
+}
+
+Button.message-audio-btn.loading .message-audio-label {
+    color: rgb(224, 190, 151);
+}
+
+Button.message-audio-btn.playing .message-audio-label {
+    color: rgb(200, 212, 124);
+}
+
+Button.message-audio-btn.voice-off .message-audio-label {
+    display: none;
+}
+
+.request-status {
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 0;
+    margin: 0 22px 10px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background-color: rgb(24, 19, 16);
+    border-width: 1px;
+    border-color: rgba(224, 190, 151, 0.16);
+}
+
+.request-status.error {
+    background-color: rgb(58, 27, 23);
+    border-color: rgba(184, 74, 57, 0.55);
+}
+
+.status-text {
+    flex-grow: 1;
+    flex-basis: 0;
+    font-size: 17px;
+    color: rgb(224, 190, 151);
+    white-space: normal;
+}
+
+.request-status.error .status-text {
+    color: rgb(246, 206, 194);
+}
+
+.retry-button {
+    margin-left: 12px;
+    min-height: 44px;
+    font-size: 17px;
+    background-color: rgb(184, 74, 57);
+    border-color: rgb(224, 190, 151);
+}
+
+/* Prominent Microphone Voice CTA Bar */
+.voice-cta {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    margin: 4px 22px 6px;
+    padding: 14px 18px;
+    min-height: 82px;
+    border-radius: 16px;
+    border-width: 1.5px;
+    border-color: rgba(202, 132, 97, 0.55);
+    background-color: rgb(45, 33, 27);
+}
+
+.voice-cta:hover {
+    background-color: rgb(62, 45, 36);
+    border-color: rgb(218, 150, 114);
+}
+
+.voice-cta.listening {
+    background-color: rgb(66, 30, 26);
+    border-color: rgb(218, 150, 114);
+}
+
+.voice-cta.thinking {
+    background-color: rgb(39, 31, 26);
+    border-color: rgba(224, 190, 151, 0.35);
+}
+
+.voice-cta.speaking {
+    background-color: rgb(39, 46, 27);
+    border-color: rgba(142, 153, 70, 0.60);
+}
+
+.voice-cta.disabled {
+    opacity: 0.55;
+}
+
+.voice-cta-left {
+    flex-direction: row;
+    align-items: center;
+    flex-grow: 1;
+    flex-basis: 0;
+    min-width: 0;
+}
+
+.voice-mic-circle {
+    width: 54px;
+    height: 54px;
+    border-radius: 27px;
+    background-color: rgb(202, 132, 97);
+    align-items: center;
+    justify-content: center;
+    margin-right: 16px;
+    flex-shrink: 0;
+}
+
+.voice-cta.listening .voice-mic-circle {
+    background-color: rgb(201, 78, 58);
+}
+
+.voice-cta.thinking .voice-mic-circle {
+    background-color: rgb(110, 90, 73);
+}
+
+.voice-cta.speaking .voice-mic-circle {
+    background-color: rgb(142, 153, 70);
+}
+
+.voice-mic-icon {
+    width: 28px;
+    height: 28px;
+    background-image: url("Icon_Microphone.png");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.voice-text-stack {
+    flex-direction: column;
+    justify-content: center;
+    flex-grow: 1;
+    flex-basis: 0;
+    min-width: 0;
+}
+
+.voice-main-label {
+    font-size: 21px;
+    -unity-font-style: bold;
+    color: rgb(245, 236, 224);
+    margin: 0;
+    padding: 0;
+    white-space: normal;
+}
+
+.voice-sub-label {
+    font-size: 15px;
+    color: rgb(185, 166, 148);
+    margin: 3px 0 0;
+    padding: 0;
+    white-space: normal;
+}
+
+.voice-cta.listening .voice-sub-label {
+    color: rgb(224, 190, 151);
+}
+
+.voice-cta.speaking .voice-sub-label {
+    color: rgb(200, 212, 124);
+}
+
+.voice-key-badge {
+    flex-direction: row;
+    align-items: center;
+    padding: 6px 10px 6px 14px;
+    border-radius: 22px;
+    background-color: rgb(23, 18, 16);
+    border-width: 1px;
+    border-color: rgba(224, 190, 151, 0.35);
+    margin-left: 14px;
+    flex-shrink: 0;
+}
+
+.voice-key-hint {
+    font-size: 16px;
+    -unity-font-style: bold;
+    color: rgb(224, 190, 151);
+    margin: 0 8px 0 0;
+    padding: 0;
+}
+
+.voice-key-cap {
+    width: 30px;
+    height: 30px;
+    border-radius: 15px;
+    background-color: rgb(202, 132, 97);
+    color: rgb(255, 247, 235);
+    font-size: 17px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    margin: 0;
+    padding: 0;
+}
+
+.controller-hints {
+    flex-shrink: 0;
+    color: rgb(185, 166, 148);
+    font-size: 15px;
+    padding: 10px 22px 16px;
+    -unity-text-align: middle-center;
+    white-space: normal;
+}
+
+.unity-scroller__low-button,
+.unity-scroller__high-button {
+    display: none;
+}
+
+.unity-scroller {
+    background-color: rgb(24, 19, 16);
+}
+
+.unity-scroller--vertical {
+    width: 16px;
+    margin-left: 6px;
+}
+
+.unity-scroller .unity-base-slider__tracker {
+    background-color: rgb(29, 22, 18);
+    border-width: 0;
+    border-radius: 6px;
+}
+
+.unity-scroller .unity-base-slider__dragger {
+    background-color: rgba(224, 190, 151, 0.42);
+    border-width: 0;
+    border-radius: 6px;
+    min-width: 12px;
+    min-height: 44px;
+}
+
+.hidden {
+    display: none;
+}

@@ -1,0 +1,57 @@
+fileFormatVersion: 2
+guid: 82445ba0310d95446a154cca646595e4
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Nodulo_Calcare_1
+    second: {fileID: 2100000, guid: d3ac7d55c5f005340ad834093e1fac6c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Nodulo_Calcare_2
+    second: {fileID: 2100000, guid: e5724c2836c991c4dbe99a3b4f3eea52, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Nodulo_Calcare_3
+    second: {fileID: 2100000, guid: 4c30e52213a73c3499dfae72d529d405, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Nodulo_Calcare_4
+    second: {fileID: 2100000, guid: 9b9d083c0073fef4db2028f5c3aa33cd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PRI_Echinoid_Albedo
+    second: {fileID: 2100000, guid: a77b6c7a7b7870e48af03d14d198b265, type: 2}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: 715df9372183c47e389bb6e19fbc3b52, type: 3}
+  editorImportSettings:
+    generateSecondaryUVSet: 0
+  importSettings:
+    nodeNameMethod: 1
+    animationMethod: 2
+    generateMipMaps: 1
+    texturesReadable: 0
+    defaultMinFilterMode: 9729
+    defaultMagFilterMode: 9729
+    anisotropicFilterLevel: 1
+  instantiationSettings:
+    mask: -1
+    layer: 0
+    skinUpdateWhenOffscreen: 1
+    lightIntensityFactor: 1
+    sceneObjectCreation: 2
+  assetDependencies: []
+  reportItems:
+  - type: 2
+    code: 20
+    messages:
+    - KHR_materials_specular

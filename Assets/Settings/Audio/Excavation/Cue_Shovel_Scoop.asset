@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 24e37be66f3e66b4bbaf0bff85a3e282, type: 3}
+  m_Name: Cue_Shovel_Scoop
+  m_EditorClassIdentifier: Assembly-CSharp::FossilAR.Audio.SoundCue
+  clips:
+  - {fileID: 8300000, guid: 5ba02e0ac537675488a733889e367c8d, type: 3}
+  - {fileID: 8300000, guid: de7c5a2b38f50e74eadc300189bc9f9e, type: 3}
+  - {fileID: 8300000, guid: e4deab4c439f8d647bc21b3390d10103, type: 3}
+  outputGroup: {fileID: -6091265925642647190, guid: a1d5be3d4388ebc46bbd326de6b0a759, type: 2}
+  volume: 0.85
+  volumeVariance: 0.04
+  pitch: 1
+  pitchVariance: 0.05
+  cooldown: 0.08
+  spatialBlend: 1
+  spatialize: 1
+  minDistance: 0.4
+  maxDistance: 10
+  rolloffMode: 0
+  dopplerLevel: 0
+  priority: 128

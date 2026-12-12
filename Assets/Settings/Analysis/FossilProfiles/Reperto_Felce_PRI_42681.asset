@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f56ec8ce2c2340b1a368f85e4fd80217, type: 3}
+  m_Name: Reperto_Felce_PRI_42681
+  m_EditorClassIdentifier: Assembly-CSharp::FossilAR.Analysis.FossilAnalysisProfile
+  prompt: "Impronta di una fronda di Crenulopteris acadica, una felce del Carbonifero superiore. Il reperto conserva due superfici complementari dello stesso fossile. Si riconosce una porzione della fronda che si divide in tante piccole pinnule. Le due superfici raccontano come la forma della pianta \u00e8 rimasta impressa nella roccia."
+  useCustomPreviewRotation: 1
+  previewEulerRotation: {x: -87.7, y: 124.7, z: -112.1}
+  previewZoom: 1

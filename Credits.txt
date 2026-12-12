@@ -1,0 +1,10 @@
+Fossil Quest
+
+I crediti ufficiali del gioco, con autori, licenze e fonti, sono in
+Assets/Settings/UI/Credits.txt. La schermata finale legge quel file.
+
+Materiali storici conservati in ArtSource
+
+Low Poly Rock Cave — Adrian21 (CC BY)
+Modello della prima versione del museo, conservato in MuseumCaveOriginal.
+https://sketchfab.com/3d-models/low-poly-rock-cave-7923065c6e5449dc8cdc5dd2ae653fbe

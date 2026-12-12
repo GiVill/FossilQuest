@@ -1,0 +1,54 @@
+﻿FOSSIL QUEST - CREDITI DEI MODELLI 3D
+
+1915.718 Kylix
+File  1915.718_kylix.glb
+Autore su Sketchfab  Cleveland Museum of Art (https://sketchfab.com/clevelandart)
+Collezione  Hinman B. Hurlbut Collection, The Cleveland Museum of Art, 1915.718
+Catalogo  https://www.clevelandart.org/art/1915.718
+Fonte  https://sketchfab.com/3d-models/1915718-kylix-76a66bd6e84c474bad3a58df99fa61b4
+Licenza  CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/)
+
+Lécito - lekythos - λήκυθος (MET 27.122.6)
+File  lecito_-_lekythos_-__met_27.122.6.glb
+Autore su Sketchfab  Ergane: Arqueologia Digital na Educação (https://sketchfab.com/Ergane)
+Modellazione  Vander Gabriel Camargo (progetto Ergane, UFRGS)
+Catalogo  https://www.metmuseum.org/art/collection/search/252921
+Fonte  https://sketchfab.com/3d-models/lecito-lekythos-met-271226-03ee1639bf0e4126b92167f8f460fdd1
+Licenza  CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
+
+Roman denarius with she-wolf and twins
+File  roman_denarius_with_she-wolf_and_twins.glb
+Autore su Sketchfab  Allard Pierson (https://sketchfab.com/AllardPierson)
+Modellazione  Alicia Walsh e Tijm Lanjouw (4D Research Lab)
+Inventario  Allard Pierson, APM05166
+Fonte  https://sketchfab.com/3d-models/roman-denarius-with-she-wolf-and-twins-dd52bf5b4a3b4430be9646f6ebabd33c
+Licenza  CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
+
+Silver Tetradrachm of Syracuse, Second Democracy
+File  silver_tetradrachm_of_syracuse_second_democracy.glb
+Autore su Sketchfab  Frank McMains (https://sketchfab.com/frankmcmains)
+Fonte  https://sketchfab.com/3d-models/silver-tetradrachm-of-syracuse-second-democracy-5cdb432e9f91474592b2ad23641a5aba
+Licenza  CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
+
+Vase aryballisque à figures rouges
+File  vase_aryballisque_a_figures_rouges.glb
+Autore su Sketchfab  Musée Saint-Raymond (https://sketchfab.com/museesaintraymond)
+Digitalizzazione  IMA Solutions SARL
+Inventario  26332
+Fonte  https://sketchfab.com/3d-models/vase-aryballisque-a-figures-rouges-2a023ed278574fa385ee4d08c5b392e8
+Licenza  CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/)
+
+YPM BC.036944 (NCBS 00047)
+File  ypm_bc.036944_ncbs_00047.glb
+Autore su Sketchfab  Yale Peabody Museum (https://sketchfab.com/yalepeabodymuseum)
+Collezione  Yale Peabody Museum, Anthropology Babylonian Collection
+Fonte  https://sketchfab.com/3d-models/ypm-bc036944-ncbs-00047-b0b8bb0166eb429790d097837a40205b
+Licenza  CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
+
+Animated triceratops skeleton
+File  animated-triceratops-skeleton/source/Triceratops.fbx (esportato in 03_Buche/Triceratopo.glb)
+Autore su Sketchfab  Zacxophone (https://sketchfab.com/Zacxophone)
+Derivazione  Basato su "Triceratops Horridus Marsh" (USNM PAL 500000), Smithsonian Institution (CC0 1.0)
+Fonte  https://sketchfab.com/3d-models/animated-triceratops-skeleton-06cb55f941d94dc8b95ac46f92d89e7c
+Licenza  CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)
+Modifiche per FossilQuest  Separazione anatomica negli 8 pezzi di scavo, ottimizzazione topologia/normali e materiali PBR per Meta Quest 3, riallineamento su pedana museale e buche.

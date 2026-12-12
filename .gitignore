@@ -10,7 +10,8 @@
 #
 # Get latest from https://github.com/github/gitignore/blob/main/Unity.gitignore
 #
-.utmp/
+/.utmp/
+/.vscode/
 /[Ll]ibrary/
 /[Tt]emp/
 /[Oo]bj/
@@ -105,3 +106,27 @@ InitTestScene*.unity*
 
 # Auto-generated scenes by play mode tests
 /[Aa]ssets/[Ii]nit[Tt]est[Ss]cene*.unity*
+
+# Preserved repository metadata when Git is deliberately used only manually.
+/.git-manual/
+
+# Sorgenti e strumenti di lavoro locali.
+/ArtSource/
+/Art/
+/Blender/
+/Backups/
+/Tools/
+
+# Local runtimes and generated developer files (recreate on each PC).
+.venv/
+__pycache__/
+*.pyc
+*.slnx
+
+# Prototype API credentials: local only, never include in a commit.
+/Assets/Resources/Local/
+/Assets/Resources/Local.meta
+
+# Unity crash recovery backup scenes: local only, never include in a commit.
+/Assets/_Recovery/
+/Assets/_Recovery.meta

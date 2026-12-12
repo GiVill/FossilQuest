@@ -1,0 +1,276 @@
+{
+  "removed_support_faces": {
+    "Triceratops_Scan_Object_4": 38,
+    "Triceratops_Scan_Object_5": 98
+  },
+  "clips": {},
+  "parts": [
+    {
+      "id": "Head",
+      "mesh": "Piece_Head",
+      "socket": "Socket_Head",
+      "triangles": 16050,
+      "position_blender": [
+        -0.2573312222957611,
+        -1.518852710723877,
+        0.8113876581192017
+      ],
+      "dimensions_blender": [
+        1.512425184249878,
+        1.6542587280273438,
+        1.2625813484191895
+      ],
+      "cut_cap_triangles": 0,
+      "total_triangles": 16050
+    },
+    {
+      "id": "Torso",
+      "mesh": "Piece_Torso",
+      "socket": "Socket_Torso",
+      "triangles": 31348,
+      "position_blender": [
+        0.3486163318157196,
+        -0.3834950625896454,
+        0.68352872133255
+      ],
+      "dimensions_blender": [
+        1.459087610244751,
+        1.692457914352417,
+        0.8967064619064331
+      ],
+      "cut_cap_triangles": 0,
+      "total_triangles": 31348
+    },
+    {
+      "id": "Pelvis",
+      "mesh": "Piece_Pelvis",
+      "socket": "Socket_Pelvis",
+      "triangles": 16094,
+      "position_blender": [
+        0.6153939962387085,
+        0.7731145620346069,
+        0.730467677116394
+      ],
+      "dimensions_blender": [
+        0.9872716069221497,
+        1.332517147064209,
+        0.9843587279319763
+      ],
+      "cut_cap_triangles": 0,
+      "total_triangles": 16094
+    },
+    {
+      "id": "Tail",
+      "mesh": "Piece_Tail",
+      "socket": "Socket_Tail",
+      "triangles": 5226,
+      "position_blender": [
+        0.2909492552280426,
+        1.8068140745162964,
+        0.47422975301742554
+      ],
+      "dimensions_blender": [
+        1.2640371322631836,
+        1.0842349529266357,
+        0.5511884689331055
+      ],
+      "cut_cap_triangles": 0,
+      "total_triangles": 5226
+    },
+    {
+      "id": "Foreleg_L",
+      "mesh": "Piece_Foreleg_L",
+      "socket": "Socket_Foreleg_L",
+      "triangles": 5882,
+      "position_blender": [
+        -0.2369370460510254,
+        -0.18388161063194275,
+        0.30178940296173096
+      ],
+      "dimensions_blender": [
+        1.7088298797607422,
+        0.8483976721763611,
+        0.31466782093048096
+      ],
+      "cut_cap_triangles": 0,
+      "total_triangles": 5882
+    },
+    {
+      "id": "Foreleg_R",
+      "mesh": "Piece_Foreleg_R",
+      "socket": "Socket_Foreleg_R",
+      "triangles": 5916,
+      "position_blender": [
+        -0.2444612979888916,
+        -0.18247634172439575,
+        0.625900149345398
+      ],
+      "dimensions_blender": [
+        1.496455430984497,
+        0.8882865905761719,
+        0.9608574509620667
+      ],
+      "cut_cap_triangles": 0,
+      "total_triangles": 5916
+    },
+    {
+      "id": "Hindleg_L",
+      "mesh": "Piece_Hindleg_L",
+      "socket": "Socket_Hindleg_L",
+      "triangles": 5860,
+      "position_blender": [
+        0.29183468222618103,
+        1.202463984489441,
+        0.3433660566806793
+      ],
+      "dimensions_blender": [
+        1.0041457414627075,
+        1.3058452606201172,
+        0.34165090322494507
+      ],
+      "cut_cap_triangles": 0,
+      "total_triangles": 5860
+    },
+    {
+      "id": "Hindleg_R",
+      "mesh": "Piece_Hindleg_R",
+      "socket": "Socket_Hindleg_R",
+      "triangles": 5624,
+      "position_blender": [
+        0.0623893141746521,
+        1.0428379774093628,
+        0.7700214982032776
+      ],
+      "dimensions_blender": [
+        1.4604772329330444,
+        0.8306517601013184,
+        0.9735926389694214
+      ],
+      "cut_cap_triangles": 0,
+      "total_triangles": 5624
+    }
+  ],
+  "clean_high_triangles": 149834,
+  "final_triangles": 92000,
+  "final_vertices": 29301,
+  "assembly_pose": "RiseUp frame 1",
+  "gallery_scale": 0.8,
+  "base_top_m": 0.12,
+  "rig_offset_blender": [
+    -0.31044185161590576,
+    -0.018330931663513184,
+    0.7925436496734619
+  ],
+  "base_dimensions_m": [
+    2.7,
+    5.2,
+    0.12
+  ],
+  "base_footprint_min": [
+    -1.1108359098434448,
+    -2.3622164726257324
+  ],
+  "base_footprint_max": [
+    1.1108359098434448,
+    2.3622162342071533
+  ],
+  "ground_corrections": {
+    "RiseUp": {
+      "max_lift_m": 0.07382129335403442,
+      "frames": [
+        1,
+        219
+      ]
+    },
+    "Roar": {
+      "max_lift_m": 0.03384666347503662,
+      "frames": [
+        1,
+        391
+      ]
+    },
+    "Walk": {
+      "max_lift_m": 0.01261095905303955,
+      "frames": [
+        1,
+        150
+      ]
+    },
+    "RoarToWalk": {
+      "max_lift_m": 0.02978758716583252,
+      "frames": [
+        1,
+        173
+      ]
+    },
+    "Fall": {
+      "max_lift_m": 0.08318625593185425,
+      "frames": [
+        1,
+        345
+      ]
+    },
+    "IdleGround": {
+      "max_lift_m": 0.0,
+      "frames": [
+        1,
+        398
+      ]
+    }
+  },
+  "base_mesh_triangles": 16036,
+  "imprint_resolution": [
+    1064,
+    2048
+  ],
+  "base_imprint_type": "Soft weight-compressed sediment, real geometry; no painted bone silhouette",
+  "unity_assembly": "Use imported local transforms. Align all roots under one parent; no Blender-to-Unity coordinate copying.",
+  "exports": [
+    "Triceratops_Animated.fbx",
+    "Triceratops_Puzzle.fbx",
+    "Triceratops_AssemblyBase.fbx",
+    "Triceratops_AssemblyBase.glb"
+  ],
+  "puzzle_cap_triangles": 0,
+  "puzzle_total_triangles": 92000,
+  "base_cavity_depth_m": 0.027,
+  "base_cavity_floor_z_m": 0.093,
+  "base_cavity_nonmanifold_edges": 0,
+  "terrain_softening_radius_m": 0.13,
+  "terrain_texture_files": [
+    "AssemblyBase_TerrainColor.png",
+    "AssemblyBase_TerrainNormal.png"
+  ],
+  "terrain_texture_resolution": [
+    768,
+    1480
+  ],
+  "terrain_optimization_max_height_error_m": 0.00012806057929992676,
+  "detail_refinement": {
+    "date": "2026-10-22",
+    "max_surface_movement_m": 0.03265771829704812,
+    "pivot_and_socket_changes": false,
+    "material_slot_changes": false,
+    "corrected_joint_patches": [
+      {
+        "from": "Hindleg_L",
+        "to": "Pelvis",
+        "triangles": 50,
+        "weighted_vertices": 21
+      },
+      {
+        "from": "Hindleg_R",
+        "to": "Pelvis",
+        "triangles": 43,
+        "weighted_vertices": 24
+      },
+      {
+        "from": "Hindleg_L",
+        "to": "Pelvis",
+        "triangles": 200,
+        "weighted_vertices": 101
+      }
+    ]
+  },
+  "source_model": "Animated triceratops skeleton by Zacxophone (Sketchfab, CC-BY-4.0), refined for Meta Quest 3"
+}

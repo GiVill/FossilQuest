@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f56ec8ce2c2340b1a368f85e4fd80217, type: 3}
+  m_Name: Reperto_Tetradramma_Siracusa
+  m_EditorClassIdentifier: Assembly-CSharp::FossilAR.Analysis.FossilAnalysisProfile
+  prompt: "Moneta d'argento coniata a Siracusa nel quinto secolo avanti Cristo. Su una faccia compare una quadriga, un carro trainato da quattro cavalli, con Nike che incorona l'auriga e una creatura marina sotto la scena. Sull'altra compare Aretusa, la ninfa legata a Siracusa, circondata da quattro delfini. Le due facce aiutano a riconoscere la moneta."
+  useCustomPreviewRotation: 1
+  previewEulerRotation: {x: -50, y: -79.7, z: -98.2}
+  previewZoom: 1

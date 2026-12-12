@@ -1,0 +1,158 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2df63b1172b46cdbce27c3f2bd4369f, type: 3}
+  m_Name: MuseumExhibitCatalog
+  m_EditorClassIdentifier: Assembly-CSharp::FossilAR.Exhibition.MuseumExhibitCatalog
+  entries:
+  - socketId: Futuro_A
+    analysisProfile: {fileID: 11400000, guid: b1bb2db6f07211c68f6b1ee3e06a2934, type: 2}
+    label: Denario romano
+    displayModel: {fileID: -6422109553212020167, guid: e727d38d413fc924d86515108da89435, type: 3}
+    correctLabelId: Futuro_A
+    shuffleLabels: 1
+    labelOptions:
+    - id: Futuro_A
+      model: {fileID: 5505773757485171405, guid: 31a13f1a10919a04c9adafce42cfc000, type: 3}
+    - id: Denario_di_Cesare
+      model: {fileID: 2733265033997547651, guid: cd524924533c97d4ba792331421b3ae7, type: 3}
+    - id: Denario_dei_Dioscuri
+      model: {fileID: 8890189087150990292, guid: ca9832fbe16909b4380d8af1fc054f3f, type: 3}
+  - socketId: Futuro_B
+    analysisProfile: {fileID: 11400000, guid: c7099c2346a2f15f16ccc9487aa32ebe, type: 2}
+    label: Tetradramma di Siracusa
+    displayModel: {fileID: -6252663789132630280, guid: 47929484a2b6d374f83f0b90f749814a, type: 3}
+    correctLabelId: Futuro_B
+    shuffleLabels: 1
+    labelOptions:
+    - id: Futuro_B
+      model: {fileID: -4958663213006668658, guid: e2f29863ab377404c92ffb55e3ab451c, type: 3}
+    - id: Tetradramma_di_Atene
+      model: {fileID: 393577999716527389, guid: 461a6fd94716ead478af4fba9a9cf551, type: 3}
+    - id: Statere_di_Corinto
+      model: {fileID: 1561812946525014321, guid: ffa526a425a98194e90fbc00b594c9ea, type: 3}
+  - socketId: Vaso_aryballisque
+    analysisProfile: {fileID: 11400000, guid: 71f257b2185cd684ec8e73cdb4585af3, type: 2}
+    label: Epichysis
+    displayModel: {fileID: 4496369001816324455, guid: 626d5c1f42b379043b5d4003a0c460b2, type: 3}
+    correctLabelId: Vaso_aryballisque
+    shuffleLabels: 1
+    labelOptions:
+    - id: Vaso_aryballisque
+      model: {fileID: -254009001924547854, guid: 0e07eb787b739ec47896b9a11b5d746a, type: 3}
+    - id: Oinochoe
+      model: {fileID: 5154120124396277127, guid: dc2beaec38f23b543b56bf2c8a9211d6, type: 3}
+    - id: Aryballos
+      model: {fileID: -5067724153605131988, guid: 582b8f5d7bbdd2147a3989174f84f3e6, type: 3}
+  - socketId: Lekythos_MET
+    analysisProfile: {fileID: 11400000, guid: e0552481ff386e8785338ce5d2e2d5fe, type: 2}
+    label: Lekythos
+    displayModel: {fileID: 5855132253138130160, guid: 87769d249cdfbfa4e9a2395426b5bebb, type: 3}
+    correctLabelId: Lekythos_MET
+    shuffleLabels: 1
+    labelOptions:
+    - id: Lekythos_MET
+      model: {fileID: -7845773651833982942, guid: ac3138d766c59d94c847a2bd66138fad, type: 3}
+    - id: Alabastron
+      model: {fileID: 1356376441384243814, guid: 8dfc1e55a1311b24e89f75e98918665f, type: 3}
+    - id: Vaso_aryballisque
+      model: {fileID: -254009001924547854, guid: 0e07eb787b739ec47896b9a11b5d746a, type: 3}
+  - socketId: Kylix
+    analysisProfile: {fileID: 11400000, guid: 087cefb018ffb14ea5a7180d2ab6521e, type: 2}
+    label: Kylix
+    displayModel: {fileID: -4268300519549682932, guid: ae85b0b7e3142fb43977741c52ba45e7, type: 3}
+    correctLabelId: Kylix
+    shuffleLabels: 1
+    labelOptions:
+    - id: Kylix
+      model: {fileID: -4643610037070264351, guid: ce7d4cf9e3d7b7f4aa92066cfd128041, type: 3}
+    - id: Skyphos
+      model: {fileID: 1244353299358391651, guid: a9abdf9a81e3b06418f642f373094bd6, type: 3}
+    - id: Kantharos
+      model: {fileID: 1510150595818011134, guid: b157a0b9ef9a7fc4cab594dc01760fc9, type: 3}
+  - socketId: PRI_70598
+    analysisProfile: {fileID: 11400000, guid: e0556217179d2ba5a042a504b1b5f448, type: 2}
+    label: Ammonite
+    displayModel: {fileID: 7096982496114230710, guid: 04acd8b94fea2754ebfffd1804caa108, type: 3}
+    correctLabelId: PRI_70598
+    shuffleLabels: 1
+    labelOptions:
+    - id: PRI_70598
+      model: {fileID: 6558456193973174116, guid: 3e64f2576d01fea479b403b2dc5260e6, type: 3}
+    - id: Nautilo
+      model: {fileID: -6925347272665852565, guid: f32e37fafd652024a8f04f87f5b7b24b, type: 3}
+    - id: Chiocciola_marina
+      model: {fileID: 4987526806594042469, guid: 85ec19933d344954081156e4a6747d98, type: 3}
+  - socketId: PRI_70754
+    analysisProfile: {fileID: 11400000, guid: 54eae80240065be14eaccdc9c514d9c0, type: 2}
+    label: Trilobite
+    displayModel: {fileID: -5232988886886599397, guid: 1b8a4637ef424ca4fbcc5a73f8fa7e26, type: 3}
+    correctLabelId: PRI_70754
+    shuffleLabels: 1
+    labelOptions:
+    - id: PRI_70754
+      model: {fileID: -4109186988865366516, guid: 83d3278a7bc887b44ae3a7453ef1d699, type: 3}
+    - id: Isopode_marino
+      model: {fileID: -6561644505782721348, guid: ffd73d4bf99e88a43b43ade6fc57d898, type: 3}
+    - id: Chitone
+      model: {fileID: 8906344026142676246, guid: 9434864ee56ed31498ed5da9ed1da592, type: 3}
+  - socketId: PRI_78786
+    analysisProfile: {fileID: 11400000, guid: c1646b5f122d28cdfada30a866dd257d, type: 2}
+    label: Riccio di mare
+    displayModel: {fileID: -4372214149821161221, guid: 95882d9decf37814a83bbe2743b99564, type: 3}
+    correctLabelId: PRI_78786
+    shuffleLabels: 1
+    labelOptions:
+    - id: PRI_78786
+      model: {fileID: -8424822963323880481, guid: f0cb780834658ca49b1d984738219b2a, type: 3}
+    - id: Stella_marina
+      model: {fileID: 636132885894315169, guid: a044abc5d33882e4cbef214868a623bd, type: 3}
+    - id: Corallo_a_disco
+      model: {fileID: 3035658039819980605, guid: 42542f0e482f7034daa651baa0504cab, type: 3}
+  - socketId: PRI_76916
+    analysisProfile: {fileID: 11400000, guid: 6d44e4d2e8d342629b28d8cd1fad12a3, type: 2}
+    label: Brachiopode
+    displayModel: {fileID: -2933179517206933116, guid: bcf7f374bd2ca9c4fb17e594b36e9890, type: 3}
+    correctLabelId: PRI_76916
+    shuffleLabels: 1
+    labelOptions:
+    - id: PRI_76916
+      model: {fileID: -6628502282313967413, guid: 23f96f3275eb57b42a57cb8f133ce20c, type: 3}
+    - id: Capasanta
+      model: {fileID: -820923061078759976, guid: 43652872f4f13104486555a02a3c9912, type: 3}
+    - id: Vongola
+      model: {fileID: -1091300402954439434, guid: 0114503fe87ae054f8ded43e1aafe04d, type: 3}
+  - socketId: PRI_42681
+    analysisProfile: {fileID: 11400000, guid: e637bfeaaa6afb9813ac046528e9224b, type: 2}
+    label: Felce fossile
+    displayModel: {fileID: -2498491671843607476, guid: 39bff811c6a958244ace66fcfb9d9e66, type: 3}
+    correctLabelId: PRI_42681
+    shuffleLabels: 1
+    labelOptions:
+    - id: PRI_42681
+      model: {fileID: -5480994170073006884, guid: 2e904b3eceb3f8b4892e8eaf60c2774d, type: 3}
+    - id: Ramo_di_conifera
+      model: {fileID: -9067325089690625842, guid: ae33a31afc198cb46a6974aa2dc433f6, type: 3}
+    - id: Foglie_di_calamite
+      model: {fileID: 1189812973906820239, guid: bd49c2e09e6f3c942a983b0399e548cf, type: 3}
+  - socketId: PRI_55188
+    analysisProfile: {fileID: 11400000, guid: 0dbf1623d14db26bb8696708a5935107, type: 2}
+    label: Dente di megalodonte
+    displayModel: {fileID: 3511004966461945756, guid: 21422ebda114ab14a90288bc20c60496, type: 3}
+    correctLabelId: PRI_55188
+    shuffleLabels: 1
+    labelOptions:
+    - id: PRI_55188
+      model: {fileID: 3151402350006827721, guid: 97e5b32d04ab4d648b2ce602e459644d, type: 3}
+    - id: Dente_di_squalo_bianco
+      model: {fileID: -7414074405244854286, guid: fa91dd84702ea8a44888e3f19c191914, type: 3}
+    - id: Dente_di_mako
+      model: {fileID: 3335633164184807986, guid: bae78d5858a7f4e408369fceeb096e83, type: 3}

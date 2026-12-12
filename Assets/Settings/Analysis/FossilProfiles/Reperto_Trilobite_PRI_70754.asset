@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f56ec8ce2c2340b1a368f85e4fd80217, type: 3}
+  m_Name: Reperto_Trilobite_PRI_70754
+  m_EditorClassIdentifier: Assembly-CSharp::FossilAR.Analysis.FossilAnalysisProfile
+  prompt: "Flexicalymene meeki, un trilobite marino dell'Ordoviciano. Il corpo \u00e8 conservato arrotolato. I segmenti articolati permettevano all'animale di ripiegarsi, proteggendo la parte inferiore del corpo. La posizione arrotolata \u00e8 l'indizio da cui partire."
+  useCustomPreviewRotation: 1
+  previewEulerRotation: {x: -37.4, y: 64.4, z: -76.1}
+  previewZoom: 1

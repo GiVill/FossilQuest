@@ -1,0 +1,171 @@
+FOSSILQUEST - MUSEUM EXCAVATION ENVIRONMENT
+Fonti e crediti - ambiente e allestimento, novembre 2026
+
+TESTO DA INCLUDERE NEI CREDITI DEL GIOCO
+
+3D Assets by SimplePolygon
+https://simplepolygon.net
+https://simplepolygon.itch.io
+
+Museum based on "VR Art Gallery 01" by D86pro (@maxsoldatkin),
+licensed under Creative Commons Attribution (CC BY).
+Modified for FossilQuest: central partition removed; exterior passages opened;
+continuous floor remapped using a clean sample of the original texture.
+https://sketchfab.com/3d-models/vr-art-gallery-01-33791f32cb4d4730b5ada5423a13b40b
+
+Sand 01 texture by Rob Tuytel / Poly Haven (CC0).
+https://polyhaven.com/a/sand_01
+
+Sky based on "Cloudymorning" from Skybox Series Free by Avionx.
+https://assetstore.unity.com/packages/2d/textures-materials/sky/skybox-series-free-103633
+
+“Museum Display Table” by Charlotte Kimberly Andreassen (@charlottekimberly).
+Creative Commons Attribution 4.0 International (CC BY 4.0).
+Adapted for FossilQuest: dimensions, proportions, materials and exhibition fittings.
+https://sketchfab.com/3d-models/museum-display-table-7019a89d5b85456ba41156c46ca302bf
+https://creativecommons.org/licenses/by/4.0/
+
+"Animated triceratops skeleton" by Zacxophone (@Zacxophone),
+based on "Triceratops Horridus Marsh" (USNM PAL 500000) by Smithsonian Institution (CC0).
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+Modified for FossilQuest: split into 8 anatomical excavation pieces, optimized for Meta Quest 3 VR.
+https://sketchfab.com/3d-models/animated-triceratops-skeleton-06cb55f941d94dc8b95ac46f92d89e7c
+https://creativecommons.org/licenses/by/4.0/
+
+DETTAGLI DI PROVENIENZA E CONDIZIONI
+
+1. SimplePolygon - Desert Pack | Lowpoly Pack
+Autore: SimplePolygon
+Pagina: https://simplepolygon.itch.io/lowpoly-pack
+Profilo: https://sketchfab.com/SimplePolygon
+File originali conservati in Source/SimplePolygon:
+- SimplePolygon_DesertEnvironment.fbx
+- SimplePolygon_MultiColorPalette.png
+Uso nella scena: sole rocce, con scala, orientamento e palette adattati.
+Condizioni indicate dalla pagina dell'autore al download:
+- gratuito per progetti personali e commerciali;
+- credito all'autore obbligatorio;
+- redistribuzione o rivendita degli asset vietata.
+Questo asset NON e' CC0. I sorgenti si conservano per l'authoring privato
+del progetto; non costituiscono un pacchetto da ridistribuire.
+Credito richiesto dall'autore: 3D Assets by SimplePolygon
+
+2. Poly Haven - Sand 01
+Autore: Rob Tuytel
+Pagina: https://polyhaven.com/a/sand_01
+Licenza: CC0 1.0 Universal
+https://creativecommons.org/publicdomain/zero/1.0/
+Informazioni licenza: https://polyhaven.com/license
+File originali conservati in Source/PolyHaven:
+- sand_01_diff_2k.jpg
+- sand_01_nor_gl_2k.jpg
+- sand_01_rough_2k.jpg
+Uso: terreno chiaro del cortile e terreno scenografico esterno.
+La copia colore impiegata nel blend ha una lieve correzione calda;
+normal map attenuata. Nessun displacement richiesto.
+L'attribuzione non e' obbligatoria per CC0, ma e' riportata sopra.
+
+3. Museo preesistente - VR Art Gallery 01
+Autore: D86pro (@maxsoldatkin)
+Licenza e fonte gia' registrate in Docs/Credits.md: CC BY.
+Sorgente di partenza:
+ArtSource/Blender/MuseumCaveOriginal/Museum_OriginalCave_Window.blend
+La scena nuova conserva museo, arredi e relative texture.
+Il pavimento interno e' separato e usa una texture continua ricavata da un
+campione pulito dell'immagine colore originale, senza le sagome e le ombre
+dipinte dei divisori. La nuova texture e' incorporata nel blend; attribuzione
+e licenza restano quelle del museo originale (D86pro, CC BY).
+Il terreno marrone usa la texture di scavo gia' presente nel progetto,
+con lieve correzione cromatica per mantenerlo leggibile all'aperto.
+La geometria della vecchia caverna non e' inclusa nella nuova scena.
+
+Le nuove superfici del cortile, le cinque zone di scavo e le guide
+di collisione sono state create per FossilQuest.
+Non sono stati aggiunti nuovi fossili o altri asset del Desert Pack.
+
+4. Skybox Series Free - Cloudymorning
+Autore: Avionx
+Pacchetto importato dall'utente: Assets/SkySeries Freebie
+File utilizzato: FreebieHdri/Cloudymorning4k.hdr (4096 x 2048).
+Fonte: https://assetstore.unity.com/packages/2d/textures-materials/sky/skybox-series-free-103633
+Licenza del pacchetto: Standard Unity Asset Store EULA.
+https://unity.com/legal/as-terms
+Uso: riferimento per la generazione e cielo alto nel compositing sferico.
+Il risultato e' una derivazione per questo progetto, non un asset CC0.
+Il pacchetto originale non e' modificato.
+
+5. DesertMesa - completamento del paesaggio
+Realizzato il 16 novembre 2026 con lo strumento imagegen integrato e authoring
+World in Blender. Fondale originale del progetto usato come riferimento
+principale: MuseumCaveOriginal/Window_Landscape_Backdrop.png, a sua volta
+generato con imagegen; prompt originale in Docs/Art/WindowLandscapePrompt.txt.
+Nuovi sorgenti e prompt: Source/DesertSky.
+Modifiche: estensione coerente a 360 gradi, quattro viste di dettaglio,
+correzione della giunzione, raccordo con il cielo Cloudymorning,
+compressione del cielo HDR e chiusura dello zenit/nadir.
+Texture finale: Assets/Textures/Environment/DesertSky/DesertMesa_Panorama.png.
+Materiale: Assets/Materials/Environment/DesertMesa_Skybox.mat.
+
+6. Scavi stratificati e reperti FossilQuest
+Pareti stratificate, zolle, noduli frangibili e pala modellati
+per questa consegna. I pezzi del Triceratopo derivano dal modello
+"Animated triceratops skeleton" di Zacxophone su Sketchfab (basato sulla
+scansione CC0 dello Smithsonian Institution, USNM PAL 500000), separato
+anatomicamente in 8 pezzi e ottimizzato per Meta Quest 3.
+Fonte: https://sketchfab.com/3d-models/animated-triceratops-skeleton-06cb55f941d94dc8b95ac46f92d89e7c
+
+7. Quattro scansioni fossili della Paleontological Research Institution
+Collezione originale: Digital Atlas of Ancient Life, Paleontological Research
+Institution, Ithaca, New York. Ogni scheda indica CC0 1.0 Universal.
+https://creativecommons.org/publicdomain/zero/1.0/
+I GLB di lavoro provengono dal catalogo pubblico Objaverse 1.0 di Allen
+Institute for AI, con corrispondenza esatta degli identificativi Sketchfab.
+https://huggingface.co/datasets/allenai/objaverse
+Per FossilQuest: riduzione poligonale, texture fotografiche a 1024 pixel,
+centratura del pivot e conversione delle misure in metri. Le dieci rocce di
+questa revisione sono state modellate per FossilQuest secondo il profilo
+di ogni nodulo; le superfici di frattura e le schegge fanno parte del modello.
+
+Perisphinctes sp. (PRI 70598)
+Modello di Emily Hauf - CC0 1.0
+https://sketchfab.com/3d-models/cephalopod-perisphinctes-sp-a57e4e04cbf845d89e3d7d331e5d3cce
+
+Flexicalymene meeki (PRI 70754)
+Modello di Emily Hauf - CC0 1.0
+https://sketchfab.com/3d-models/flexicalymene-meeki-pri-70754-ef747c3b04974c0e89a50247e57553f6
+
+Clypeaster cortesei (PRI 78786)
+Modello di Emily Hauf - CC0 1.0
+https://sketchfab.com/3d-models/echinoid-clypeaster-cortesei-pri-78786-638fb1a5c1a04a87b3bd5b8a93d9cddb
+
+Leptaena rhomboidalis (PRI 76916)
+Modello di Jaleigh Pier - CC0 1.0
+https://sketchfab.com/3d-models/brachiopod-leptaena-rhomboidalis-pri-76916-dc443738dd2c4de19dfcb3ec3baf927e
+
+
+8. Allestimento museale, 18 novembre 2026
+I due banchi adattano la geometria di Museum Display Table, citata sopra.
+File sorgente reperito nell’archivio Objaverse con lo stesso ID della scheda Sketchfab.
+https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-036/7019a89d5b85456ba41156c46ca302bf.glb
+Vassoi, cassetti, maniglie, sedi, grafica e didascalie sono stati preparati per FossilQuest.
+Le quattro illustrazioni comparative derivano dalle scansioni CC0 della sezione 7.
+Targhette adattate dal modello Plaque.glb del progetto. Basamento e otto innesti
+dal modello locale Triceratops_AssemblyBase.glb. Per questi elementi restano
+applicabili i crediti del progetto originale.
+
+
+9. Dente di megalodonte e concrezione di felce
+Paleontological Research Institution, Digital Atlas of Ancient Life.
+Scansioni di Emily Hauf, CC0 1.0 Universal.
+https://creativecommons.org/publicdomain/zero/1.0/
+I sorgenti GLB sono stati scaricati dall’archivio pubblico Objaverse 1.0
+usando gli identificativi delle tre schede originali.
+Dente di Carcharocles megalodon, PRI 55188, 16 cm
+https://sketchfab.com/3d-models/vertebrate-carcharocles-megalodon-pri-55188-06e0bef4795840b4b21d17e5f51f3140
+Crenulopteris acadica, PRI 42681, 16,5 cm. Parte da esporre
+https://sketchfab.com/3d-models/fern-crenulopteris-acadica-pri-42681-467b1faa231b40a9936a4458a51a5fea
+Controimpronta dello stesso esemplare, metà scenografica del nodulo
+https://sketchfab.com/3d-models/fern-crenulopteris-acadica-pri-42681-028032cb97844a1ba2b9542b4e7aab00
+Adattamenti per FossilQuest: riduzione delle mesh, texture a 1024 pixel,
+pivot centrati, scala metrica, crosta e stati di apertura, pannello e targhette.
+Il terzo banco adatta lo stesso modello accreditato nella sezione 8.

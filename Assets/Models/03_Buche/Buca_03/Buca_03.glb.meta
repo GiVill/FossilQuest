@@ -1,0 +1,77 @@
+fileFormatVersion: 2
+guid: 49b91451e5dabe54ea7dc26320b78871
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: B03_Sedimento_01_Sabbia_ocra
+    second: {fileID: 2100000, guid: 5f7c69f2bf3eaa942a2bdcbcba976d11, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: B03_Sedimento_02_Terracotta
+    second: {fileID: 2100000, guid: dac1fb6954a86b1478310158bbd2ad5c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: B03_Sedimento_03_Bruno_scuro
+    second: {fileID: 2100000, guid: cc0abcce3b1f75c408fa322770491d8d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: B03_Strato_01_Integro_Terra
+    second: {fileID: 2100000, guid: 4b4e1f759e81be042acd0654f904fb27, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: B03_Strato_02_Integro_Terra
+    second: {fileID: 2100000, guid: 00cb491e2ef5b064284d4bbaded2f60c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: B03_Strato_03_Integro_Terra
+    second: {fileID: 2100000, guid: 2946238d701a1be40a62158018a7e16c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Buca03_Scavabile_01_Superficie_area_scavo
+    second: {fileID: 2100000, guid: 4d46b99937e625d4b9c35832c2ad8a2c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Buca03_Scavabile_02_Terracotta
+    second: {fileID: 2100000, guid: db969e32dc0fe914c873938d781c87a1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Buca03_Scavabile_03_Bruno_scuro
+    second: {fileID: 2100000, guid: d5f1b4ae7f2a38f43b1af19f23e120ae, type: 2}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: 715df9372183c47e389bb6e19fbc3b52, type: 3}
+  editorImportSettings:
+    generateSecondaryUVSet: 0
+  importSettings:
+    nodeNameMethod: 1
+    animationMethod: 2
+    generateMipMaps: 1
+    texturesReadable: 0
+    defaultMinFilterMode: 9729
+    defaultMagFilterMode: 9729
+    anisotropicFilterLevel: 1
+  instantiationSettings:
+    mask: -1
+    layer: 0
+    skinUpdateWhenOffscreen: 1
+    lightIntensityFactor: 1
+    sceneObjectCreation: 2
+  assetDependencies: []
+  reportItems:
+  - type: 2
+    code: 20
+    messages:
+    - KHR_materials_specular
