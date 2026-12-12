@@ -33657,9 +33657,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1717954561962503725, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1970291543}
-    - targetCorrespondingSourceObject: {fileID: 1717954561962503725, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1970291544}
     - targetCorrespondingSourceObject: {fileID: 1767192433, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       insertIndex: -1
       addedObject: {fileID: 516116335}
@@ -33705,24 +33702,6 @@ MonoBehaviour:
   headMargin: 0.08
   fadeInTime: 0.1
   fadeOutTime: 0.12
---- !u!114 &1970291544
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1970291539}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7e4a9c2b8f1d4e6a9b3c5d7e8f0a1b2c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FossilAR.Locomotion.PlayerHeightCalibration
-  origin: {fileID: 1970291542}
-  targetEyeHeight: 1.58
-  standingMinHeight: 1.38
-  standingMaxHeight: 2
-  settleDuration: 0.25
-  maxWaitDuration: 3
 --- !u!1 &1973920827 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -7966848437461704748, guid: 3ed488ab57e998f4d99cd26453258796, type: 3}
