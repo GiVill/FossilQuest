@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.Audio;
 
-namespace FossilAR.UI
+namespace FossilAR.UI.Shared
 {
     /// <summary>
     /// Centralized UI sound profile shared across StartMenu, Welcome, Analysis, and Museum Settings.

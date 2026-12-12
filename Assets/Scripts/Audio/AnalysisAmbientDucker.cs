@@ -1,3 +1,4 @@
+using FossilAR.UI.Analysis;
 using UnityEngine;
 
 namespace FossilAR.Audio
@@ -8,11 +9,11 @@ namespace FossilAR.Audio
     [DisallowMultipleComponent, RequireComponent(typeof(AmbientAudioPlayer))]
     public sealed class AnalysisAmbientDucker : MonoBehaviour
     {
-        [Tooltip("Opzionale: lascia vuoto per trovare automaticamente FossilMuseumPreview nella scena.")]
-        [SerializeField] private FossilMuseumPreview analysisPreview;
+        [Tooltip("Opzionale: lascia vuoto per trovare automaticamente AnalysisPanel nella scena.")]
+        [SerializeField] private AnalysisPanel analysisPreview;
 
         private AmbientAudioPlayer ambientPlayer;
-        private FossilMuseumPreview subscribedPreview;
+        private AnalysisPanel subscribedPreview;
 
         private void Awake()
         {
@@ -24,7 +25,7 @@ namespace FossilAR.Audio
             if (!ambientPlayer)
                 ambientPlayer = GetComponent<AmbientAudioPlayer>();
 
-            subscribedPreview = analysisPreview ? analysisPreview : FindFirstObjectByType<FossilMuseumPreview>();
+            subscribedPreview = analysisPreview ? analysisPreview : FindFirstObjectByType<AnalysisPanel>();
             if (subscribedPreview)
             {
                 subscribedPreview.VisibilityChanged += HandleVisibilityChanged;

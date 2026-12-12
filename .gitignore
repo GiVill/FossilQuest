@@ -10,7 +10,8 @@
 #
 # Get latest from https://github.com/github/gitignore/blob/main/Unity.gitignore
 #
-.utmp/
+/.utmp/
+/.vscode/
 /[Ll]ibrary/
 /[Tt]emp/
 /[Oo]bj/
@@ -109,12 +110,18 @@ InitTestScene*.unity*
 # Preserved repository metadata when Git is deliberately used only manually.
 /.git-manual/
 
+# Sorgenti e strumenti di lavoro locali.
+/ArtSource/
+/Art/
+/Blender/
+/Backups/
+/Tools/
+
 # Local runtimes and generated developer files (recreate on each PC).
 .venv/
 __pycache__/
 *.pyc
 *.slnx
-/ArtSource/**/ExportStage/
 
 # Prototype API credentials: local only, never include in a commit.
 /Assets/Resources/Local/

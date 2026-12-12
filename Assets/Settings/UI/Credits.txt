@@ -1,0 +1,142 @@
+# Fossil Quest · Crediti di StartMenu e Museum
+# Le sezioni e le voci con trattino appaiono nel visore. Le righe con # conservano fonti e adattamenti.
+# CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/
+# CC0 1.0 — https://creativecommons.org/publicdomain/zero/1.0/
+
+[MUSEO E CORTILE]
+- VR Art Gallery 01 — D86pro (@maxsoldatkin), CC BY. Spazi e pavimento adattati per Fossil Quest.
+# https://sketchfab.com/3d-models/vr-art-gallery-01-33791f32cb4d4730b5ada5423a13b40b
+# Rimossa la parete centrale, aperti i passaggi verso il cortile, ricavata la pavimentazione continua dalla texture originale.
+
+- Museum Display Table — Charlotte Kimberly Andreassen, CC BY 4.0. Modello adattato per i cinque banchi espositivi.
+# @charlottekimberly — https://sketchfab.com/3d-models/museum-display-table-7019a89d5b85456ba41156c46ca302bf
+# Modificati proporzioni, materiali, supporti e allestimento. Le postazioni ospitano fossili, ceramiche e monete.
+
+- 3D Assets by SimplePolygon
+# Rocce del recinto da Desert Pack | Lowpoly Pack. Adattati scala, orientamento e palette.
+# https://simplepolygon.itch.io/lowpoly-pack
+# https://simplepolygon.net
+# Licenza dell’autore con attribuzione obbligatoria. Vietata la redistribuzione o rivendita degli asset originali.
+
+- Sand 01 — Rob Tuytel / Poly Haven, CC0
+# https://polyhaven.com/a/sand_01
+# Terreno del cortile con colore corretto e normal map attenuata.
+
+- Cielo DesertMesa — elaborazione di Cloudymorning, Skybox Series Free di Avionx
+# https://assetstore.unity.com/packages/2d/textures-materials/sky/skybox-series-free-103633
+# Standard Unity Asset Store EULA. Cielo HDR integrato in un panorama a 360° realizzato con ImageGen e Blender.
+# Assets/Skybox/DesertMesa_Panorama.png
+
+- Pala e piccone — CreativeTrio, CC0
+# Spade — https://poly.pizza/m/570CC3ij3V
+# Pickaxe — https://poly.pizza/m/cJp88qPPLc
+# Modelli adattati per l’impugnatura in VR, con materiali personalizzati.
+
+[TRICERATOPO]
+- Animated triceratops skeleton — Zacxophone, CC BY 4.0. Scheletro suddiviso in otto pezzi e ottimizzato per Quest 3.
+# https://sketchfab.com/3d-models/animated-triceratops-skeleton-06cb55f941d94dc8b95ac46f92d89e7c
+# Adattati topologia, normali e materiali. Il modello animato è allineato alla pedana di montaggio.
+- Scansione originale di Triceratops horridus, USNM PAL 500000 — Smithsonian Institution, CC0
+# Titolo del modello di partenza: Triceratops Horridus Marsh.
+
+[FOSSILI]
+Scansioni del Digital Atlas of Ancient Life, Paleontological Research Institution (PRI), CC0.
+# Modelli dei reperti e illustrazioni derivate. Mesh semplificate, texture ridotte e scala adattata al gioco.
+# Scansioni e modello del banco reperiti anche tramite Objaverse 1.0, Allen Institute for AI.
+# https://huggingface.co/datasets/allenai/objaverse
+
+- Ammonite, Perisphinctes sp. — Emily Hauf
+# PRI 70598 — https://sketchfab.com/3d-models/cephalopod-perisphinctes-sp-a57e4e04cbf845d89e3d7d331e5d3cce
+# Scheda — https://www.digitalatlasofancientlife.org/vc/mollusca/cephalopoda/ammonoidea/
+
+- Trilobite, Flexicalymene meeki — Emily Hauf
+# PRI 70754 — https://sketchfab.com/3d-models/flexicalymene-meeki-pri-70754-ef747c3b04974c0e89a50247e57553f6
+# Scheda — https://www.digitalatlasofancientlife.org/vc/arthropoda/trilobita-2/
+
+- Riccio di mare, Clypeaster cortesei — Emily Hauf
+# PRI 78786 — https://sketchfab.com/3d-models/echinoid-clypeaster-cortesei-pri-78786-638fb1a5c1a04a87b3bd5b8a93d9cddb
+# Scheda — https://www.digitalatlasofancientlife.org/vc/echinodermata/echinoidea/
+
+- Brachiopode, Leptaena rhomboidalis — Jaleigh Pier
+# PRI 76916 — https://sketchfab.com/3d-models/brachiopod-leptaena-rhomboidalis-pri-76916-dc443738dd2c4de19dfcb3ec3baf927e
+# Scheda — https://www.digitalatlasofancientlife.org/vc/brachiopoda/strophomenata/
+# Anatomia — https://www.digitalatlasofancientlife.org/learn/brachiopoda/
+
+- Felce fossile, Crenulopteris acadica — Emily Hauf
+# PRI 42681, impronta — https://sketchfab.com/3d-models/fern-crenulopteris-acadica-pri-42681-467b1faa231b40a9936a4458a51a5fea
+# Controimpronta — https://sketchfab.com/3d-models/fern-crenulopteris-acadica-pri-42681-028032cb97844a1ba2b9542b4e7aab00
+# Scheda — https://www.digitalatlasofancientlife.org/vc/plantae/ferns/
+
+- Dente di megalodonte — Emily Hauf
+# PRI 55188 — https://sketchfab.com/3d-models/vertebrate-carcharocles-megalodon-pri-55188-06e0bef4795840b4b21d17e5f51f3140
+# Scheda — https://www.digitalatlasofancientlife.org/vc/chordata/fishes/
+# Nomenclatura, Boessenecker et al. (2019) — https://pmc.ncbi.nlm.nih.gov/articles/PMC6377595/
+
+[MONETE E CERAMICHE]
+# Modelli adattati per lo scavo, la presa e l’esposizione. Scala, orientamento e materiali ottimizzati per la scena.
+
+- Denario romano con lupa e gemelli — Allard Pierson. Modello di Alicia Walsh e Tijm Lanjouw, 4D Research Lab, CC BY 4.0.
+# Roman denarius with she-wolf and twins, APM05166 — https://sketchfab.com/3d-models/roman-denarius-with-she-wolf-and-twins-dd52bf5b4a3b4430be9646f6ebabd33c
+# Tipo RRC 235/1 — https://numismatics.org/crro/id/rrc-235.1
+# Datazione e iconografia — https://publicacions.iec.cat/repository/pdf/00000516/00000065.pdf
+
+- Tetradramma d’argento di Siracusa — Frank McMains, CC BY 4.0
+# Silver Tetradrachm of Syracuse, Second Democracy — https://sketchfab.com/3d-models/silver-tetradrachm-of-syracuse-second-democracy-5cdb432e9f91474592b2ad23641a5aba
+
+- Epichysis a figure rosse — Musée Saint-Raymond. Digitalizzazione di IMA Solutions SARL, CC0.
+# Vase aryballisque à figures rouges, inv. 26332 — https://sketchfab.com/3d-models/vase-aryballisque-a-figures-rouges-2a023ed278574fa385ee4d08c5b392e8
+
+- Lekythos — Vander Gabriel Camargo, progetto Ergane (UFRGS), CC BY 4.0
+# Lécito - lekythos, MET 27.122.6 — https://sketchfab.com/3d-models/lecito-lekythos-met-271226-03ee1639bf0e4126b92167f8f460fdd1
+# Catalogo del Metropolitan Museum of Art — https://www.metmuseum.org/art/collection/search/252921
+
+- Kylix — Cleveland Museum of Art, Hinman B. Hurlbut Collection, CC0
+# 1915.718 Kylix — https://sketchfab.com/3d-models/1915718-kylix-76a66bd6e84c474bad3a58df99fa61b4
+# Catalogo — https://www.clevelandart.org/art/1915.718
+
+[AMBIENTE E SCAVO]
+- Ambiente del museo e vento nel cortile — pushkin e dhallcomposer, CC0
+# Room tone — https://freesound.org/people/pushkin/sounds/146435/
+# Looping Gentle Wind Ambience on an Open Desert Plain — https://freesound.org/people/dhallcomposer/sounds/697217/
+
+- Passi su ghiaia e piastrelle — Footsteps - Essentials di Nox_Sound
+# Nox Sound Design. Standard Unity Asset Store EULA.
+# https://assetstore.unity.com/packages/audio/sound-fx/foley/footsteps-essentials-189879
+
+- Scavo con la pala — Ali_6868, CC0
+# Digging a Hole and Shovelling Soil. Estratti di carico e scarico.
+# https://freesound.org/people/Ali_6868/sounds/384361/
+
+- Piccone e frattura delle rocce — NoisyRedFox e SoundCollectah, CC0
+# Pickaxe1 — https://freesound.org/people/NoisyRedFox/sounds/760565/
+# Rock falls with cracking — https://freesound.org/people/SoundCollectah/sounds/157804/
+
+[SUONI DEL MUSEO]
+- Ruggito del Triceratopo — elaborato da Elephant-Grognement di roubignolle, registrazione di G. de Courtivron, CC BY 4.0.
+# https://freesound.org/people/roubignolle/sounds/35142/
+
+- Incastro e movimento delle ossa — adamgryu e spookymodem, CC0
+# Rocks.wav — https://freesound.org/people/adamgryu/sounds/336023/
+# Rattling Bones — https://freesound.org/people/spookymodem/sounds/202102/
+
+- Appoggio dei reperti — Plates Set Down di davjanus, CC0
+# https://freesound.org/people/davjanus/sounds/420440/
+
+- Quiz e comandi dell’interfaccia — Interface Sounds di Kenney, CC0
+# https://kenney.nl/assets/interface-sounds
+# Click, conferma, errore, passaggio del puntatore, interruttore e fine registrazione.
+
+- Avvio del microfono — Universfield, Pixabay Content License
+# UI Notification Soft — https://pixabay.com/sound-effects/search/ui%20notification%20soft/
+- Apertura e chiusura dei pannelli — SoundShelfStudio e Arnav Geddada, Pixabay Content License
+# UI Panel Open e UI Panel Close — https://pixabay.com/sound-effects/
+
+[INTERFACCIA E STRUMENTI]
+- Liberation Sans — Google e Red Hat, SIL Open Font License 1.1
+# Licenza e copyright — Assets/TextMesh Pro/Fonts/LiberationSans - OFL.txt
+- XR Interaction Toolkit, Starter Assets — Unity Technologies, Unity Companion License
+# Rig XR, componenti e risorse di interazione adattati al progetto.
+# http://www.unity3d.com/legal/licenses/Unity_Companion_License
+- CoACD per i collider dei reperti — Xinyue Wei e Minghua Liu, MIT
+# https://github.com/SarahWeiii/CoACD
+# Licenza — Tools/Collision/ThirdParty/CoACD_LICENSE.txt

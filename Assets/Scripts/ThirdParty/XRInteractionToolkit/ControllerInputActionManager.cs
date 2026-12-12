@@ -75,6 +75,9 @@ namespace UnityEngine.XR.Interaction.Toolkit.Samples.StarterAssets
         [Header("Locomotion Settings")]
 
         [SerializeField]
+        bool m_TeleportEnabled = true;
+
+        [SerializeField]
         [Tooltip("If true, continuous movement will be enabled. If false, teleport will be enabled.")]
         bool m_SmoothMotionEnabled;
 
@@ -99,8 +102,6 @@ namespace UnityEngine.XR.Interaction.Toolkit.Samples.StarterAssets
         [SerializeField]
         [Tooltip("Event fired when the active ray interactor changes between interaction and teleport.")]
         UnityEvent<IXRRayProvider> m_RayInteractorChanged;
-
-        public bool teleportEnabled { get; set; } = true;
 
         public bool smoothMotionEnabled
         {
@@ -251,7 +252,7 @@ namespace UnityEngine.XR.Interaction.Toolkit.Samples.StarterAssets
 
         void OnStartTeleport(InputAction.CallbackContext context)
         {
-            if (!teleportEnabled)
+            if (!m_TeleportEnabled)
                 return;
 
             m_PostponedDeactivateTeleport = false;
@@ -270,7 +271,7 @@ namespace UnityEngine.XR.Interaction.Toolkit.Samples.StarterAssets
 
         void OnCancelTeleport(InputAction.CallbackContext context)
         {
-            if (!teleportEnabled)
+            if (!m_TeleportEnabled)
                 return;
 
             // Do not deactivate the teleport interactor in this callback.
@@ -290,7 +291,7 @@ namespace UnityEngine.XR.Interaction.Toolkit.Samples.StarterAssets
 
         void OnStartLocomotion(InputAction.CallbackContext context)
         {
-            if (!teleportEnabled && context.action == GetInputAction(m_TeleportMode))
+            if (!m_TeleportEnabled && context.action == GetInputAction(m_TeleportMode))
                 return;
 
             m_LocomotionUsers.Add(context.action);
@@ -470,7 +471,7 @@ namespace UnityEngine.XR.Interaction.Toolkit.Samples.StarterAssets
         {
             // Disable/enable Teleport and Turn when Move is enabled/disabled.
             SetEnabled(m_Move, m_SmoothMotionEnabled);
-            bool canTeleport = teleportEnabled && !m_SmoothMotionEnabled;
+            bool canTeleport = m_TeleportEnabled && !m_SmoothMotionEnabled;
             SetEnabled(m_TeleportMode, canTeleport);
             SetEnabled(m_TeleportModeCancel, canTeleport);
 

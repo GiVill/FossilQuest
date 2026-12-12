@@ -2,7 +2,17 @@ fileFormatVersion: 2
 guid: 39bff811c6a958244ace66fcfb9d9e66
 ScriptedImporter:
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PRI_counter_Albedo
+    second: {fileID: 2100000, guid: f4d26978602f39d4c9c2997542a62c40, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PRI_fern_Albedo
+    second: {fileID: 2100000, guid: 394b33d360051664aad87e47868e57ce, type: 2}
   serializedVersion: 2
   userData: 
   assetBundleName: 

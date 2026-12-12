@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 4516798260651011518}
   - component: {fileID: 4872431856149570361}
   - component: {fileID: 8345308895453148320}
+  - component: {fileID: 7491028374651920002}
   m_Layer: 10
   m_Name: Tool_Pickaxe
   m_TagString: Untagged
@@ -209,7 +210,7 @@ MonoBehaviour:
   m_SmoothScale: 0
   m_SmoothScaleAmount: 8
   m_TightenScale: 0.1
-  m_ThrowOnDetach: 1
+  m_ThrowOnDetach: 0
   m_ThrowSmoothingDuration: 0.25
   m_ThrowSmoothingCurve:
     serializedVersion: 2
@@ -238,6 +239,24 @@ MonoBehaviour:
   m_LimitAngularVelocity: 0
   m_MaxLinearVelocityDelta: 10
   m_MaxAngularVelocityDelta: 20
+--- !u!114 &7491028374651920002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 790922048342450502}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4c8d1e2f3054b67890123456789ab05, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FossilAR.Excavation.ToolGuidanceProfile
+  toolName: Piccone
+  toolSummary: Spacca le rocce per liberare i fossili
+  useInstruction: Colpisci le rocce verso il basso
+  fullBladeInstruction: 
+  hoverHeightOffset: 0.28
+  initialHintDuration: 5.5
 --- !u!1 &3153558936731212138
 GameObject:
   m_ObjectHideFlags: 0
@@ -262,13 +281,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3153558936731212138}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.7071068, y: 0.7071068, z: 0, w: 0}
-  m_LocalPosition: {x: 0, y: 0, z: 0.59533334}
+  m_LocalRotation: {x: 0.6941152, y: 0.6941152, z: 0.1349223, w: 0.1349223}
+  m_LocalPosition: {x: 0, y: 0, z: 0.67}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 9006781627761318623}
-  m_LocalEulerAnglesHint: {x: 0, y: 180, z: 90}
+  m_LocalEulerAnglesHint: {x: 0, y: 158, z: 90}
 --- !u!1 &6496260942836501711
 GameObject:
   m_ObjectHideFlags: 0

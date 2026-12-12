@@ -11,12 +11,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f56ec8ce2c2340b1a368f85e4fd80217, type: 3}
   m_Name: Reperto_Vaso_Aryballisque
-  m_EditorClassIdentifier: "Assembly-CSharp::FossilAR.Excavation.FossilAnalysisProfile
-    # Mus\xE9e Saint-Raymond, inv. 26332 \u2014 https://sketchfab.com/3d-models/vase-aryballisque-a-figures-rouges-2a023ed278574fa385ee4d08c5b392e8"
-  prompt: "|- Il modello corrisponde all\u2019inventario 26332 del Mus\xE9e Saint-Raymond.
-    Il museo lo identifica come un\u2019epichysis aryballisque della Magna Grecia,
-    datata al 340 a.C. circa. \xC8 un piccolo recipiente in terracotta a figure rosse,
-    usato per l\u2019olio e classificato dal museo come oggetto a uso funerario."
+  m_EditorClassIdentifier: Assembly-CSharp::FossilAR.Analysis.FossilAnalysisProfile
+  prompt: "Piccolo recipiente in terracotta a figure rosse della Magna Grecia, del 340 circa avanti Cristo. \u00c8 del tipo chiamato epichysis aryballisque. Serviva a contenere e versare olio. Questo esemplare \u00e8 classificato come oggetto di uso funerario."
   useCustomPreviewRotation: 1
   previewEulerRotation: {x: 3.1, y: 111.3, z: 51.4}
   previewZoom: 1

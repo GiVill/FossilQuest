@@ -2,7 +2,52 @@ fileFormatVersion: 2
 guid: 9acfb3d631e38ff41b5926b5f0362c9c
 ScriptedImporter:
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "Cartellone \xB7 Monete antiche"
+    second: {fileID: 2100000, guid: bf8bc1222b61ba141a3afc976b864c3d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "Cartelloni \xB7 Terracotta opaca"
+    second: {fileID: 2100000, guid: 9300f1e0aa222f84fab59885b29b8b2a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "Stand museale \xB7 Alluminio satinato"
+    second: {fileID: 2100000, guid: 99f904e75c86a9a4f9713d3ca4665e96, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "Stand museale \xB7 Anello indicatore"
+    second: {fileID: 2100000, guid: 1425cbf185a2a524db6c8a80f51449bf, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "Stand museale \xB7 Disco magnetico satinato"
+    second: {fileID: 2100000, guid: 70e5a41055364cf4e86fa4bab3909078, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "Stand museale \xB7 Grafite"
+    second: {fileID: 2100000, guid: 30b9a6559064e964f8d8055761f5b0cb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "Stand museale \xB7 Piano antracite opaco"
+    second: {fileID: 2100000, guid: 8ac19ee40b07baf4aa2c9666c8353673, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "Stand museale \xB7 Profilo azzurro"
+    second: {fileID: 2100000, guid: 8afbebc60e6cad04598028fa8e274545, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "Stand museale \xB7 Smalto grigio perla"
+    second: {fileID: 2100000, guid: 2884eefefe00dd54f82c0bcbe6c5b917, type: 2}
   serializedVersion: 2
   userData: 
   assetBundleName: 
@@ -15,9 +60,9 @@ ScriptedImporter:
     animationMethod: 2
     generateMipMaps: 1
     texturesReadable: 0
-    defaultMinFilterMode: 9729
+    defaultMinFilterMode: 9987
     defaultMagFilterMode: 9729
-    anisotropicFilterLevel: 1
+    anisotropicFilterLevel: 8
   instantiationSettings:
     mask: -1
     layer: 0

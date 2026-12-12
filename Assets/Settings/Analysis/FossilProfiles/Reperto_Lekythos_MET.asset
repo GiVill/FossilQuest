@@ -11,12 +11,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f56ec8ce2c2340b1a368f85e4fd80217, type: 3}
   m_Name: Reperto_Lekythos_MET
-  m_EditorClassIdentifier: "Assembly-CSharp::FossilAR.Excavation.FossilAnalysisProfile
-    # The Metropolitan Museum of Art, inv. 27.122.6 \u2014 https://www.metmuseum.org/art/collection/search/252921"
-  prompt: "|- Il modello si riferisce alla lekythos 27.122.6 del Metropolitan Museum
-    of Art. \xC8 un vaso per olio in terracotta attica a figure rosse, datato intorno
-    al 480 a.C. e attribuito al Pittore di Titono. La figura rappresenta Atena con
-    una lancia e un elmo tenuto in mano. Gli attributi aiutano a riconoscere la dea."
+  m_EditorClassIdentifier: Assembly-CSharp::FossilAR.Analysis.FossilAnalysisProfile
+  prompt: "Vasetto attico per l'olio, in terracotta a figure rosse, del 480 circa avanti Cristo. Il corpo allungato e il collo stretto aiutano a distinguerlo da una coppa. Sulla parete \u00e8 raffigurata Atena, che tiene la lancia e l'elmo in mano. La decorazione \u00e8 attribuita al Pittore di Titono."
   useCustomPreviewRotation: 1
   previewEulerRotation: {x: 5.8, y: -95.5, z: -72.8}
   previewZoom: 1

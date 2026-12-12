@@ -2,7 +2,42 @@ fileFormatVersion: 2
 guid: a0d619628511e2242b42d7ecda3338d9
 ScriptedImporter:
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Gallery_Baked
+    second: {fileID: 2100000, guid: 510ba8732d00fdf4da8931a46b0ef4b3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "Insegna \xB7 Bordo bronzo satinato"
+    second: {fileID: 2100000, guid: 6939baa4d323aca4ba231c4d38240a33, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "Insegna \xB7 Bronzo brunito"
+    second: {fileID: 2100000, guid: efd0c78584a3a364d94c268f576ad56a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "Insegna \xB7 Lettere avorio"
+    second: {fileID: 2100000, guid: d3a143973f21b4446834295014bfd56b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "Insegna \xB7 Targa museo"
+    second: {fileID: 2100000, guid: 8d9e432829fe74f47bb193700a1a575f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Museum_Floor_Clean_Concrete
+    second: {fileID: 2100000, guid: 9e6c71cef39313540841bff33f88fc63, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Museum_Interior_Plaster
+    second: {fileID: 2100000, guid: 331753d03dcdc074eb810f13def68c45, type: 2}
   serializedVersion: 2
   userData: 
   assetBundleName: 
@@ -15,9 +50,9 @@ ScriptedImporter:
     animationMethod: 2
     generateMipMaps: 1
     texturesReadable: 0
-    defaultMinFilterMode: 9729
+    defaultMinFilterMode: 9987
     defaultMagFilterMode: 9729
-    anisotropicFilterLevel: 1
+    anisotropicFilterLevel: 8
   instantiationSettings:
     mask: -1
     layer: 0

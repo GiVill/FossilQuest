@@ -2,11 +2,10 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace FossilAR.UI
+namespace FossilAR.UI.Shared
 {
     /// <summary>
     /// Shared visual tokens for Fossil Quest in-museum uGUI interfaces (Settings wall, Analysis panel, HUD hints).
-    /// Values follow Docs/Gameplay/UIStyleGuide.md.
     /// </summary>
     [CreateAssetMenu(menuName = "FossilAR/Museum UI Theme", fileName = "MuseumUITheme")]
     public sealed class MuseumUITheme : ScriptableObject

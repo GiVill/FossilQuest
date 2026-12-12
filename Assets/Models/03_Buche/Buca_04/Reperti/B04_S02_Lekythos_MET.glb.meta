@@ -2,7 +2,12 @@ fileFormatVersion: 2
 guid: bc5cd95dc7f39d34e9489c81391eebf7
 ScriptedImporter:
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: B04_S02_Lekythos_MET_Material
+    second: {fileID: 2100000, guid: 50cd1d240dcc19946ae0867a55ba313e, type: 2}
   serializedVersion: 2
   userData: 
   assetBundleName: 

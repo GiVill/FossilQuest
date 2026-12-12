@@ -2,7 +2,17 @@ fileFormatVersion: 2
 guid: 77948998ea340984086a2c7bf58a27b7
 ScriptedImporter:
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Attrezzo_Acciaio
+    second: {fileID: 2100000, guid: bd7680b7c5c834d4fa6b7167dedb5432, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Attrezzo_Legno_Scuro
+    second: {fileID: 2100000, guid: 6c17d38963b3f284c83cab08f371f5df, type: 2}
   serializedVersion: 2
   userData: 
   assetBundleName: 

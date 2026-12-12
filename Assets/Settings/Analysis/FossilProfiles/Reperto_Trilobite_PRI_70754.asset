@@ -11,12 +11,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f56ec8ce2c2340b1a368f85e4fd80217, type: 3}
   m_Name: Reperto_Trilobite_PRI_70754
-  m_EditorClassIdentifier: "Assembly-CSharp::FossilAR.Excavation.FossilAnalysisProfile
-    # Digital Atlas of Ancient Life, Flexicalymene meeki PRI 70754 \u2014 https://www.digitalatlasofancientlife.org/vc/arthropoda/trilobita-2/"
-  prompt: "|- Il modello riproduce Flexicalymene meeki, PRI 70754, un trilobite marino
-    dell\u2019Ordoviciano di Cincinnati, Ohio. Il fossile \xE8 conservato in posizione
-    arrotolata. Questa postura illustra come le articolazioni tra i segmenti permettessero
-    di flettere il corpo e proteggere la parte inferiore."
+  m_EditorClassIdentifier: Assembly-CSharp::FossilAR.Analysis.FossilAnalysisProfile
+  prompt: "Flexicalymene meeki, un trilobite marino dell'Ordoviciano. Il corpo \u00e8 conservato arrotolato. I segmenti articolati permettevano all'animale di ripiegarsi, proteggendo la parte inferiore del corpo. La posizione arrotolata \u00e8 l'indizio da cui partire."
   useCustomPreviewRotation: 1
   previewEulerRotation: {x: -37.4, y: 64.4, z: -76.1}
   previewZoom: 1

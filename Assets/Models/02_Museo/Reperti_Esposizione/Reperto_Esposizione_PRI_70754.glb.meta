@@ -2,7 +2,12 @@ fileFormatVersion: 2
 guid: 1b8a4637ef424ca4fbcc5a73f8fa7e26
 ScriptedImporter:
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PRI_Trilobite_Albedo
+    second: {fileID: 2100000, guid: 40c35c7b6a2c6c94f90914f769a5cf3e, type: 2}
   serializedVersion: 2
   userData: 
   assetBundleName: 

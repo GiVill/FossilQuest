@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: edcfe568cc405ee43ae12892bf0ae25d, type: 3}
   m_Name: MuseumUIAudioProfile
-  m_EditorClassIdentifier: Assembly-CSharp::FossilAR.UI.MuseumUIAudioProfile
+  m_EditorClassIdentifier: Assembly-CSharp::FossilAR.UI.Shared.MuseumUIAudioProfile
   uiMixerGroup: {fileID: -109816997761504476, guid: a1d5be3d4388ebc46bbd326de6b0a759, type: 2}
   hoverClip: {fileID: 8300000, guid: 0fc778884623f8f46b68e1a961700ac7, type: 3}
   hoverVolume: 0.14

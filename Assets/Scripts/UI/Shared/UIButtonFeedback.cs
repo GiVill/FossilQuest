@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-namespace FossilAR.UI
+namespace FossilAR.UI.Shared
 {
     /// <summary>
     /// Subtle hover/press scale and optional UI click audio feedback shared across museum World Space buttons.
@@ -33,8 +33,6 @@ namespace FossilAR.UI
             clickVolume = volume;
             useToggleSound = isToggle;
         }
-
-        public void SetToggleStyle(bool isToggle) => useToggleSound = isToggle;
 
         private void Awake()
         {

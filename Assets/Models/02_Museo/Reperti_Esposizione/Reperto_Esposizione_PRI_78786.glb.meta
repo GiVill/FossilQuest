@@ -2,7 +2,12 @@ fileFormatVersion: 2
 guid: 95882d9decf37814a83bbe2743b99564
 ScriptedImporter:
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PRI_Echinoid_Albedo
+    second: {fileID: 2100000, guid: a77b6c7a7b7870e48af03d14d198b265, type: 2}
   serializedVersion: 2
   userData: 
   assetBundleName: 

@@ -4,9 +4,7 @@ using UnityEngine.XR;
 namespace FossilAR.UI.StartMenu
 {
     /// <summary>
-    /// Anchors the StartMenu spatial stage directly in front of the user's tracked head pose at launch,
-    /// waiting for genuine XR head tracking (so it never locks onto floor origin y=0 during Quest Link startup),
-    /// with gentle lazy recentering if the user turns far away.
+    /// Posiziona il menu davanti alla testa e lo ricentra gradualmente quando il giocatore si gira.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class StartMenuHeadAnchor : MonoBehaviour
@@ -28,23 +26,17 @@ namespace FossilAR.UI.StartMenu
         private Vector3 targetPosition;
         private Quaternion targetRotation;
 
-        public void Configure(Transform head, float stageDistance = 1.85f, float yOffset = 0.04f)
-        {
-            headTransform = head;
-            distance = stageDistance;
-            heightOffset = yOffset;
-        }
-
         private void Start()
         {
             if (!headTransform && Camera.main)
                 headTransform = Camera.main.transform;
 
-            // Place tentatively using a comfortable eye height until real HMD tracking arrives.
+            // Durante l'avvio del visore la camera può partire all'altezza del pavimento.
             if (headTransform)
                 SnapToHead(useFallbackEyeHeightIfUntracked: true);
         }
 
+        // Stabilizza la posa iniziale e, in seguito, ricentra il menu se il giocatore si gira.
         private void LateUpdate()
         {
             if (!headTransform)
@@ -60,18 +52,13 @@ namespace FossilAR.UI.StartMenu
             {
                 if (hasRealPose)
                 {
-                    // Continuously follow the arriving tracking pose for a short settle window, then lock in.
+                    // Segue la posa per un breve intervallo prima di fissare la posizione iniziale.
                     SnapToHead(useFallbackEyeHeightIfUntracked: false);
                     trackedStableTime += Time.unscaledDeltaTime;
                     if (trackedStableTime >= settleDelay)
                         initialPlaced = true;
                 }
-                else if (!XRSettings.isDeviceActive && elapsed >= settleDelay)
-                {
-                    SnapToHead(useFallbackEyeHeightIfUntracked: true);
-                    initialPlaced = true;
-                }
-                else if (elapsed >= trackingWaitTimeout)
+                else if (elapsed >= trackingWaitTimeout || (!XRSettings.isDeviceActive && elapsed >= settleDelay))
                 {
                     SnapToHead(useFallbackEyeHeightIfUntracked: true);
                     initialPlaced = true;
@@ -79,7 +66,7 @@ namespace FossilAR.UI.StartMenu
                 return;
             }
 
-            // If XR tracking/floor calibration jumps head height significantly after startup, re-snap immediately.
+            // Un salto di altezza dopo la calibrazione richiede un riposizionamento immediato.
             if (hasRealPose && Mathf.Abs(headTransform.position.y - lastSnappedHeadY) > 0.32f)
             {
                 SnapToHead(useFallbackEyeHeightIfUntracked: false);
@@ -119,7 +106,8 @@ namespace FossilAR.UI.StartMenu
             }
         }
 
-        public void SnapToHead(bool useFallbackEyeHeightIfUntracked = false)
+        // Riposiziona il menu subito e annulla un eventuale ricentraggio in corso.
+        private void SnapToHead(bool useFallbackEyeHeightIfUntracked)
         {
             if (!headTransform) return;
             ComputeTargetPose(out targetPosition, out targetRotation, useFallbackEyeHeightIfUntracked);
@@ -130,11 +118,11 @@ namespace FossilAR.UI.StartMenu
 
         private bool HasValidTrackedHeadPose()
         {
-            if (!headTransform) return false;
-            // On Quest / Quest Link, untracked startup frames sit at local (0,0,0) before floor-level height (~1.1-1.8m) arrives.
+            // L'altezza della camera è un indizio che la posa iniziale del visore è arrivata.
             return headTransform.localPosition.y > 0.35f || headTransform.position.y > 0.35f;
         }
 
+        // Calcola posizione e orientamento a partire dalla direzione orizzontale dello sguardo.
         private void ComputeTargetPose(out Vector3 position, out Quaternion rotation, bool useFallbackEyeHeightIfUntracked)
         {
             Vector3 headPos = headTransform.position;
@@ -143,7 +131,7 @@ namespace FossilAR.UI.StartMenu
 
             Vector3 flatForward = GetHorizontalForward(headTransform);
             position = headPos + flatForward * distance + Vector3.up * heightOffset;
-            // Front of the Canvas and 3D logo faces -Z, so LookRotation(flatForward) makes the stage face the viewer.
+            // Il Canvas guarda verso il suo asse -Z e risulta rivolto verso il giocatore.
             rotation = Quaternion.LookRotation(flatForward, Vector3.up);
         }
 

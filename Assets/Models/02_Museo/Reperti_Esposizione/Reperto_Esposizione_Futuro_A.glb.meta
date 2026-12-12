@@ -2,7 +2,12 @@ fileFormatVersion: 2
 guid: e727d38d413fc924d86515108da89435
 ScriptedImporter:
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: B01_S01_Denario_Romano_APM05166_aligned
+    second: {fileID: 2100000, guid: 985d041079973384ebc41d29ce3abb02, type: 2}
   serializedVersion: 2
   userData: 
   assetBundleName: 

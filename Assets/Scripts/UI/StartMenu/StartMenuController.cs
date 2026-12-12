@@ -10,8 +10,7 @@ using UnityEngine.XR.ARFoundation;
 namespace FossilAR.UI.StartMenu
 {
     /// <summary>
-    /// Controls the First Encounters-style Passthrough start screen:
-    /// enables Meta OpenXR Passthrough and handles the INIZIA transition into the Museum scene.
+    /// Gestisce il passaggio dal menu in passthrough alla scena del museo in VR.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class StartMenuController : MonoBehaviour
@@ -40,24 +39,7 @@ namespace FossilAR.UI.StartMenu
         private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
         private static readonly int ColorId = Shader.PropertyToID("_Color");
 
-        public void WireReferences(
-            Camera cam,
-            ARCameraManager cameraManager,
-            Renderer fadeSphere,
-            CanvasGroup canvasGroup,
-            Button startBtn,
-            TMP_Text statusText,
-            Transform hero)
-        {
-            xrCamera = cam;
-            arCameraManager = cameraManager;
-            transitionFadeSphere = fadeSphere;
-            stageCanvasGroup = canvasGroup;
-            startButton = startBtn;
-            statusLabel = statusText;
-            heroRoot = hero;
-        }
-
+        // Risolve i riferimenti alla camera e prepara la dissolvenza e il comando da tastiera.
         private void Awake()
         {
             if (!xrCamera) xrCamera = Camera.main;
@@ -65,12 +47,14 @@ namespace FossilAR.UI.StartMenu
 
             if (transitionFadeSphere)
             {
+                // Modifica l'opacità su una copia locale del materiale della sfera.
                 fadeMaterialInstance = new Material(transitionFadeSphere.sharedMaterial);
                 transitionFadeSphere.sharedMaterial = fadeMaterialInstance;
                 SetFadeAlpha(0f);
                 transitionFadeSphere.gameObject.SetActive(false);
             }
 
+            // Pulsante XR e tastiera usano la stessa procedura di avvio.
             quickStartAction = new InputAction("StartMenuQuickStart", InputActionType.Button);
             quickStartAction.AddBinding("<Keyboard>/enter");
             quickStartAction.AddBinding("<Keyboard>/space");
@@ -96,8 +80,7 @@ namespace FossilAR.UI.StartMenu
 
         private void Start()
         {
-            AudioListener.volume = StartMenuSettingsStore.MasterVolume;
-            ConfigurePassthrough(true);
+            EnablePassthrough();
             SetStatus(string.Empty);
         }
 
@@ -109,19 +92,31 @@ namespace FossilAR.UI.StartMenu
                 OnStartClicked();
         }
 
-        public void OnStartClicked()
+        // Punto di ingresso comune al pulsante Inizia e al comando da tastiera.
+        private void OnStartClicked()
         {
             if (isTransitioning) return;
+
+            // Controlla la scena mentre il menu è ancora visibile e utilizzabile.
+            if (!Application.CanStreamedLevelBeLoaded(targetSceneName))
+            {
+                string message = $"Scena '{targetSceneName}' non trovata nei Build Settings.";
+                Debug.LogError(message, this);
+                SetStatus(message);
+                return;
+            }
+
             StartCoroutine(TransitionToMuseumRoutine());
         }
 
-        private void ConfigurePassthrough(bool enabled)
+        // Prepara la camera XR per mostrare l'ambiente reale dietro al menu.
+        private void EnablePassthrough()
         {
             if (xrCamera)
             {
                 xrCamera.clearFlags = CameraClearFlags.SolidColor;
                 xrCamera.backgroundColor = new Color(0f, 0f, 0f, 0f);
-                // Disable HDR on the Passthrough camera so alpha=0 is preserved even on PC_RPAsset (Quest Link Play Mode).
+                // Il fondo trasparente conserva il passthrough anche durante l'avvio con Quest Link.
                 xrCamera.allowHDR = false;
 
                 var urpData = xrCamera.GetUniversalAdditionalCameraData();
@@ -130,9 +125,10 @@ namespace FossilAR.UI.StartMenu
             }
 
             if (arCameraManager)
-                arCameraManager.enabled = enabled;
+                arCameraManager.enabled = true;
         }
 
+        // Sfuma il menu, copre la visuale e carica il museo in modo asincrono.
         private IEnumerator TransitionToMuseumRoutine()
         {
             isTransitioning = true;
@@ -169,27 +165,11 @@ namespace FossilAR.UI.StartMenu
             if (stageCanvasGroup) stageCanvasGroup.alpha = 0f;
             SetFadeAlpha(1f);
 
-            // Disable Passthrough cleanly before entering the full-VR Museum scene.
+            // Passa alla VR con la visuale già coperta dalla dissolvenza.
             if (arCameraManager)
                 arCameraManager.enabled = false;
 
-            if (!Application.CanStreamedLevelBeLoaded(targetSceneName))
-            {
-                Debug.LogError($"StartMenuController: la scena '{targetSceneName}' non è presente nei Build Settings.", this);
-                SetStatus($"Scena '{targetSceneName}' non trovata in Build Settings.");
-                if (stageCanvasGroup) stageCanvasGroup.alpha = 1f;
-                if (heroRoot) heroRoot.localScale = initialHeroScale;
-                SetFadeAlpha(0f);
-                if (transitionFadeSphere) transitionFadeSphere.gameObject.SetActive(false);
-                if (startButton) startButton.interactable = true;
-                ConfigurePassthrough(true);
-                isTransitioning = false;
-                yield break;
-            }
-
-            AsyncOperation loadOp = SceneManager.LoadSceneAsync(targetSceneName, LoadSceneMode.Single);
-            while (loadOp != null && !loadOp.isDone)
-                yield return null;
+            yield return SceneManager.LoadSceneAsync(targetSceneName, LoadSceneMode.Single);
         }
 
         private void SetFadeAlpha(float alpha)

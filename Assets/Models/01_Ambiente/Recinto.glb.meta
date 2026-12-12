@@ -2,7 +2,22 @@ fileFormatVersion: 2
 guid: a83e482a8a7d7ec478e8120874cf75a1
 ScriptedImporter:
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Recinto_Arenaria_Bruna
+    second: {fileID: 2100000, guid: d33668f9b531ef94e87673cddea5c0f4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Recinto_Arenaria_Chiara
+    second: {fileID: 2100000, guid: 472218f01faeada498481b5d23979295, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Recinto_Arenaria_Dorata
+    second: {fileID: 2100000, guid: ec1d345d77c0b1f40b4df857dd22965d, type: 2}
   serializedVersion: 2
   userData: 
   assetBundleName: 
@@ -25,4 +40,8 @@ ScriptedImporter:
     lightIntensityFactor: 1
     sceneObjectCreation: 2
   assetDependencies: []
-  reportItems: []
+  reportItems:
+  - type: 2
+    code: 20
+    messages:
+    - KHR_materials_specular

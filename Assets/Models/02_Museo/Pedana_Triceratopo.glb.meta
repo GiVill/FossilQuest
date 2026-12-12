@@ -2,7 +2,32 @@ fileFormatVersion: 2
 guid: d974edc8f81e271409f489a9a2deb6d7
 ScriptedImporter:
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "Stand museale \xB7 Alluminio satinato"
+    second: {fileID: 2100000, guid: 99f904e75c86a9a4f9713d3ca4665e96, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "Stand museale \xB7 Grafite"
+    second: {fileID: 2100000, guid: 30b9a6559064e964f8d8055761f5b0cb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "Stand museale \xB7 Inchiostro ardesia"
+    second: {fileID: 2100000, guid: 6f7b14d8ddd39c34e8f17912f7466e60, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "Stand museale \xB7 Smalto grigio perla"
+    second: {fileID: 2100000, guid: 2884eefefe00dd54f82c0bcbe6c5b917, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "Triceratopo \xB7 Piano ardesia satinata"
+    second: {fileID: 2100000, guid: a30c268952e3f104482df44f3bd7fc9f, type: 2}
   serializedVersion: 2
   userData: 
   assetBundleName: 

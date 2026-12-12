@@ -2,7 +2,12 @@ fileFormatVersion: 2
 guid: bcf7f374bd2ca9c4fb17e594b36e9890
 ScriptedImporter:
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PRI_Brachiopod_Albedo
+    second: {fileID: 2100000, guid: a73e51aff2a8e634d94c6542dfe1770e, type: 2}
   serializedVersion: 2
   userData: 
   assetBundleName: 

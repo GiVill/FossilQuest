@@ -11,5 +11,5 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f56ec8ce2c2340b1a368f85e4fd80217, type: 3}
   m_Name: Fossil_Torso
-  m_EditorClassIdentifier: Assembly-CSharp::FossilAR.Excavation.FossilAnalysisProfile
-  prompt: "Il fossile del giocatore rappresenta il torace di un Triceratops horridus, con coste e tratto toracico della colonna vertebrale. Spiega il sostegno del corpo e la protezione degli organi interni. Collega questa parte alla postura di un grande erbivoro quadrupede. Aiuta a distinguerlo da bacino e cranio."
+  m_EditorClassIdentifier: Assembly-CSharp::FossilAR.Analysis.FossilAnalysisProfile
+  prompt: "Torace di Triceratops horridus. Le costole e le vertebre toraciche formano la gabbia che sosteneva il tronco e proteggeva gli organi interni. Le costole sono l'indizio che distingue questa parte dal bacino e dagli altri segmenti della colonna."

@@ -286,8 +286,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 558a52022f8c4b74a0f900a92f973de8, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FossilAnalyzable
-  displayName: Felce fossile (Crenulopteris acadica, PRI 42681)
+  m_EditorClassIdentifier: Assembly-CSharp::FossilAR.Analysis.AnalyzableSpecimen
+  displayName: Felce fossile
   analysisProfile: {fileID: 11400000, guid: e637bfeaaa6afb9813ac046528e9224b, type: 2}
 --- !u!114 &3638456343334927672
 MonoBehaviour:
@@ -300,7 +300,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f1aa7802551b19f44b81b4dbbd6ecd21, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FossilAnalysisVisual
+  m_EditorClassIdentifier: Assembly-CSharp::FossilAR.UI.Analysis.FossilAnalysisHologram
   settings: {fileID: 11400000, guid: da32cd17bc1d8514ab307d53faed96d0, type: 2}
 --- !u!1 &2822136410990712310
 GameObject:

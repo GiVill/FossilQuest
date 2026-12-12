@@ -318,7 +318,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 558a52022f8c4b74a0f900a92f973de8, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FossilAnalyzable
+  m_EditorClassIdentifier: Assembly-CSharp::FossilAR.Analysis.AnalyzableSpecimen
   displayName: Tetradramma di Siracusa
   analysisProfile: {fileID: 11400000, guid: c7099c2346a2f15f16ccc9487aa32ebe, type: 2}
 --- !u!114 &3687941710277782849
@@ -332,7 +332,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f1aa7802551b19f44b81b4dbbd6ecd21, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FossilAnalysisVisual
+  m_EditorClassIdentifier: Assembly-CSharp::FossilAR.UI.Analysis.FossilAnalysisHologram
   settings: {fileID: 11400000, guid: da32cd17bc1d8514ab307d53faed96d0, type: 2}
 --- !u!114 &3115382030125913426
 MonoBehaviour:

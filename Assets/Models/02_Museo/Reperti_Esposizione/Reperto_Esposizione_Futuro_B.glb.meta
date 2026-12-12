@@ -2,7 +2,12 @@ fileFormatVersion: 2
 guid: 47929484a2b6d374f83f0b90f749814a
 ScriptedImporter:
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: B02_S01_Tetradramma_Siracusa_material0
+    second: {fileID: 2100000, guid: 7ff0d4c96c7bbc3439b2b8c367f3f781, type: 2}
   serializedVersion: 2
   userData: 
   assetBundleName: 

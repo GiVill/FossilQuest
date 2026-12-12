@@ -164,22 +164,5 @@ namespace FossilAR.Audio
                     resolvedHead = Camera.main.transform;
             }
         }
-
-        [ContextMenu("Test/Riproduci passo sulla superficie attuale (Play Mode)")]
-        private void TestStep()
-        {
-            if (!Application.isPlaying)
-            {
-                Debug.Log("PlayerFootstepAudio: avvia Play Mode per provare i passi.", this);
-                return;
-            }
-
-            Transform head = ResolveHead();
-            Vector3 probe = head ? head.position : transform.position;
-            Vector3 footPos = head ? ComputeFootPosition(head, 1) : transform.position;
-            SoundCue cue = ResolveSurfaceCue(probe);
-            PlayStep(cue, footPos);
-            Debug.Log($"PlayerFootstepAudio: riprodotto {(cue ? cue.name : "(nessun cue)")}.", this);
-        }
     }
 }

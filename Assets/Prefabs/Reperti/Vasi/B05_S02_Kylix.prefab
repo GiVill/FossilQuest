@@ -333,7 +333,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 558a52022f8c4b74a0f900a92f973de8, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FossilAnalyzable
+  m_EditorClassIdentifier: Assembly-CSharp::FossilAR.Analysis.AnalyzableSpecimen
   displayName: Kylix
   analysisProfile: {fileID: 11400000, guid: 087cefb018ffb14ea5a7180d2ab6521e, type: 2}
 --- !u!114 &6849805831476465437
@@ -347,7 +347,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f1aa7802551b19f44b81b4dbbd6ecd21, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FossilAnalysisVisual
+  m_EditorClassIdentifier: Assembly-CSharp::FossilAR.UI.Analysis.FossilAnalysisHologram
   settings: {fileID: 11400000, guid: da32cd17bc1d8514ab307d53faed96d0, type: 2}
 --- !u!114 &6409363304865544585
 MonoBehaviour:

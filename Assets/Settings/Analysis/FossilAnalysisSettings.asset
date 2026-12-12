@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d0c65a8c73d692d4286b80eb13de8d54, type: 3}
   m_Name: FossilAnalysisSettings
-  m_EditorClassIdentifier: Assembly-CSharp::FossilAnalysisSettings
+  m_EditorClassIdentifier: Assembly-CSharp::FossilAR.Analysis.FossilAnalysisSettings
   hologramMaterial: {fileID: 2100000, guid: 4235f008d5bf7c84aafa94a0b6d359b0, type: 2}
   previewResolution: 768
   hintFont: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}

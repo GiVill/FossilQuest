@@ -11,14 +11,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f56ec8ce2c2340b1a368f85e4fd80217, type: 3}
   m_Name: Reperto_Megalodonte_PRI_55188
-  m_EditorClassIdentifier: "Assembly-CSharp::FossilAR.Excavation.FossilAnalysisProfile
-    # Digital Atlas of Ancient Life, dente PRI 55188 \u2014 https://www.digitalatlasofancientlife.org/vc/chordata/fishes/
-    # Boessenecker et al. 2019, nomenclatura Otodus megalodon \u2014 https://pmc.ncbi.nlm.nih.gov/articles/PMC6377595/"
-  prompt: "|- Il modello riproduce il dente di megalodonte PRI 55188, proveniente
-    dalla formazione Hawthorn del Miocene nella contea di Beaufort, Carolina del
-    Sud. Il catalogo usa Carcharocles megalodon, mentre varie pubblicazioni usano
-    Otodus megalodon per lo stesso squalo estinto. La dimensione massima riportata
-    per il dente originale \xE8 circa 16 cm."
+  m_EditorClassIdentifier: Assembly-CSharp::FossilAR.Analysis.FossilAnalysisProfile
+  prompt: "Dente di megalodonte, un grande squalo estinto del Miocene. La forma larga e triangolare aiuta a riconoscerlo. I denti del megalodonte avevano bordi seghettati adatti a tagliare. Si pu\u00f2 spiegare come dai denti si ricavino indizi sull'alimentazione. Il nome scientifico pi\u00f9 usato oggi \u00e8 Otodus megalodon."
   useCustomPreviewRotation: 1
   previewEulerRotation: {x: -3.3, y: -90.3, z: 85.6}
   previewZoom: 1

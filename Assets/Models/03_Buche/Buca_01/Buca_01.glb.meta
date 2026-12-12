@@ -2,7 +2,52 @@ fileFormatVersion: 2
 guid: 3ed488ab57e998f4d99cd26453258796
 ScriptedImporter:
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: B01_Sedimento_01_Sabbia_ocra
+    second: {fileID: 2100000, guid: 6007de7be07224d4690d69c7f7a572af, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: B01_Sedimento_02_Terracotta
+    second: {fileID: 2100000, guid: a422ec8e7aecd0142bc86d3109c1e3a2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: B01_Sedimento_03_Bruno_scuro
+    second: {fileID: 2100000, guid: ff6f685b5ffd3be4ba22602de0aa9e1f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: B01_Strato_01_Integro_Terra
+    second: {fileID: 2100000, guid: 23084e1e5cc165a4cb09c7fb12dd0c8c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: B01_Strato_02_Integro_Terra
+    second: {fileID: 2100000, guid: ba4a4a912aa63b34ba053460027849e0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: B01_Strato_03_Integro_Terra
+    second: {fileID: 2100000, guid: 048324f65002ffc4a8d8848b1ec09bb5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Buca01_Scavabile_01_Superficie_area_scavo
+    second: {fileID: 2100000, guid: ac50fe8c7c0276f47a2248bc2a4ffd89, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Buca01_Scavabile_02_Terracotta
+    second: {fileID: 2100000, guid: 372f3c058e8a40342b25c5fcab1d1d03, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Buca01_Scavabile_03_Bruno_scuro
+    second: {fileID: 2100000, guid: 54fccc0ba682bd9459e4a670141bb552, type: 2}
   serializedVersion: 2
   userData: 
   assetBundleName: 

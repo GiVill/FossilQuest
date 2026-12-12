@@ -11,5 +11,5 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f56ec8ce2c2340b1a368f85e4fd80217, type: 3}
   m_Name: Fossil_Tail
-  m_EditorClassIdentifier: Assembly-CSharp::FossilAR.Excavation.FossilAnalysisProfile
-  prompt: "Il fossile del giocatore rappresenta la coda di un Triceratops horridus, formata da vertebre caudali. Spiega il collegamento con la colonna vertebrale, il supporto dei muscoli e il contributo all'equilibrio del corpo. Non attribuirle funzioni specifiche non documentate per questa specie."
+  m_EditorClassIdentifier: Assembly-CSharp::FossilAR.Analysis.FossilAnalysisProfile
+  prompt: "Coda di Triceratops horridus. \u00c8 la parte della colonna formata dalle vertebre caudali. Le vertebre sostenevano i muscoli della coda e permettevano il movimento. Si pu\u00f2 collegare la coda all'equilibrio del corpo, mantenendo prudenza su funzioni pi\u00f9 specifiche."

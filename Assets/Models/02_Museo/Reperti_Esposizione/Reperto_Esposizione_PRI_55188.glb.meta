@@ -2,7 +2,12 @@ fileFormatVersion: 2
 guid: 21422ebda114ab14a90288bc20c60496
 ScriptedImporter:
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PRI_tooth_Albedo
+    second: {fileID: 2100000, guid: aef64e3d0c364444fac743f438b0123f, type: 2}
   serializedVersion: 2
   userData: 
   assetBundleName: 

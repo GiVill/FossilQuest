@@ -2,7 +2,27 @@ fileFormatVersion: 2
 guid: 466bc95cf80585e4ab0aea4c4e571cde
 ScriptedImporter:
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Courtyard_Sand01_PolyHaven
+    second: {fileID: 2100000, guid: eee9c60d6761089448439d8c68bea2eb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Mesa_Arenaria_Stratificata
+    second: {fileID: 2100000, guid: 98749b9e4e2593f42ba3a4518e9f26d2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Mesa_Erba_Secca
+    second: {fileID: 2100000, guid: 9e86c821e08d02f4eaffed8cd70cd7e4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mat_Mesa_Salvia_Arida
+    second: {fileID: 2100000, guid: cc08f9cb5f46bdb4297fad338e6fb4ca, type: 2}
   serializedVersion: 2
   userData: 
   assetBundleName: 

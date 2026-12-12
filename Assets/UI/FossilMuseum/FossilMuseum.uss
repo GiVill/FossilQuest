@@ -266,6 +266,136 @@ Button:disabled {
     white-space: normal;
 }
 
+.message-group {
+    flex-direction: column;
+    align-items: flex-start;
+    max-width: 92%;
+    margin-bottom: 14px;
+    flex-shrink: 0;
+}
+
+.message-group > .message {
+    max-width: 100%;
+    margin-bottom: 0;
+}
+
+.message-actions {
+    flex-direction: row;
+    align-items: center;
+    margin: 6px 0 0 6px;
+    flex-shrink: 0;
+}
+
+Button.message-audio-btn {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    min-width: 40px;
+    padding: 6px 11px;
+    border-radius: 10px;
+    border-width: 1px;
+    border-color: rgba(0, 0, 0, 0);
+    background-color: rgba(0, 0, 0, 0);
+    font-size: 14px;
+    color: rgb(185, 166, 148);
+}
+
+Button.message-audio-btn:hover,
+Button.message-audio-btn:focus {
+    background-color: rgba(224, 190, 151, 0.10);
+    border-color: rgba(224, 190, 151, 0.24);
+    color: rgb(245, 236, 224);
+}
+
+Button.message-audio-btn:active {
+    background-color: rgba(224, 190, 151, 0.18);
+    border-color: rgba(224, 190, 151, 0.36);
+}
+
+Button.message-audio-btn.loading {
+    background-color: rgba(224, 190, 151, 0.10);
+    border-color: rgba(224, 190, 151, 0.28);
+    color: rgb(224, 190, 151);
+}
+
+Button.message-audio-btn.playing {
+    background-color: rgb(39, 46, 27);
+    border-color: rgba(142, 153, 70, 0.55);
+    color: rgb(200, 212, 124);
+}
+
+Button.message-audio-btn.playing:hover,
+Button.message-audio-btn.playing:focus {
+    background-color: rgb(49, 58, 34);
+    border-color: rgb(170, 184, 88);
+    color: rgb(222, 232, 154);
+}
+
+Button.message-audio-btn.voice-off {
+    opacity: 0.45;
+    background-color: rgba(0, 0, 0, 0);
+    border-color: rgba(0, 0, 0, 0);
+}
+
+.message-audio-icon {
+    width: 20px;
+    height: 20px;
+    background-image: url("Icon_Speaker.png");
+    -unity-background-scale-mode: scale-to-fit;
+    -unity-background-image-tint-color: rgb(185, 166, 148);
+    flex-shrink: 0;
+}
+
+Button.message-audio-btn:hover .message-audio-icon,
+Button.message-audio-btn:focus .message-audio-icon {
+    -unity-background-image-tint-color: rgb(245, 236, 224);
+}
+
+Button.message-audio-btn.loading .message-audio-icon {
+    -unity-background-image-tint-color: rgb(224, 190, 151);
+}
+
+Button.message-audio-btn.playing .message-audio-icon {
+    width: 15px;
+    height: 15px;
+    background-image: url("Icon_Stop.png");
+    -unity-background-image-tint-color: rgb(200, 212, 124);
+}
+
+Button.message-audio-btn.voice-off .message-audio-icon {
+    background-image: url("Icon_SpeakerOff.png");
+    -unity-background-image-tint-color: rgb(156, 138, 122);
+}
+
+.message-audio-label {
+    display: none;
+    margin: 0 0 0 7px;
+    padding: 0;
+    font-size: 14px;
+    -unity-font-style: bold;
+    color: rgb(245, 236, 224);
+}
+
+Button.message-audio-btn:hover .message-audio-label,
+Button.message-audio-btn:focus .message-audio-label,
+Button.message-audio-btn.loading .message-audio-label,
+Button.message-audio-btn.playing .message-audio-label {
+    display: flex;
+}
+
+Button.message-audio-btn.loading .message-audio-label {
+    color: rgb(224, 190, 151);
+}
+
+Button.message-audio-btn.playing .message-audio-label {
+    color: rgb(200, 212, 124);
+}
+
+Button.message-audio-btn.voice-off .message-audio-label {
+    display: none;
+}
+
 .request-status {
     flex-direction: row;
     align-items: center;

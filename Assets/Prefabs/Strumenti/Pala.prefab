@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 3242489276913807195}
   - component: {fileID: 2551546335098292614}
   - component: {fileID: 5963638996700575782}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: FX_Palata_lama_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -40,7 +40,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 353733355450044323}
-  m_Mesh: {fileID: 4232342653764889348, guid: 1e34de392072dc94b8dc9f5ffdd115d7, type: 3}
+  m_Mesh: {fileID: 4232342653764889348, guid: b6c353d9e0f896847acd0e57fd080ab5, type: 3}
 --- !u!23 &5963638996700575782
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -66,7 +66,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: -9083492151085054448, guid: 1e34de392072dc94b8dc9f5ffdd115d7, type: 3}
+  - {fileID: -9083492151085054448, guid: b6c353d9e0f896847acd0e57fd080ab5, type: 3}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -99,7 +99,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1656716177355068425}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Shovel_LoadAnchor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -115,8 +115,8 @@ Transform:
   m_GameObject: {fileID: 917761336686782317}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.007999988, z: -0.45388827}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 0, y: 0.008982, z: -0.509629}
+  m_LocalScale: {x: 1.122807, y: 1.122807, z: 1.122807}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3242489276913807195}
@@ -133,7 +133,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7851063671695821745}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: GripAttach
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -148,8 +148,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 964383277086977204}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.000000015664762, y: -0.93358046, z: -0.35836798, w: -0.0000000408081}
-  m_LocalPosition: {x: 0, y: 0, z: 0.37111172}
+  m_LocalRotation: {x: 0, y: -0.9205049, z: -0.3907311, w: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0.25}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -164,7 +164,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4607918252092191664}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Shovel_Tip
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -180,7 +180,7 @@ Transform:
   m_GameObject: {fileID: 1185210536026490117}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.0000000121071935, z: -0.60888827}
+  m_LocalPosition: {x: 0, y: 0, z: -0.683664}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -201,6 +201,7 @@ GameObject:
   - component: {fileID: 9124906274807827403}
   - component: {fileID: 9220457036068594287}
   - component: {fileID: 6837916938069272662}
+  - component: {fileID: 7491028374651920001}
   m_Layer: 10
   m_Name: Pala
   m_TagString: Untagged
@@ -246,8 +247,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.26531988, y: 0.042, z: 0.29}
-  m_Center: {x: 0, y: -0.0000000121071935, z: -0.4638883}
+  m_Size: {x: 0.298, y: 0.048, z: 0.326}
+  m_Center: {x: 0, y: 0, z: -0.521}
 --- !u!65 &7540987508430208218
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -267,8 +268,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.047, y: 0.047, z: 0.87}
-  m_Center: {x: 0, y: 0, z: 0.09611173}
+  m_Size: {x: 0.056, y: 0.056, z: 0.732}
+  m_Center: {x: 0, y: 0, z: 0.008}
 --- !u!54 &1348619183891078757
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -398,7 +399,7 @@ MonoBehaviour:
   m_SmoothScale: 0
   m_SmoothScaleAmount: 8
   m_TightenScale: 0.1
-  m_ThrowOnDetach: 1
+  m_ThrowOnDetach: 0
   m_ThrowSmoothingDuration: 0.25
   m_ThrowSmoothingCurve:
     serializedVersion: 2
@@ -438,12 +439,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 12c1a0c288f342e088d8f8bb4a28815e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FossilAR.Excavation.ShovelDigTool
+  m_EditorClassIdentifier: Assembly-CSharp::FossilAR.Excavation.ShovelTool
   digSite: {fileID: 0}
   tip: {fileID: 4607918252092191664}
   toggleEquip: 1
-  insertionDistance: 0.045
-  liftDistance: 0.075
+  penetrationPercent: 10
 --- !u!114 &6837916938069272662
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -467,6 +467,24 @@ MonoBehaviour:
   - {fileID: 4896607500695283720, guid: 5952f605b4ad62041995bfc788afaf9f, type: 3}
   - {fileID: -3971013998782642562, guid: 0871a418dcdc57d4099361e639b9bb93, type: 3}
   pileDuration: 1.45
+--- !u!114 &7491028374651920001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7833382673732470633}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4c8d1e2f3054b67890123456789ab05, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FossilAR.Excavation.ToolGuidanceProfile
+  toolName: Pala
+  toolSummary: Scava gli strati di terra nelle buche
+  useInstruction: Affonda la lama nella terra
+  fullBladeInstruction: Inclina la pala per scaricare
+  hoverHeightOffset: 0.28
+  initialHintDuration: 5.5
 --- !u!1 &8881956119244295455
 GameObject:
   m_ObjectHideFlags: 0
@@ -478,7 +496,7 @@ GameObject:
   - component: {fileID: 7849862399101666802}
   - component: {fileID: 1830420722352100084}
   - component: {fileID: 2257357704598434258}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: FX_Palata_lama_02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -507,7 +525,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8881956119244295455}
-  m_Mesh: {fileID: 3008197338023648026, guid: 1e34de392072dc94b8dc9f5ffdd115d7, type: 3}
+  m_Mesh: {fileID: 3008197338023648026, guid: 6f3368f2544913d4db7c83641ad620b4, type: 3}
 --- !u!23 &2257357704598434258
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -533,7 +551,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2861246144352781349, guid: 1e34de392072dc94b8dc9f5ffdd115d7, type: 3}
+  - {fileID: 2861246144352781349, guid: 6f3368f2544913d4db7c83641ad620b4, type: 3}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -568,7 +586,7 @@ GameObject:
   - component: {fileID: 8070749060475075185}
   - component: {fileID: 7187970631293599641}
   - component: {fileID: 6788202005274107079}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: FX_Palata_lama_03
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -597,7 +615,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 9219738663949623887}
-  m_Mesh: {fileID: -5544243540656846454, guid: 1e34de392072dc94b8dc9f5ffdd115d7, type: 3}
+  m_Mesh: {fileID: -5544243540656846454, guid: 881e4952f097df04890535d37d32fa31, type: 3}
 --- !u!23 &6788202005274107079
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -623,7 +641,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: -460937204183414428, guid: 1e34de392072dc94b8dc9f5ffdd115d7, type: 3}
+  - {fileID: -460937204183414428, guid: 881e4952f097df04890535d37d32fa31, type: 3}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -655,59 +673,63 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1036307253858728778}
     m_Modifications:
-    - target: {fileID: -293203802875518696, guid: 18dbf7e248d288d46812106aa9a02531, type: 3}
+    - target: {fileID: -293203802875518696, guid: 70c4562f5faaac04e974fb1a0dd69163, type: 3}
       propertyPath: m_Name
       value: Spade by CreativeTrio - 570CC3ij3V
       objectReference: {fileID: 0}
-    - target: {fileID: 7881466077556996133, guid: 18dbf7e248d288d46812106aa9a02531, type: 3}
+    - target: {fileID: -293203802875518696, guid: 70c4562f5faaac04e974fb1a0dd69163, type: 3}
+      propertyPath: m_Layer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 7881466077556996133, guid: 70c4562f5faaac04e974fb1a0dd69163, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.4035854
+      value: 0.453149
       objectReference: {fileID: 0}
-    - target: {fileID: 7881466077556996133, guid: 18dbf7e248d288d46812106aa9a02531, type: 3}
+    - target: {fileID: 7881466077556996133, guid: 70c4562f5faaac04e974fb1a0dd69163, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.4035854
+      value: 0.453149
       objectReference: {fileID: 0}
-    - target: {fileID: 7881466077556996133, guid: 18dbf7e248d288d46812106aa9a02531, type: 3}
+    - target: {fileID: 7881466077556996133, guid: 70c4562f5faaac04e974fb1a0dd69163, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.4035854
+      value: 0.453149
       objectReference: {fileID: 0}
-    - target: {fileID: 7881466077556996133, guid: 18dbf7e248d288d46812106aa9a02531, type: 3}
+    - target: {fileID: 7881466077556996133, guid: 70c4562f5faaac04e974fb1a0dd69163, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0
       objectReference: {fileID: 0}
-    - target: {fileID: 7881466077556996133, guid: 18dbf7e248d288d46812106aa9a02531, type: 3}
+    - target: {fileID: 7881466077556996133, guid: 70c4562f5faaac04e974fb1a0dd69163, type: 3}
       propertyPath: m_LocalPosition.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7881466077556996133, guid: 18dbf7e248d288d46812106aa9a02531, type: 3}
+    - target: {fileID: 7881466077556996133, guid: 70c4562f5faaac04e974fb1a0dd69163, type: 3}
       propertyPath: m_LocalPosition.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7881466077556996133, guid: 18dbf7e248d288d46812106aa9a02531, type: 3}
+    - target: {fileID: 7881466077556996133, guid: 70c4562f5faaac04e974fb1a0dd69163, type: 3}
       propertyPath: m_LocalRotation.w
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 7881466077556996133, guid: 18dbf7e248d288d46812106aa9a02531, type: 3}
+    - target: {fileID: 7881466077556996133, guid: 70c4562f5faaac04e974fb1a0dd69163, type: 3}
       propertyPath: m_LocalRotation.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7881466077556996133, guid: 18dbf7e248d288d46812106aa9a02531, type: 3}
+    - target: {fileID: 7881466077556996133, guid: 70c4562f5faaac04e974fb1a0dd69163, type: 3}
       propertyPath: m_LocalRotation.y
       value: -0
       objectReference: {fileID: 0}
-    - target: {fileID: 7881466077556996133, guid: 18dbf7e248d288d46812106aa9a02531, type: 3}
+    - target: {fileID: 7881466077556996133, guid: 70c4562f5faaac04e974fb1a0dd69163, type: 3}
       propertyPath: m_LocalRotation.z
       value: -0
       objectReference: {fileID: 0}
-    - target: {fileID: 7881466077556996133, guid: 18dbf7e248d288d46812106aa9a02531, type: 3}
+    - target: {fileID: 7881466077556996133, guid: 70c4562f5faaac04e974fb1a0dd69163, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7881466077556996133, guid: 18dbf7e248d288d46812106aa9a02531, type: 3}
+    - target: {fileID: 7881466077556996133, guid: 70c4562f5faaac04e974fb1a0dd69163, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7881466077556996133, guid: 18dbf7e248d288d46812106aa9a02531, type: 3}
+    - target: {fileID: 7881466077556996133, guid: 70c4562f5faaac04e974fb1a0dd69163, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
@@ -715,9 +737,9 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
-  m_SourcePrefab: {fileID: -3199799093341109342, guid: 18dbf7e248d288d46812106aa9a02531, type: 3}
+  m_SourcePrefab: {fileID: -3199799093341109342, guid: 70c4562f5faaac04e974fb1a0dd69163, type: 3}
 --- !u!4 &3159639365405001404 stripped
 Transform:
-  m_CorrespondingSourceObject: {fileID: 7881466077556996133, guid: 18dbf7e248d288d46812106aa9a02531, type: 3}
+  m_CorrespondingSourceObject: {fileID: 7881466077556996133, guid: 70c4562f5faaac04e974fb1a0dd69163, type: 3}
   m_PrefabInstance: {fileID: 5096347311993077401}
   m_PrefabAsset: {fileID: 0}

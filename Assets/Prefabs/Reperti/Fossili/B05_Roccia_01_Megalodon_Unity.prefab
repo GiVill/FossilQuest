@@ -285,8 +285,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 558a52022f8c4b74a0f900a92f973de8, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FossilAnalyzable
-  displayName: Dente di megalodonte (PRI 55188)
+  m_EditorClassIdentifier: Assembly-CSharp::FossilAR.Analysis.AnalyzableSpecimen
+  displayName: Dente di megalodonte
   analysisProfile: {fileID: 11400000, guid: 0dbf1623d14db26bb8696708a5935107, type: 2}
 --- !u!114 &1515134657892315613
 MonoBehaviour:
@@ -299,7 +299,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f1aa7802551b19f44b81b4dbbd6ecd21, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FossilAnalysisVisual
+  m_EditorClassIdentifier: Assembly-CSharp::FossilAR.UI.Analysis.FossilAnalysisHologram
   settings: {fileID: 11400000, guid: da32cd17bc1d8514ab307d53faed96d0, type: 2}
 --- !u!1 &8346182803858365110
 GameObject:

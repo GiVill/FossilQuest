@@ -45,11 +45,11 @@ namespace FossilAR.Editor.AI
             EditorGUILayout.Space(8);
             EditorGUILayout.LabelField("Configurazione locale chiavi IA", EditorStyles.boldLabel);
             EditorGUILayout.HelpBox(
-                "Inserisci qui le chiavi Groq e Azure Speech prima di creare la build Quest. Il file Assets/Resources/Local/GroqCredentials.json è escluso da Git e letto automaticamente da LLMManager e dalla bacheca Impostazioni.",
+                "Inserisci qui le chiavi Groq e Azure Speech prima di creare la build Quest. Le chiavi in Assets/Resources/Local/GroqCredentials.json vengono incluse nella build. Usale solo per la demo privata.",
                 MessageType.Info);
 
             EditorGUILayout.Space(6);
-            DrawKeyField("Groq API Key (Chat + Voce STT)", ref groqKey, "GROQ_API_KEY");
+            DrawKeyField("Groq (risposte e trascrizione)", ref groqKey, "GROQ_API_KEY");
             DrawKeyField("Azure Speech Key · France Central (Voce Isabella)", ref azureKey, "AZURE_SPEECH_KEY");
 
             EditorGUILayout.Space(6);

@@ -1,10 +1,10 @@
+using FossilAR.Audio;
 using UnityEngine;
 
-namespace FossilAR.UI
+namespace FossilAR.UI.Shared
 {
     /// <summary>
-    /// Lightweight runtime UI sound player routed to the UI AudioMixerGroup.
-    /// Automatically loads Resources/MuseumUIAudioProfile and works across all scenes without scene wiring.
+    /// Riproduce i suoni dei pannelli dal profilo condiviso tra menu e museo.
     /// </summary>
     public static class MuseumUIAudio
     {
@@ -30,37 +30,40 @@ namespace FossilAR.UI
             lastClickIndex = -1;
         }
 
+        // Limita il suono di passaggio quando il puntatore attraversa più pulsanti rapidamente.
         public static void PlayHover()
         {
-            if (!TryPrepare(out var p)) return;
-            if (!p.hoverClip) return;
+            var p = GetProfile();
+            if (!p || !p.hoverClip) return;
             float now = Time.unscaledTime;
             if (now - lastHoverAt < HoverCooldownSeconds) return;
             lastHoverAt = now;
             PlayClip(p.hoverClip, p.hoverVolume, p.hoverPitch + Random.Range(-0.03f, 0.03f));
         }
 
+        // Sceglie una variante del click e applica un intervallo minimo tra due riproduzioni.
         public static void PlayClick()
         {
-            if (!TryPrepare(out var p)) return;
-            var clips = p.clickClips;
-            if (clips == null || clips.Length == 0) return;
+            var p = GetProfile();
+            if (!p) return;
             float now = Time.unscaledTime;
             if (now - lastClickAt < ClickCooldownSeconds) return;
+
+            // Come per gli effetti di gioco, salta le clip vuote ed evita ripetizioni consecutive.
+            if (!SoundPlaybackRules.TrySelectClip(p.clickClips, lastClickIndex, count => Random.Range(0, count),
+                    out var clip, out int index))
+                return;
+
             lastClickAt = now;
-
-            int index = clips.Length == 1 ? 0 : Random.Range(0, clips.Length);
-            if (clips.Length > 1 && index == lastClickIndex)
-                index = (index + 1) % clips.Length;
             lastClickIndex = index;
-
-            if (clips[index])
-                PlayClip(clips[index], p.clickVolume, 1f + Random.Range(-0.03f, 0.03f));
+            PlayClip(clip, p.clickVolume, 1f + Random.Range(-0.03f, 0.03f));
         }
 
+        // Usa il click standard come ripiego quando il profilo non ha una clip per il toggle.
         public static void PlayToggle()
         {
-            if (!TryPrepare(out var p)) return;
+            var p = GetProfile();
+            if (!p) return;
             if (p.toggleClip)
                 PlayClip(p.toggleClip, p.toggleVolume, 1f + Random.Range(-0.02f, 0.02f));
             else
@@ -69,47 +72,42 @@ namespace FossilAR.UI
 
         public static void PlayPanelOpen()
         {
-            if (!TryPrepare(out var p)) return;
-            if (p.panelOpenClip)
-                PlayClip(p.panelOpenClip, p.panelOpenVolume, 1f);
+            var p = GetProfile();
+            if (p) PlayClip(p.panelOpenClip, p.panelOpenVolume);
         }
 
         public static void PlayPanelClose()
         {
-            if (!TryPrepare(out var p)) return;
-            if (p.panelCloseClip)
-                PlayClip(p.panelCloseClip, p.panelCloseVolume, 1f);
+            var p = GetProfile();
+            if (p) PlayClip(p.panelCloseClip, p.panelCloseVolume);
         }
 
         public static void PlayMicStart()
         {
-            if (!TryPrepare(out var p)) return;
-            if (p.micStartClip)
-                PlayClip(p.micStartClip, p.micStartVolume, 1f);
+            var p = GetProfile();
+            if (p) PlayClip(p.micStartClip, p.micStartVolume);
         }
 
         public static void PlayMicStop()
         {
-            if (!TryPrepare(out var p)) return;
-            if (p.micStopClip)
-                PlayClip(p.micStopClip, p.micStopVolume, 1f);
+            var p = GetProfile();
+            if (p) PlayClip(p.micStopClip, p.micStopVolume);
         }
 
         public static void PlayConfirm()
         {
-            if (!TryPrepare(out var p)) return;
-            if (p.confirmClip)
-                PlayClip(p.confirmClip, p.confirmVolume, 1f);
+            var p = GetProfile();
+            if (p) PlayClip(p.confirmClip, p.confirmVolume);
         }
 
         public static void PlayError()
         {
-            if (!TryPrepare(out var p)) return;
-            if (p.errorClip)
-                PlayClip(p.errorClip, p.errorVolume, 1f);
+            var p = GetProfile();
+            if (p) PlayClip(p.errorClip, p.errorVolume);
         }
 
-        private static bool TryPrepare(out MuseumUIAudioProfile resolved)
+        // Cerca il profilo in Resources una sola volta per sessione.
+        private static MuseumUIAudioProfile GetProfile()
         {
             if (!profileLookedUp)
             {
@@ -117,11 +115,17 @@ namespace FossilAR.UI
                 profileLookedUp = true;
             }
 
-            resolved = profile;
-            if (!resolved) return false;
+            return profile;
+        }
+
+        // Riproduce una clip sulla sorgente condivisa, collegata al gruppo UI del mixer.
+        private static void PlayClip(AudioClip clip, float volume, float pitch = 1f)
+        {
+            if (!clip || volume <= 0.001f) return;
 
             if (!source)
             {
+                // La stessa sorgente 2D accompagna anche il passaggio da una scena all'altra.
                 var host = new GameObject("MuseumUIAudio (Runtime)");
                 Object.DontDestroyOnLoad(host);
                 source = host.AddComponent<AudioSource>();
@@ -132,15 +136,8 @@ namespace FossilAR.UI
                 source.priority = 64;
             }
 
-            if (resolved.uiMixerGroup && source.outputAudioMixerGroup != resolved.uiMixerGroup)
-                source.outputAudioMixerGroup = resolved.uiMixerGroup;
-
-            return true;
-        }
-
-        private static void PlayClip(AudioClip clip, float volume, float pitch)
-        {
-            if (!source || !clip || volume <= 0.001f) return;
+            if (profile.uiMixerGroup && source.outputAudioMixerGroup != profile.uiMixerGroup)
+                source.outputAudioMixerGroup = profile.uiMixerGroup;
             source.pitch = Mathf.Clamp(pitch, 0.5f, 2f);
             source.PlayOneShot(clip, Mathf.Clamp01(volume));
         }

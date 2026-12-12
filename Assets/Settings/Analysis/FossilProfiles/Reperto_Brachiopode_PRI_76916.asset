@@ -11,14 +11,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f56ec8ce2c2340b1a368f85e4fd80217, type: 3}
   m_Name: Reperto_Brachiopode_PRI_76916
-  m_EditorClassIdentifier: "Assembly-CSharp::FossilAR.Excavation.FossilAnalysisProfile
-    # Digital Atlas of Ancient Life, Leptaena rhomboidalis PRI 76916 \u2014 https://www.digitalatlasofancientlife.org/vc/brachiopoda/strophomenata/
-    # Digital Atlas of Ancient Life, anatomia dei brachiopodi \u2014 https://www.digitalatlasofancientlife.org/learn/brachiopoda/"
-  prompt: "|- Il modello riproduce Leptaena rhomboidalis, PRI 76916, un brachiopode
-    marino. La scheda del Digital Atlas colloca l\u2019esemplare nel Devoniano superiore
-    dello Stato di New York. L\u2019animale viveva in una conchiglia formata da due
-    valve. I brachiopodi filtrano il cibo dall\u2019acqua tramite il lofoforo, una
-    struttura molle che conosciamo grazie allo studio di brachiopodi viventi."
+  m_EditorClassIdentifier: Assembly-CSharp::FossilAR.Analysis.FossilAnalysisProfile
+  prompt: "Leptaena rhomboidalis, un brachiopode marino con una conchiglia fatta di due valve. I brachiopodi filtrano particelle dall'acqua con il lofoforo. \u00c8 una struttura molle che conosciamo studiando i brachiopodi viventi. La conchiglia a due valve \u00e8 il dettaglio da cui partire per riconoscerlo."
   useCustomPreviewRotation: 1
   previewEulerRotation: {x: 82.7, y: 31.7, z: 34.4}
   previewZoom: 1

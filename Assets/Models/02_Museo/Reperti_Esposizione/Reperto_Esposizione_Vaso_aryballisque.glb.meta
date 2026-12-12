@@ -2,7 +2,12 @@ fileFormatVersion: 2
 guid: 626d5c1f42b379043b5d4003a0c460b2
 ScriptedImporter:
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: B02_S02_Vaso_aryballisque_defaultMat
+    second: {fileID: 2100000, guid: e5d145441297e554d9708ed973a0416b, type: 2}
   serializedVersion: 2
   userData: 
   assetBundleName: 

@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f2e822b0dfb54864f9b4d163c351205f, type: 3}
   m_Name: MuseumUITheme
-  m_EditorClassIdentifier: Assembly-CSharp::FossilAR.UI.MuseumUITheme
+  m_EditorClassIdentifier: Assembly-CSharp::FossilAR.UI.Shared.MuseumUITheme
   font: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   panelCardSprite: {fileID: 21300000, guid: 611b274ea1259a24e9da75bc00bbdf50, type: 3}
   buttonSprite: {fileID: 21300000, guid: 76f5b6e973dcada46864e9b05cad217c, type: 3}

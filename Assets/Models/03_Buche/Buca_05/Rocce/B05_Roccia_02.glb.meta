@@ -2,7 +2,27 @@ fileFormatVersion: 2
 guid: a6cfc1064e584d843bc73ae3550108bf
 ScriptedImporter:
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Nodulo_Arenaria_1
+    second: {fileID: 2100000, guid: a97feca6f65ccff4c80499eb8d15a6b0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Nodulo_Arenaria_2
+    second: {fileID: 2100000, guid: 9b59fcf87fb44d34e8c2f0a858254f04, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Nodulo_Arenaria_3
+    second: {fileID: 2100000, guid: 77b04b63a55063c43bad63c4544d2c7e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Nodulo_Arenaria_4
+    second: {fileID: 2100000, guid: 62965659f4a1dbb4aba257cbe4cc9c44, type: 2}
   serializedVersion: 2
   userData: 
   assetBundleName: 
@@ -25,4 +45,8 @@ ScriptedImporter:
     lightIntensityFactor: 1
     sceneObjectCreation: 2
   assetDependencies: []
-  reportItems: []
+  reportItems:
+  - type: 2
+    code: 20
+    messages:
+    - KHR_materials_specular

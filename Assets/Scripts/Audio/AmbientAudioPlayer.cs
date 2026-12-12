@@ -241,13 +241,5 @@ namespace FossilAR.Audio
 
             return resolvedListener;
         }
-
-        [ContextMenu("Test/Mostra stato ambiente corrente")]
-        private void LogCurrentAmbient()
-        {
-            string trackName = currentTrack ? currentTrack.name : "(nessuno)";
-            string listenerName = ResolveListener() ? ResolveListener().name : "(listener non trovato)";
-            Debug.Log($"AmbientAudioPlayer: traccia attiva = {trackName}, listener = {listenerName}, zone registrate = {AmbientZone.ActiveZones.Count}.", this);
-        }
     }
 }

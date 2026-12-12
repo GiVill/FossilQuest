@@ -285,8 +285,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 558a52022f8c4b74a0f900a92f973de8, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FossilAnalyzable
-  displayName: Brachiopode (PRI 76916)
+  m_EditorClassIdentifier: Assembly-CSharp::FossilAR.Analysis.AnalyzableSpecimen
+  displayName: Brachiopode
   analysisProfile: {fileID: 11400000, guid: 6d44e4d2e8d342629b28d8cd1fad12a3, type: 2}
 --- !u!114 &3544140394002624206
 MonoBehaviour:
@@ -299,7 +299,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f1aa7802551b19f44b81b4dbbd6ecd21, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FossilAnalysisVisual
+  m_EditorClassIdentifier: Assembly-CSharp::FossilAR.UI.Analysis.FossilAnalysisHologram
   settings: {fileID: 11400000, guid: da32cd17bc1d8514ab307d53faed96d0, type: 2}
 --- !u!1 &7615529758165500493
 GameObject:

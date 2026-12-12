@@ -2,7 +2,12 @@ fileFormatVersion: 2
 guid: ae85b0b7e3142fb43977741c52ba45e7
 ScriptedImporter:
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: B05_S02_Kylix_1915.718_Kylix_Mats
+    second: {fileID: 2100000, guid: 3eb4ad2e227bded4abfef2feee2bdb71, type: 2}
   serializedVersion: 2
   userData: 
   assetBundleName: 
@@ -29,8 +34,8 @@ ScriptedImporter:
   - type: 2
     code: 20
     messages:
-    - KHR_materials_specular
+    - KHR_materials_ior
   - type: 2
     code: 20
     messages:
-    - KHR_materials_ior
+    - KHR_materials_specular

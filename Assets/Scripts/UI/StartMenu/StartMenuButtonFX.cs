@@ -1,3 +1,4 @@
+using FossilAR.UI.Shared;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -5,7 +6,7 @@ using UnityEngine.UI;
 namespace FossilAR.UI.StartMenu
 {
     /// <summary>
-    /// Smooth hover/press scale and glow feedback for spatial uGUI pill buttons interacted with via XRI rays or mouse.
+    /// Anima scala e alone del pulsante quando il puntatore lo sorvola o lo preme.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class StartMenuButtonFX : MonoBehaviour,
@@ -31,21 +32,6 @@ namespace FossilAR.UI.StartMenu
         private float currentGlowAlpha;
         private Selectable selectable;
 
-        public void Configure(Graphic glow, float idleAlpha, float activeAlpha, float hover = 1.055f)
-        {
-            glowGraphic = glow;
-            idleGlowAlpha = idleAlpha;
-            hoverGlowAlpha = activeAlpha;
-            hoverScale = hover;
-        }
-
-        public void ConfigureAudio(AudioSource source, AudioClip onHover, AudioClip onClick)
-        {
-            feedbackSource = source;
-            hoverClip = onHover;
-            clickClip = onClick;
-        }
-
         private void Awake()
         {
             baseScale = transform.localScale;
@@ -59,10 +45,12 @@ namespace FossilAR.UI.StartMenu
             isHovered = false;
             isPressed = false;
             currentScaleFactor = 1f;
+            currentGlowAlpha = idleGlowAlpha;
             transform.localScale = baseScale;
-            ApplyGlow(idleGlowAlpha);
+            ApplyGlow(currentGlowAlpha);
         }
 
+        // Il puntatore sul pulsante attiva il feedback visivo e il suono di passaggio.
         public void OnPointerEnter(PointerEventData eventData)
         {
             if (selectable && !selectable.interactable) return;
@@ -79,6 +67,7 @@ namespace FossilAR.UI.StartMenu
             isPressed = false;
         }
 
+        // La pressione attiva il feedback. Il click effettivo viene gestito dal Button di Unity.
         public void OnPointerDown(PointerEventData eventData)
         {
             if (selectable && !selectable.interactable) return;
@@ -94,6 +83,7 @@ namespace FossilAR.UI.StartMenu
             isPressed = false;
         }
 
+        // Avvicina scala e opacità dell'alone ai valori dello stato corrente.
         private void Update()
         {
             float targetScale = isPressed ? pressScale : (isHovered ? hoverScale : 1f);

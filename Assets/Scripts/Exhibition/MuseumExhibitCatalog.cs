@@ -1,13 +1,15 @@
 using System;
 using System.Collections.Generic;
+using FossilAR.Analysis;
 using UnityEngine;
-using FossilAR.Excavation;
 
 namespace FossilAR.Exhibition
 {
     [CreateAssetMenu(menuName = "FossilAR/Catalogo esposizione")]
     public sealed class MuseumExhibitCatalog : ScriptableObject
     {
+        internal const int LabelsPerQuiz = 3;
+
         [Serializable]
         public sealed class LabelOption
         {
@@ -39,11 +41,12 @@ namespace FossilAR.Exhibition
             internal bool IsValid => analysisProfile && !string.IsNullOrWhiteSpace(socketId) &&
                 !string.IsNullOrWhiteSpace(label);
 
+            // Una teca pronta ha il modello espositivo e tre opzioni distinte, di cui una corretta.
             public bool HasLabelQuiz
             {
                 get
                 {
-                    if (!displayModel || string.IsNullOrWhiteSpace(correctLabelId) || labelOptions.Length != 3)
+                    if (!displayModel || string.IsNullOrWhiteSpace(correctLabelId) || labelOptions?.Length != LabelsPerQuiz)
                         return false;
                     var ids = new HashSet<string>(StringComparer.Ordinal);
                     foreach (var option in labelOptions)
@@ -57,20 +60,25 @@ namespace FossilAR.Exhibition
         [SerializeField] private Entry[] entries = Array.Empty<Entry>();
         public IReadOnlyList<Entry> Entries => entries;
 
-        public Entry Find(FossilAnalysisProfile profile) =>
-            profile ? Array.Find(entries, entry => entry != null && entry.AnalysisProfile == profile) : null;
+        // Trova nel catalogo la voce associata all'ID che la teca espone nell'Inspector.
+        public Entry FindBySocketId(string socketId) =>
+            entries == null ? null : Array.Find(entries, entry => entry != null && entry.SocketId == socketId);
 
-        public Entry FindBySocketId(string socketId) => Array.Find(entries, entry => entry != null && entry.SocketId == socketId);
-
+        // Il controllo di scena usa questa funzione per segnalare voci incomplete o doppie.
         public void Validate()
         {
-            var ids = new HashSet<string>(StringComparer.Ordinal);
-            var profiles = new HashSet<FossilAnalysisProfile>();
-            if (entries.Length == 0)
+            if (entries == null || entries.Length == 0)
                 throw new InvalidOperationException("Il catalogo dell’esposizione è vuoto.");
+
+            var socketIds = new HashSet<string>(StringComparer.Ordinal);
+            var profiles = new HashSet<FossilAnalysisProfile>();
             foreach (var entry in entries)
-                if (entry == null || !entry.IsValid || !ids.Add(entry.SocketId) || !profiles.Add(entry.AnalysisProfile))
+            {
+                if (entry == null || !entry.IsValid || !socketIds.Add(entry.SocketId) || !profiles.Add(entry.AnalysisProfile))
                     throw new InvalidOperationException($"Voce incompleta o duplicata nel catalogo: {entry?.SocketId}");
+                if (!entry.HasLabelQuiz)
+                    throw new InvalidOperationException($"Controlla il modello esposto, le tre targhette e la risposta corretta di {entry.SocketId}.");
+            }
         }
     }
 }

@@ -11,13 +11,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f56ec8ce2c2340b1a368f85e4fd80217, type: 3}
   m_Name: Reperto_Ammonite_PRI_70598
-  m_EditorClassIdentifier: "Assembly-CSharp::FossilAR.Excavation.FossilAnalysisProfile
-    # Digital Atlas of Ancient Life, collezione Ammonoidea \u2014 https://www.digitalatlasofancientlife.org/vc/mollusca/cephalopoda/ammonoidea/
-    # Scansione di riferimento \u2014 https://sketchfab.com/3d-models/cephalopod-perisphinctes-sp-a57e4e04cbf845d89e3d7d331e5d3cce"
-  prompt: "|- Il modello riproduce un\u2019ammonite giurassica della collezione PRI,
-    numero 70598, identificata come Perisphinctes sp. Spiega che sp. indica che la
-    scheda si ferma al genere. Era un cefalopode marino estinto con una conchiglia
-    avvolta in spirale."
+  m_EditorClassIdentifier: Assembly-CSharp::FossilAR.Analysis.FossilAnalysisProfile
+  prompt: "La conchiglia avvolta a spirale apparteneva a un cefalopode marino del Giurassico. Il genere \u00e8 Perisphinctes. La specie precisa non \u00e8 identificata. Come i cefalopodi di oggi, l'animale viveva in mare. La conchiglia esterna era la parte rigida che poteva conservarsi come fossile."
   useCustomPreviewRotation: 1
   previewEulerRotation: {x: -86.8, y: -29.3, z: 30.7}
   previewZoom: 1

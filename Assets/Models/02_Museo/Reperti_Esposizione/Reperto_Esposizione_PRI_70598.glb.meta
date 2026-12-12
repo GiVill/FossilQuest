@@ -2,7 +2,12 @@ fileFormatVersion: 2
 guid: 04acd8b94fea2754ebfffd1804caa108
 ScriptedImporter:
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PRI_Ammonite_Albedo
+    second: {fileID: 2100000, guid: 67e9f24d7ef520e42befb489c7c03c52, type: 2}
   serializedVersion: 2
   userData: 
   assetBundleName: 

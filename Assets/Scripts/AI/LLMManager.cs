@@ -2,83 +2,90 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-[DisallowMultipleComponent, RequireComponent(typeof(GroqClient), typeof(GoogleAIStudioClient))]
-public sealed class LLMManager : MonoBehaviour
+namespace FossilAR.AI
 {
-    [SerializeField] AISettings settings = new AISettings();
-    public AISettings Settings => settings;
-    GroqClient groqClient;
-    GoogleAIStudioClient googleClient;
-    ILLMClient pendingClient;
-    int requestVersion;
-    public bool IsBusy => pendingClient?.IsBusy == true;
-    public bool LastAnalysisSucceeded { get; private set; }
-    public string LastDiagnostic { get; private set; } = "Nessun test eseguito.";
-    public string LastRequestStatistics { get; private set; } = "Nessuna richiesta misurata.";
-    public string ProviderName => Settings.ProviderName;
-    public bool HasApiKey => ActiveClient && ActiveClient.isActiveAndEnabled && ActiveClient.HasApiKey;
+    [DisallowMultipleComponent, RequireComponent(typeof(GroqClient))]
+    public sealed class LLMManager : MonoBehaviour
+    {
+        [SerializeField] AISettings settings = new AISettings();
+        public AISettings Settings => settings;
+        GroqClient groqClient;
+        int requestVersion;
+        public bool IsBusy => groqClient && groqClient.IsBusy;
+        public bool LastAnalysisSucceeded { get; private set; }
+        public string LastDiagnostic { get; private set; } = "Nessun test eseguito.";
+        public string LastRequestStatistics { get; private set; } = "Nessuna richiesta misurata.";
+        public bool HasApiKey => groqClient && groqClient.isActiveAndEnabled && groqClient.HasApiKey;
 
-    // Existing scenes can predate RequireComponent; add only missing transports at runtime.
-    void Awake()
-    {
-        groqClient = GetComponent<GroqClient>() ?? gameObject.AddComponent<GroqClient>();
-        googleClient = GetComponent<GoogleAIStudioClient>() ?? gameObject.AddComponent<GoogleAIStudioClient>();
-    }
-    ChatCompletionClient ActiveClient => Settings.provider switch
-    {
-        AIProvider.GoogleAIStudio => googleClient ? googleClient : GetComponent<GoogleAIStudioClient>(),
-        AIProvider.GroqFast => groqClient ? groqClient : GetComponent<GroqClient>(),
-        _ => null
-    };
-    // Same provider-selection pattern as LLMManager in The Guest.
-    public void SendChat(List<OllamaMessage> history, Action<string> onComplete)
-    {
-        if (IsBusy) { onComplete?.Invoke("Attendi la risposta in corso."); return; }
-        LastAnalysisSucceeded = false;
-        ILLMClient activeClient = ActiveClient;
-        if (!isActiveAndEnabled || activeClient == null)
-        { onComplete?.Invoke("Il servizio di analisi selezionato non è attivo."); return; }
-        int version = ++requestVersion;
-        string provider = ProviderName;
-        LastDiagnostic = provider + ": richiesta in corso…";
-        pendingClient = activeClient;
-        activeClient.SendChat(history, response =>
+        void Awake() => groqClient = GetComponent<GroqClient>();
+
+        // Aggiorna i dati per la diagnostica e passa il risultato al chiamante.
+        void SendChat(List<LLMMessage> messages, Action<string, bool> onComplete)
         {
-            if (version != requestVersion) return;
-            LastAnalysisSucceeded = activeClient.LastAnalysisSucceeded;
-            if (activeClient is ChatCompletionClient transport) LastRequestStatistics = transport.LastRequestStatistics;
-            pendingClient = null;
-            LastDiagnostic = provider + ": " + response;
-            onComplete?.Invoke(response);
-        });
+            LastAnalysisSucceeded = false;
+            if (!isActiveAndEnabled || !groqClient)
+            {
+                onComplete?.Invoke("Il servizio di analisi Groq non è attivo.", false);
+                return;
+            }
+
+            int version = ++requestVersion;
+            LastDiagnostic = "Groq: richiesta in corso…";
+            groqClient.SendChat(messages, (response, succeeded) =>
+            {
+                if (version != requestVersion) return;
+                LastAnalysisSucceeded = succeeded;
+                LastRequestStatistics = groqClient.LastRequestStatistics;
+                LastDiagnostic = "Groq: " + response;
+                onComplete?.Invoke(response, succeeded);
+            });
+        }
+
+        // Prepara il contesto della guida, lo storico del reperto e la domanda corrente.
+        public void Analyze(string fossilPrompt, Action<string, bool> completed, string question,
+            IReadOnlyList<LLMMessage> history = null)
+        {
+            if (IsBusy)
+            {
+                completed?.Invoke("Attendi la risposta in corso.", false);
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(fossilPrompt))
+            {
+                LastAnalysisSucceeded = false;
+                completed?.Invoke("Configura il prompt del profilo del fossile.", false);
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(question))
+            {
+                LastAnalysisSucceeded = false;
+                completed?.Invoke("Manca la domanda da inviare alla guida.", false);
+                return;
+            }
+
+            string systemPrompt = Settings.BuildSystemPrompt(fossilPrompt);
+            var messages = new List<LLMMessage>((history?.Count ?? 0) + 2) { new LLMMessage("system", systemPrompt) };
+            if (history != null) messages.AddRange(history);
+            messages.Add(new LLMMessage("user", question));
+            SendChat(messages, completed);
+        }
+        // Verifica la connessione a Groq con una domanda breve, indipendente dal reperto.
+        public void TestTextOnly()
+        {
+            if (!Application.isPlaying || !isActiveAndEnabled || IsBusy) return;
+            SendChat(new List<LLMMessage> { new LLMMessage("user", "Rispondi soltanto OK.") }, null);
+        }
+
+        // Invalida la richiesta corrente così una risposta tardiva non aggiorna più la sessione.
+        public void Cancel()
+        {
+            ++requestVersion;
+            LastAnalysisSucceeded = false;
+            if (groqClient) groqClient.Cancel();
+        }
+        void OnDisable() => Cancel();
+        void OnDestroy() => Cancel();
     }
-    public void Analyze(string fossilPrompt, Action<string> completed, string question = null,
-        IReadOnlyList<OllamaMessage> history = null)
-    {
-        if (IsBusy) { completed?.Invoke("Attendi la risposta in corso."); return; }
-        LastAnalysisSucceeded = false;
-        if (string.IsNullOrWhiteSpace(fossilPrompt)) { completed?.Invoke("Configura il prompt del profilo del fossile."); return; }
-        string systemPrompt = Settings.BuildSystemPrompt(fossilPrompt);
-        string userQuestion = string.IsNullOrWhiteSpace(question) ? "Descrivi il reperto selezionato." : question;
-        // History belongs to the fossil and is kept when its panel closes.
-        var messages = new List<OllamaMessage>((history?.Count ?? 0) + 2) { new OllamaMessage("system", systemPrompt) };
-        if (history != null) messages.AddRange(history);
-        messages.Add(new OllamaMessage("user", userQuestion));
-        SendChat(messages, completed);
-    }
-    public void TestTextOnly()
-    {
-        if (!Application.isPlaying || !isActiveAndEnabled || IsBusy) return;
-        string provider = ProviderName;
-        LastDiagnostic = "Test " + provider + " in corso…";
-        SendChat(new List<OllamaMessage> { new OllamaMessage("user", "Rispondi soltanto OK.") },
-            response => LastDiagnostic = provider + ": " + response);
-    }
-    public void Cancel()
-    {
-        ++requestVersion; LastAnalysisSucceeded = false;
-        pendingClient?.Cancel(); pendingClient = null;
-    }
-    void OnDisable() { Cancel(); }
-    void OnDestroy() { Cancel(); }
 }

@@ -2,7 +2,12 @@ fileFormatVersion: 2
 guid: 0871a418dcdc57d4099361e639b9bb93
 ScriptedImporter:
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FX_Terra_03_Bruno_scuro
+    second: {fileID: 2100000, guid: 3fc882c592452684b9399c8bb312e2e0, type: 2}
   serializedVersion: 2
   userData: 
   assetBundleName: 
@@ -25,8 +30,4 @@ ScriptedImporter:
     lightIntensityFactor: 1
     sceneObjectCreation: 2
   assetDependencies: []
-  reportItems:
-  - type: 2
-    code: 20
-    messages:
-    - KHR_materials_specular
+  reportItems: []

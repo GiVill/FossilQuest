@@ -2,7 +2,32 @@ fileFormatVersion: 2
 guid: 71b9a5da5c13bbc4dacda81716e989f8
 ScriptedImporter:
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ConcrezioneFelce_Bruna
+    second: {fileID: 2100000, guid: 70acfb69238a2644482e22332937e0e3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ConcrezioneFelce_Ocra
+    second: {fileID: 2100000, guid: 0489d4bac975df24ca85183936388007, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ConcrezioneFelce_Terra
+    second: {fileID: 2100000, guid: 94e3c394cd8de2143b30bfdc64bc4e93, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PRI_counter_Albedo
+    second: {fileID: 2100000, guid: f4d26978602f39d4c9c2997542a62c40, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PRI_fern_Albedo
+    second: {fileID: 2100000, guid: 394b33d360051664aad87e47868e57ce, type: 2}
   serializedVersion: 2
   userData: 
   assetBundleName: 
@@ -25,4 +50,8 @@ ScriptedImporter:
     lightIntensityFactor: 1
     sceneObjectCreation: 2
   assetDependencies: []
-  reportItems: []
+  reportItems:
+  - type: 2
+    code: 20
+    messages:
+    - KHR_materials_specular

@@ -3,7 +3,7 @@ using UnityEngine;
 namespace FossilAR.UI.StartMenu
 {
     /// <summary>
-    /// Adds subtle, zero-allocation floating bob and gentle rotation for 3D hero fossils and title elements.
+    /// Fa oscillare i fossili del menu attorno alla posa impostata nella scena.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class StartMenuFloatingMotion : MonoBehaviour
@@ -16,34 +16,16 @@ namespace FossilAR.UI.StartMenu
 
         private Vector3 baseLocalPosition;
         private Quaternion baseLocalRotation;
-        private bool initialized;
-
-        public void Configure(float amplitude, float frequency, Vector3 angles, float angleFrequency, float phase)
-        {
-            bobAmplitude = amplitude;
-            bobFrequency = frequency;
-            swayAngles = angles;
-            swayFrequency = angleFrequency;
-            phaseOffset = phase;
-        }
 
         private void Awake()
         {
-            CaptureBasePose();
-        }
-
-        public void CaptureBasePose()
-        {
             baseLocalPosition = transform.localPosition;
             baseLocalRotation = transform.localRotation;
-            initialized = true;
         }
 
         private void Update()
         {
-            if (!initialized)
-                CaptureBasePose();
-
+            // Ogni frame riparte dalla posa iniziale, così lo spostamento non si accumula.
             float t = Time.unscaledTime + phaseOffset;
             float bob = Mathf.Sin(t * bobFrequency * Mathf.PI * 2f) * bobAmplitude;
             transform.localPosition = baseLocalPosition + new Vector3(0f, bob, 0f);

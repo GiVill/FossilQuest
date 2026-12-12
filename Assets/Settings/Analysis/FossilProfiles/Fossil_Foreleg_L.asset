@@ -11,5 +11,5 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f56ec8ce2c2340b1a368f85e4fd80217, type: 3}
   m_Name: Fossil_Foreleg_L
-  m_EditorClassIdentifier: Assembly-CSharp::FossilAR.Excavation.FossilAnalysisProfile
-  prompt: "Il fossile del giocatore rappresenta la zampa anteriore sinistra di un Triceratops horridus. Sinistra e destra sono riferite all'animale, non a chi lo guarda. Spiega sostegno e deambulazione in un erbivoro quadrupede e il collegamento della parte anteriore del corpo con il terreno. Distinguila da una zampa posteriore senza affermare di vedere le ossa della mesh."
+  m_EditorClassIdentifier: Assembly-CSharp::FossilAR.Analysis.FossilAnalysisProfile
+  prompt: "Zampa anteriore sinistra di Triceratops horridus. La sinistra si riferisce all'animale. L'arto si collegava al cingolo della spalla, sosteneva la parte anteriore del corpo e partecipava al passo di un erbivoro quadrupede."

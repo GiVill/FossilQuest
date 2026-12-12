@@ -2,7 +2,12 @@ fileFormatVersion: 2
 guid: 5c38f708c047d404d90c6e7310ed83dc
 ScriptedImporter:
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FX_Terra_01_Superficie
+    second: {fileID: 2100000, guid: 2431fa89d7ef8af45851e8ae8ae38b85, type: 2}
   serializedVersion: 2
   userData: 
   assetBundleName: 
@@ -25,8 +30,4 @@ ScriptedImporter:
     lightIntensityFactor: 1
     sceneObjectCreation: 2
   assetDependencies: []
-  reportItems:
-  - type: 2
-    code: 20
-    messages:
-    - KHR_materials_specular
+  reportItems: []

@@ -11,5 +11,5 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f56ec8ce2c2340b1a368f85e4fd80217, type: 3}
   m_Name: Fossil_Head
-  m_EditorClassIdentifier: Assembly-CSharp::FossilAR.Excavation.FossilAnalysisProfile
-  prompt: "Il fossile del giocatore rappresenta il cranio di un Triceratops horridus. Guidalo a capire la funzione delle tre corna, del collare osseo e dell'apparato masticatorio di un erbivoro. Distingui le strutture ossee da quelle del vivente. Spiega il rapporto tra cranio, alimentazione e protezione senza inventare caratteristiche della specifica mesh."
+  m_EditorClassIdentifier: Assembly-CSharp::FossilAR.Analysis.FossilAnalysisProfile
+  prompt: "Cranio di Triceratops horridus. Le tre corna e il collare osseo sono gli indizi pi\u00f9 riconoscibili. Per capire come si nutriva, collega il becco e la dentatura al taglio e alla masticazione delle piante. I possibili usi di corna e collare, come difesa e segnalazione, sono interpretazioni."

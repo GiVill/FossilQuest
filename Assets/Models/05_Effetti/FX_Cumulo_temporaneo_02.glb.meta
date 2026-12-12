@@ -2,7 +2,12 @@ fileFormatVersion: 2
 guid: 5952f605b4ad62041995bfc788afaf9f
 ScriptedImporter:
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: FX_Terra_02_Terracotta
+    second: {fileID: 2100000, guid: a27a88e8f2c7f9f468e858d5c1cd7918, type: 2}
   serializedVersion: 2
   userData: 
   assetBundleName: 
@@ -25,8 +30,4 @@ ScriptedImporter:
     lightIntensityFactor: 1
     sceneObjectCreation: 2
   assetDependencies: []
-  reportItems:
-  - type: 2
-    code: 20
-    messages:
-    - KHR_materials_specular
+  reportItems: []
