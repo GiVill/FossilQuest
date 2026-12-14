@@ -12,10 +12,11 @@ namespace FossilAR.Excavation
     [DisallowMultipleComponent]
     public sealed class CleanableFossil : MonoBehaviour
     {
-        private DirtClump[] clumps = Array.Empty<DirtClump>();
+        private DirtClump[] clumps = Array.Empty<DirtClump>();  // Grumi di terra figli di questo reperto.
         private bool initialized;
-        private bool cleanedRaised;
+        private bool cleanedRaised;  // Evita di registrare due volte il completamento pulizia negli hint.
 
+        // True quando tutti i DirtClump del reperto sono stati spazzolati via.
         public bool IsClean
         {
             get
@@ -35,6 +36,7 @@ namespace FossilAR.Excavation
             }
         }
 
+        // Frazione media di pulizia (0..1) calcolata su tutti i grumi del reperto.
         public float CleanProgress
         {
             get
@@ -55,7 +57,7 @@ namespace FossilAR.Excavation
             EnsureInitialized();
         }
 
-        public void EnsureInitialized()
+        private void EnsureInitialized()
         {
             if (initialized)
                 return;

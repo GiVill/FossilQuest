@@ -6,9 +6,12 @@ using Newtonsoft.Json.Linq;
 
 namespace FossilAR.AI.Utilities
 {
-    // Traduce i messaggi del gioco nel formato JSON di Groq e legge le risposte.
+    /// <summary>
+    /// Serializzazione e deserializzazione JSON per l'API Chat Completions di Groq.
+    /// </summary>
     internal static class GroqJson
     {
+        // Limite massimo di token generati per mantenere le risposte brevi e rapide da sintetizzare.
         const int MaxTokens = 512;
 
         // Scrive il modello, i messaggi e le opzioni da inviare nella richiesta.
@@ -31,6 +34,7 @@ namespace FossilAR.AI.Utilities
                 ["max_completion_tokens"] = MaxTokens
             };
 
+            // Per Qwen 3.8 disabilita il ragionamento esplicito così restituisce subito la risposta in italiano.
             if (model.StartsWith("qwen/qwen3.8-", StringComparison.Ordinal))
             {
                 payload["temperature"] = 0.7;

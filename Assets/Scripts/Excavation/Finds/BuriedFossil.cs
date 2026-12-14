@@ -4,23 +4,27 @@ using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 namespace FossilAR.Excavation
 {
+    /// <summary>
+    /// Blocca un fossile (o una roccia) sepolto finché tutte le zolle di copertura assegnate
+    /// non vengono rimosse dallo StratifiedDigSite. Appena libero, ripristina fisica, presa XR
+    /// e protezione anti-caduta.
+    /// </summary>
     [DisallowMultipleComponent]
     [RequireComponent(typeof(Rigidbody), typeof(XRGrabInteractable))]
     public sealed class BuriedFossil : MonoBehaviour
     {
-        [Tooltip("Assign every clod that covers or traps this fossil. All must be removed before pickup.")]
+        [Tooltip("Assegna tutte le zolle che coprono questo reperto. Devono essere rimosse tutte prima della presa.")]
         [SerializeField] private MeshCollider[] coveringClods = Array.Empty<MeshCollider>();
 
         private StratifiedDigSite digSite;
         private Rigidbody body;
         private XRGrabInteractable grab;
-        private Collider[] colliders;
-        private bool[] enabledColliders;
-        private Bounds buriedBounds;
-        private bool hasBuriedBounds;
+        private Collider[] colliders;        // Tutti i collider del reperto disattivati finché resta sepolto.
+        private bool[] enabledColliders;     // Stato originale di ogni collider da ripristinare allo sblocco.
         private bool wasKinematic, wasDetectingCollisions, wasGrabbable;
         private bool subscribed;
 
+        // True quando tutte le zolle di copertura sono state rimosse e il reperto è libero.
         internal bool IsExposed { get; private set; }
 
         internal void AssignCoveringClodsRuntime(MeshCollider[] clods)
@@ -28,8 +32,7 @@ namespace FossilAR.Excavation
             coveringClods = clods ?? Array.Empty<MeshCollider>();
         }
 
-        // Salva lo stato dei collider, del Rigidbody e della presa, poi blocca il reperto.
-        // Così resta in posizione e il giocatore può prenderlo solo dopo averlo liberato.
+        // Salva lo stato iniziale di collider, Rigidbody e presa, poi congela il reperto sotto terra.
         private void Awake()
         {
             digSite = GetComponentInParent<StratifiedDigSite>();
@@ -44,38 +47,7 @@ namespace FossilAR.Excavation
             for (int i = 0; i < colliders.Length; i++)
             {
                 enabledColliders[i] = colliders[i].enabled;
-                if (colliders[i].enabled && !colliders[i].isTrigger && colliders[i].gameObject.activeInHierarchy)
-                {
-                    if (!hasBuriedBounds)
-                    {
-                        buriedBounds = colliders[i].bounds;
-                        hasBuriedBounds = true;
-                    }
-                    else
-                    {
-                        buriedBounds.Encapsulate(colliders[i].bounds);
-                    }
-                }
                 colliders[i].enabled = false;
-            }
-
-            if (!hasBuriedBounds)
-            {
-                foreach (var renderer in GetComponentsInChildren<Renderer>(false))
-                {
-                    if (!renderer.enabled)
-                        continue;
-
-                    if (!hasBuriedBounds)
-                    {
-                        buriedBounds = renderer.bounds;
-                        hasBuriedBounds = true;
-                    }
-                    else
-                    {
-                        buriedBounds.Encapsulate(renderer.bounds);
-                    }
-                }
             }
 
             grab.enabled = false;
@@ -88,12 +60,11 @@ namespace FossilAR.Excavation
             }
         }
 
-        // Verifica le zolle di copertura e ascolta gli aggiornamenti del sito per sapere quando ricontrollarle.
         private void Start()
         {
             if (!digSite || coveringClods.Length == 0 || Array.Exists(coveringClods, clod => !digSite.ContainsClod(clod)))
             {
-                Debug.LogWarning("BuriedFossil: assign the covering clods from the parent StratifiedDigSite.", this);
+                Debug.LogWarning("BuriedFossil: assegna le zolle di copertura dallo StratifiedDigSite genitore.", this);
                 return;
             }
 
@@ -108,8 +79,7 @@ namespace FossilAR.Excavation
                 TryExpose();
         }
 
-        // Controlla se almeno una zolla tiene ancora sepolto il reperto.
-        // Quando è libero, ripristina fisica e presa e salva il punto di recupero.
+        // Quando nessuna zolla copre più il reperto, riattiva collider, fisica e presa XR.
         private void TryExpose()
         {
             if (IsExposed)
@@ -143,10 +113,9 @@ namespace FossilAR.Excavation
             grab.enabled = wasGrabbable;
         }
 
-        private bool IsClodBlocking(MeshCollider clod)
-        {
-            return clod && !digSite.IsClodRemoved(clod) && clod.enabled && clod.gameObject.activeInHierarchy;
-        }
+        // Controlla se una singola zolla di copertura è ancora presente e blocca il reperto.
+        private bool IsClodBlocking(MeshCollider clod) =>
+            clod && !digSite.IsClodRemoved(clod) && clod.enabled && clod.gameObject.activeInHierarchy;
 
         private void Unsubscribe()
         {
@@ -155,9 +124,6 @@ namespace FossilAR.Excavation
             subscribed = false;
         }
 
-        private void OnDestroy()
-        {
-            Unsubscribe();
-        }
+        private void OnDestroy() => Unsubscribe();
     }
 }

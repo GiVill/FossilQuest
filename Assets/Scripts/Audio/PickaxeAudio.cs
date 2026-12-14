@@ -4,7 +4,7 @@ using UnityEngine;
 namespace FossilAR.Excavation
 {
     /// <summary>
-    /// Plays 3D impact and final rock-break cues at the exact contact point reported by PickaxeTool.
+    /// Riproduce i suoni 3D di impatto e rottura roccia nel punto esatto segnalato da PickaxeTool.
     /// </summary>
     [DisallowMultipleComponent, RequireComponent(typeof(PickaxeTool))]
     public sealed class PickaxeAudio : MonoBehaviour
@@ -20,16 +20,12 @@ namespace FossilAR.Excavation
 
         private PickaxeTool digTool;
 
-        private void Awake()
-        {
-            digTool = GetComponent<PickaxeTool>();
-        }
+        private void Awake() => digTool = GetComponent<PickaxeTool>();
 
         private void OnEnable()
         {
             if (!digTool)
                 digTool = GetComponent<PickaxeTool>();
-
             digTool.Struck += HandleStruck;
         }
 
@@ -44,24 +40,14 @@ namespace FossilAR.Excavation
             switch (outcome)
             {
                 case RockStrikeOutcome.Hit:
-                    Play(impactCue, hitPoint);
+                    SoundEffectPlayer.PlayAt(impactCue, hitPoint, soundPlayer);
                     break;
                 case RockStrikeOutcome.Broken:
                     if (playImpactOnBreak)
-                        Play(impactCue, hitPoint);
-                    Play(rockBreakCue, hitPoint);
+                        SoundEffectPlayer.PlayAt(impactCue, hitPoint, soundPlayer);
+                    SoundEffectPlayer.PlayAt(rockBreakCue, hitPoint, soundPlayer);
                     break;
             }
-        }
-
-        private void Play(SoundCue cue, Vector3 position)
-        {
-            if (!cue || !cue.HasClip)
-                return;
-
-            var player = SoundEffectPlayer.Resolve(soundPlayer);
-            if (player)
-                player.Play(cue, position);
         }
     }
 }

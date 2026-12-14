@@ -11,41 +11,37 @@ namespace FossilAR.Excavation
         Broken
     }
 
+    /// <summary>
+    /// Roccia frantumabile con il piccone: al primo colpo mostra la versione crepata,
+    /// al secondo si apre liberando il fossile contenuto e delegando i frammenti a RockDebrisSpawner.
+    /// </summary>
     [DisallowMultipleComponent]
     [DefaultExecutionOrder(-10)]
     public sealed class BreakableExcavationRock : MonoBehaviour
     {
         private const string GrabbableLayerName = "Grabbable";
-        private const int IgnoreRaycastLayer = 2;
         private const float DefaultRockMass = 1.5f;
-        private const float HalfMass = .45f;
-        private const float ShardMass = .08f;
-        private const float HalfLifetime = 7.5f;
-        private const float HalfShrinkDuration = .7f;
-        private const float ShardLifetime = 4.5f;
-        private const float ShardShrinkDuration = .5f;
-        private const float DebrisFallDestroyDepth = 6f;
 
-        [SerializeField] private MeshCollider impactSurface;
-        [SerializeField] private MeshRenderer whole;
-        [SerializeField] private GameObject cracked;
-        [SerializeField] private GameObject opened;
-        [SerializeField] private XRGrabInteractable enclosedFind;
+        [SerializeField] private MeshCollider impactSurface;       // Collider della roccia intera che riceve i colpi del piccone.
+        [SerializeField] private MeshRenderer whole;               // Mesh visiva dello stato intatto.
+        [SerializeField] private GameObject cracked;               // Modello mostrato dopo il 1° colpo di piccone.
+        [SerializeField] private GameObject opened;                // Contenitore con metà e schegge attivato al 2° colpo.
+        [SerializeField] private XRGrabInteractable enclosedFind;  // Fossile racchiuso nella roccia da liberare alla rottura.
 
         private StratifiedDigSite digSite;
         private Rigidbody body;
         private XRGrabInteractable grab;
-        private bool isCracked;
-        private bool isBroken;
+        private bool isCracked;  // True dopo il 1° colpo valido.
+        private bool isBroken;   // True dopo il 2° colpo (roccia definitivamente aperta).
 
         public bool IsBroken => isBroken;
 
-        // Prepara il collider che riceve i colpi e rende afferrabile la roccia intatta.
+        // Prepara il collider d'impatto, il Rigidbody e la presa XR sulla roccia intatta.
         private void Awake()
         {
             if (!impactSurface || !whole || !cracked || !opened)
             {
-                Debug.LogWarning("La roccia richiede un collider d’impatto e i tre stati visivi.", this);
+                Debug.LogWarning("La roccia richiede un collider d'impatto e i tre stati visivi.", this);
                 enabled = false;
                 return;
             }
@@ -73,19 +69,11 @@ namespace FossilAR.Excavation
             {
                 body = gameObject.AddComponent<Rigidbody>();
                 body.mass = DefaultRockMass;
-                body.linearDamping = .05f;
-                body.angularDamping = .2f;
                 body.useGravity = true;
                 body.isKinematic = false;
                 body.interpolation = RigidbodyInterpolation.Interpolate;
                 body.collisionDetectionMode = CollisionDetectionMode.ContinuousSpeculative;
             }
-            else
-            {
-                body.linearDamping = Mathf.Max(body.linearDamping, .05f);
-                body.angularDamping = Mathf.Max(body.angularDamping, .2f);
-            }
-            body.maxDepenetrationVelocity = Mathf.Min(body.maxDepenetrationVelocity, .75f);
 
             if (!TryGetComponent(out grab))
             {
@@ -100,12 +88,9 @@ namespace FossilAR.Excavation
             }
         }
 
-        // Cerca le zolle che coprono la roccia. Una roccia già libera può cadere ed essere recuperata subito.
+        // Se la roccia è coperta da zolle, aggiunge BuriedFossil per bloccarla finché non viene scavata.
         private void Start()
         {
-            if (!digSite)
-                digSite = GetComponentInParent<StratifiedDigSite>();
-
             if (TryGetComponent<BuriedFossil>(out _))
                 return;
 
@@ -124,11 +109,11 @@ namespace FossilAR.Excavation
             }
         }
 
+        // Verifica che il collider colpito dal piccone appartenga a questa roccia ancora intatta/crepata.
         internal bool IsImpactSurface(Collider surface) =>
             isActiveAndEnabled && !isBroken && impactSurface && impactSurface.enabled && surface == impactSurface;
 
-        // Il primo colpo mostra la crepa e rende visibile il progresso.
-        // Il secondo apre la roccia, libera il reperto e mette in movimento i frammenti.
+        // Primo colpo: passa allo stato crepato. Secondo colpo: apre la roccia e libera reperto e schegge.
         internal RockStrikeOutcome Strike(Vector3 hitPoint)
         {
             if (!IsImpactSurface(impactSurface))
@@ -146,8 +131,7 @@ namespace FossilAR.Excavation
             return RockStrikeOutcome.Broken;
         }
 
-        // Ferma la roccia intera e attiva il modello aperto nella stessa posizione.
-        // Il reperto e i frammenti da qui proseguono come oggetti fisici separati.
+        // Disabilita la roccia intera, attiva il modello aperto e separa fisicamente fossile e frammenti.
         private void BreakOpen(Vector3 hitPoint)
         {
             isBroken = true;
@@ -183,11 +167,10 @@ namespace FossilAR.Excavation
 
             var worldParent = digSite ? digSite.transform : null;
             var enclosedFindBody = ReleaseEnclosedFind(worldParent, inheritedVelocity);
-            ReleaseDebris(rockCenter, hitPoint, inheritedVelocity, worldParent, enclosedFindBody);
+            RockDebrisSpawner.Release(opened, enclosedFind, rockCenter, hitPoint, inheritedVelocity, worldParent, enclosedFindBody);
         }
 
-        // Stacca il reperto senza spostarlo e lo lascia cadere con parte della velocità della roccia.
-        // Il recupero salva il punto di rilascio, così il reperto può tornare lì se cade nel vuoto.
+        // Stacca il fossile contenuto nella roccia e attiva il recupero anti-caduta nel punto di rilascio.
         private Rigidbody ReleaseEnclosedFind(Transform worldParent, Vector3 inheritedVelocity)
         {
             if (!enclosedFind)
@@ -201,210 +184,15 @@ namespace FossilAR.Excavation
             findBody.detectCollisions = true;
             findBody.isKinematic = false;
             findBody.useGravity = true;
-            findBody.linearVelocity = inheritedVelocity * .25f;
+            findBody.linearVelocity = inheritedVelocity * 0.25f;
             findBody.angularVelocity = Vector3.zero;
             Physics.SyncTransforms();
             findBody.ResetCenterOfMass();
             findBody.WakeUp();
+
             var home = new Pose(findTransform.position, findTransform.rotation);
             ExcavationDropRecovery.Protect(findBody, enclosedFind, homePoseOverride: home);
             return findBody;
-        }
-
-        // Stacca dal modello aperto le metà e le schegge. Imposta massa, collisioni e durata
-        // diverse per i due tipi di frammento, poi li allontana dal punto d'impatto.
-        private void ReleaseDebris(
-            Vector3 rockCenter,
-            Vector3 hitPoint,
-            Vector3 inheritedVelocity,
-            Transform worldParent,
-            Rigidbody enclosedFindBody)
-        {
-            int grabbableLayer = LayerMask.NameToLayer(GrabbableLayerName);
-            int pitLocomotionLayer = LayerMask.NameToLayer(StratifiedDigSite.PitLocomotionLayerName);
-            int halfExcludeMask = (1 << IgnoreRaycastLayer) |
-                (pitLocomotionLayer >= 0 ? (1 << pitLocomotionLayer) : 0);
-            int shardExcludeMask = halfExcludeMask |
-                (grabbableLayer >= 0 ? (1 << grabbableLayer) : 0);
-
-            var filters = opened.GetComponentsInChildren<MeshFilter>(false);
-            foreach (var filter in filters)
-            {
-                if (!filter || !filter.sharedMesh || !filter.TryGetComponent<MeshRenderer>(out var renderer) || !renderer.enabled)
-                    continue;
-
-                if (enclosedFind && (filter.transform == enclosedFind.transform ||
-                    filter.transform.IsChildOf(enclosedFind.transform)))
-                    continue;
-
-                bool isShard = IsShardTransform(filter.transform);
-                int pieceExcludeMask = isShard ? shardExcludeMask : halfExcludeMask;
-                var piece = filter.gameObject;
-                var pieceCenter = renderer.bounds.center;
-
-                piece.transform.SetParent(worldParent, worldPositionStays: true);
-                piece.layer = IgnoreRaycastLayer;
-
-                var collider = EnsureDebrisCollider(piece, filter.sharedMesh, isShard);
-                if (collider)
-                    collider.excludeLayers = pieceExcludeMask;
-
-                if (!piece.TryGetComponent<Rigidbody>(out var pieceBody))
-                    pieceBody = piece.AddComponent<Rigidbody>();
-
-                pieceBody.mass = isShard ? ShardMass : HalfMass;
-                pieceBody.useGravity = true;
-                pieceBody.isKinematic = false;
-                pieceBody.detectCollisions = true;
-                pieceBody.linearDamping = .25f;
-                pieceBody.angularDamping = .4f;
-                pieceBody.maxDepenetrationVelocity = isShard ? 1.2f : .65f;
-                pieceBody.collisionDetectionMode = isShard
-                    ? CollisionDetectionMode.Discrete
-                    : CollisionDetectionMode.ContinuousSpeculative;
-                pieceBody.excludeLayers = pieceExcludeMask;
-
-                LaunchDebris(pieceBody, pieceCenter - rockCenter, pieceCenter - hitPoint, inheritedVelocity, isShard);
-
-                var lifetime = piece.AddComponent<RockDebrisLifetime>();
-                lifetime.Configure(
-                    lifetimeSeconds: isShard ? ShardLifetime : HalfLifetime,
-                    shrinkDurationSeconds: isShard ? ShardShrinkDuration : HalfShrinkDuration,
-                    minY: rockCenter.y - DebrisFallDestroyDepth,
-                    supportedBody: isShard ? null : enclosedFindBody);
-            }
-        }
-
-        // Combina la direzione dal centro della roccia con quella dal punto colpito.
-        // Le schegge partono più veloci e ruotano più delle metà.
-        private static void LaunchDebris(Rigidbody pieceBody, Vector3 awayFromCenter, Vector3 awayFromHit,
-            Vector3 inheritedVelocity, bool isShard)
-        {
-            if (awayFromCenter.sqrMagnitude < .00001f)
-            {
-                var randomFlat = UnityEngine.Random.insideUnitCircle.normalized;
-                awayFromCenter = new Vector3(randomFlat.x, 0f, randomFlat.y);
-            }
-            else
-            {
-                awayFromCenter.Normalize();
-            }
-
-            if (awayFromHit.sqrMagnitude > .0001f)
-                awayFromCenter = (awayFromCenter * .7f + awayFromHit.normalized * .3f).normalized;
-
-            var launchDirection = (awayFromCenter + Vector3.up * (isShard ? .45f : .25f)).normalized;
-            float speed = isShard ? UnityEngine.Random.Range(.75f, 1.45f) : UnityEngine.Random.Range(.35f, .65f);
-            pieceBody.linearVelocity = inheritedVelocity * .4f + launchDirection * speed;
-            pieceBody.angularVelocity = UnityEngine.Random.insideUnitSphere * (isShard ? 8f : 3.5f);
-            pieceBody.WakeUp();
-        }
-
-        private static bool IsShardTransform(Transform node)
-        {
-            if (node.name.IndexOf("_Shard_", StringComparison.OrdinalIgnoreCase) >= 0)
-                return true;
-
-            for (var parent = node.parent; parent; parent = parent.parent)
-                if (string.Equals(parent.name, "Schegge", StringComparison.OrdinalIgnoreCase))
-                    return true;
-
-            return false;
-        }
-
-        // Usa un solo BoxCollider per frammento, così la caduta ha una forma di collisione semplice.
-        private static BoxCollider EnsureDebrisCollider(GameObject piece, Mesh mesh, bool isShard)
-        {
-            BoxCollider box = null;
-            foreach (var col in piece.GetComponents<Collider>())
-            {
-                if (!col) continue;
-                if (col is BoxCollider existingBox && !box)
-                {
-                    box = existingBox;
-                }
-                else
-                {
-                    col.enabled = false;
-                }
-            }
-
-            if (!box)
-            {
-                box = piece.AddComponent<BoxCollider>();
-                if (mesh)
-                {
-                    var bounds = mesh.bounds;
-                    box.center = bounds.center;
-                    box.size = Vector3.Max(bounds.size, Vector3.one * (isShard ? .005f : .015f));
-                }
-            }
-
-            box.isTrigger = false;
-            box.enabled = true;
-            return box;
-        }
-
-        [AddComponentMenu("")]
-        private sealed class RockDebrisLifetime : MonoBehaviour
-        {
-            private float lifetime;
-            private float shrinkDuration;
-            private float minY;
-            private Vector3 initialScale;
-            private float age;
-            private Rigidbody supportedBody;
-            private bool wokeOnShrink;
-
-            internal void Configure(
-                float lifetimeSeconds,
-                float shrinkDurationSeconds,
-                float minY,
-                Rigidbody supportedBody = null)
-            {
-                lifetime = lifetimeSeconds;
-                shrinkDuration = Mathf.Max(.05f, shrinkDurationSeconds);
-                this.minY = minY;
-                this.supportedBody = supportedBody;
-                wokeOnShrink = false;
-                initialScale = transform.localScale;
-            }
-
-            private void WakeSupportedBody()
-            {
-                if (supportedBody && !supportedBody.isKinematic)
-                    supportedBody.WakeUp();
-            }
-
-            // Rimuove i pezzi caduti nel vuoto e rimpicciolisce gli altri alla scadenza.
-            // Se il reperto poggia su una metà, lo risveglia perché possa cadere quando questa sparisce.
-            private void Update()
-            {
-                if (transform.position.y < minY)
-                {
-                    WakeSupportedBody();
-                    Destroy(gameObject);
-                    return;
-                }
-
-                age += Time.deltaTime;
-                if (age < lifetime)
-                    return;
-
-                if (!wokeOnShrink)
-                {
-                    wokeOnShrink = true;
-                    WakeSupportedBody();
-                }
-
-                float t = Mathf.Clamp01((age - lifetime) / shrinkDuration);
-                transform.localScale = initialScale * (1f - Mathf.SmoothStep(0f, 1f, t));
-                if (t >= 1f)
-                {
-                    WakeSupportedBody();
-                    Destroy(gameObject);
-                }
-            }
         }
     }
 }

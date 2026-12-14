@@ -4,18 +4,25 @@ using UnityEngine.Rendering;
 
 namespace FossilAR.Triceratops
 {
+    /// <summary>
+    /// Singolo alloggiamento sulla pedana del Triceratopo: mostra la sagoma trasparente guida
+    /// finché è vuoto e, quando il pezzo corrispondente viene rilasciato entro snapDistance,
+    /// lo disattiva e rende visibile il modello già allineato allo scheletro.
+    /// </summary>
     [DisallowMultipleComponent]
     public sealed class TriceratopsSocket : MonoBehaviour
     {
+        // Stati visivi dell'alloggiamento: spento, sagoma guida trasparente, oppure osso montato definitivo.
         private enum VisualState { Hidden, Guide, Mounted }
 
-        [SerializeField] private FossilPartId partId;
-        [SerializeField] private Transform anchor;
-        [SerializeField] private Transform assembledModel;
-        [SerializeField] private Material guideMaterial;
-        [SerializeField, Min(.05f)] private float snapDistance = .35f;
+        [SerializeField] private FossilPartId partId;      // Identificativo del pezzo che questo alloggiamento accetta.
+        [SerializeField] private Transform anchor;         // Punto 3D di riferimento per la distanza di aggancio e l'audio.
+        [SerializeField] private Transform assembledModel; // Modello già posizionato nello scheletro sulla pedana.
+        [SerializeField] private Material guideMaterial;   // Materiale semi-trasparente usato per l'anteprima guida.
+        [SerializeField, Min(.05f)] private float snapDistance = .35f; // Raggio di aggancio attorno ad anchor.
 
         private Renderer[] visuals;
+        // Materiali e ombre originali salvati all'avvio per ripristinarli quando passa da Guide a Mounted.
         private (Material[] Materials, ShadowCastingMode Shadows, bool ReceiveShadows)[] originalVisuals;
         private VisualState? visualState;
 
@@ -71,6 +78,7 @@ namespace FossilAR.Triceratops
                 SetVisualState(show && guideMaterial ? VisualState.Guide : VisualState.Hidden);
         }
 
+        // Spegne il modello statico del socket quando parte il modello animato della ricompensa finale.
         internal void HideForReward() => SetVisualState(VisualState.Hidden);
 
         // Mostra la guida, ripristina i materiali del modello montato oppure spegne i renderer.

@@ -3,7 +3,9 @@ using UnityEngine;
 
 namespace FossilAR.Triceratops
 {
-    // Riproduce il suono 3D di incastro nel punto in cui viene montato il pezzo.
+    /// <summary>
+    /// Riproduce il suono 3D di incastro osseo quando TriceratopsStation aggancia un pezzo.
+    /// </summary>
     [DisallowMultipleComponent, RequireComponent(typeof(TriceratopsStation))]
     public sealed class TriceratopsAudio : MonoBehaviour
     {
@@ -26,15 +28,7 @@ namespace FossilAR.Triceratops
                 station.PieceSnapped -= HandlePieceSnapped;
         }
 
-        // La stazione passa la posizione dell'alloggiamento appena riempito.
-        private void HandlePieceSnapped(Vector3 anchorPosition)
-        {
-            if (!pieceSnapCue || !pieceSnapCue.HasClip)
-                return;
-
-            var player = SoundEffectPlayer.Resolve(soundPlayer);
-            if (player)
-                player.Play(pieceSnapCue, anchorPosition);
-        }
+        private void HandlePieceSnapped(Vector3 anchorPosition) =>
+            SoundEffectPlayer.PlayAt(pieceSnapCue, anchorPosition, soundPlayer);
     }
 }

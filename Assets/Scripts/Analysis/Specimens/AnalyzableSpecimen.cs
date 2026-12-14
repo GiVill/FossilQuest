@@ -4,16 +4,10 @@ using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 namespace FossilAR.Analysis
 {
-    // Contratto condiviso da reperti generici e ossa da assemblare.
-    public interface IFossilAnalysisTarget
-    {
-        XRGrabInteractable Grab { get; }
-        bool IsAvailableForAnalysis { get; }
-        string AnalysisPrompt { get; }
-        FossilAnalysisProfile AnalysisProfile { get; }
-        FossilDialogueHistory Dialogue { get; }
-    }
-
+    /// <summary>
+    /// Componente per rendere analizzabile un reperto generico del museo (es. fossili e manufatti nelle teche):
+    /// collega la presa XR centrata, il FossilAnalysisProfile e lo storico chat del reperto.
+    /// </summary>
     [DisallowMultipleComponent, RequireComponent(typeof(Rigidbody), typeof(XRGrabInteractable))]
     public sealed class AnalyzableSpecimen : MonoBehaviour, IFossilAnalysisTarget
     {

@@ -1,5 +1,4 @@
 using System;
-using System.Linq;
 using FossilAR.Analysis;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -26,7 +25,7 @@ namespace FossilAR.UI.Analysis
         {
             var effect = source.GetComponent<FossilAnalysisHologram>();
             return effect && effect.SourceRenderers != null ? effect.SourceRenderers :
-                source.GetComponentsInChildren<MeshRenderer>().Where(FossilAnalysisHologram.IsSourceMesh).ToArray();
+                FossilSourceMeshes.Find(source);
         }
 
         internal FossilPreviewRenderer(GameObject source, MeshRenderer[] renderers, int resolution, FossilAnalysisProfile profile)

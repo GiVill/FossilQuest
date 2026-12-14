@@ -1,10 +1,12 @@
 namespace FossilAR.AI
 {
-    // Una riga della conversazione. Il ruolo distingue le istruzioni, la domanda e la risposta.
+    /// <summary>
+    /// Singolo messaggio della chat inviato a Groq (ruolo: "system", "user" o "assistant" + contenuto).
+    /// </summary>
     public sealed class LLMMessage
     {
-        public string Role { get; }
-        public string Content { get; }
+        public string Role { get; }     // Ruolo nel protocollo OpenAI/Groq ("system", "user", "assistant").
+        public string Content { get; }  // Testo del messaggio.
 
         public LLMMessage(string role, string content)
         {

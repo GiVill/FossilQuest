@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using FossilAR.Analysis;
-using FossilAR.Excavation;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
@@ -12,30 +11,19 @@ namespace FossilAR.UI.Analysis
     public sealed class FossilAnalysisHologram : MonoBehaviour
     {
         public FossilAnalysisSettings settings;
-        const string OverlayName = "AnalysisHologram_Runtime";
         readonly List<(MeshRenderer overlay, MeshRenderer source)> overlays = new();
         IFossilAnalysisTarget target;
         internal MeshRenderer[] SourceRenderers { get; private set; }
 
-        internal static bool IsSourceMesh(MeshRenderer renderer) =>
-            renderer && renderer.name != OverlayName && !renderer.GetComponentInParent<DirtClump>();
-
         void Awake()
         {
             target = GetComponent<IFossilAnalysisTarget>();
-            var allRenderers = GetComponentsInChildren<MeshRenderer>(true);
-            var cleanSources = new List<MeshRenderer>(allRenderers.Length);
-            foreach (var renderer in allRenderers)
-            {
-                if (IsSourceMesh(renderer))
-                    cleanSources.Add(renderer);
-            }
-            SourceRenderers = cleanSources.ToArray();
+            SourceRenderers = FossilSourceMeshes.Find(gameObject, includeInactive: true);
             if (!settings || !settings.hologramMaterial) return;
             foreach (var renderer in SourceRenderers)
             {
                 if (!renderer.TryGetComponent<MeshFilter>(out var filter) || !filter.sharedMesh) continue;
-                var go = new GameObject(OverlayName, typeof(MeshFilter), typeof(MeshRenderer));
+                var go = new GameObject(FossilSourceMeshes.HologramName, typeof(MeshFilter), typeof(MeshRenderer));
                 go.layer = renderer.gameObject.layer;
                 go.transform.SetParent(renderer.transform, false);
                 go.GetComponent<MeshFilter>().sharedMesh = filter.sharedMesh;

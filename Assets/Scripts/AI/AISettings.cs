@@ -5,7 +5,10 @@ using UnityEngine;
 
 namespace FossilAR.AI
 {
-    // Impostazioni condivise da risposta testuale, trascrizione e sintesi vocale.
+    /// <summary>
+    /// Configurazione condivisa dei servizi IA: system prompt della guida, modello Groq
+    /// e risoluzione delle chiavi API (sessione -> variabile d'ambiente -> JSON locale in Resources).
+    /// </summary>
     [Serializable]
     public sealed class AISettings
     {
@@ -26,6 +29,7 @@ namespace FossilAR.AI
         [TextArea(10, 24)] public string systemPrompt = "";
         public string groqModel = "qwen/qwen3.8-27b";
 
+        // Chiavi tenute solo in RAM (mai salvate su disco nell'Inspector).
         [NonSerialized] string sessionGroqKey;
         [NonSerialized] string localGroqKey;
         [NonSerialized] string localAzureSpeechKey;
@@ -45,6 +49,7 @@ namespace FossilAR.AI
             set => sessionGroqKey = value?.Trim();
         }
 
+        // Restituisce la chiave Azure Speech per la sintesi vocale (TTS).
         public string GetAzureSpeechKey() =>
             GetKey("AZURE_SPEECH_KEY", "azureSpeechKey", ref localAzureSpeechKey);
 

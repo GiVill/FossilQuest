@@ -5,12 +5,17 @@ using UnityEngine.SceneManagement;
 
 namespace FossilAR.Analysis
 {
-    /// <summary>Conserva in memoria l'audio già sintetizzato durante la visita.</summary>
+    /// <summary>
+    /// Cache statica in memoria degli AudioClip già sintetizzati da Azure Speech durante la visita:
+    /// evita di rifare richieste HTTP se il giocatore riascolta una risposta, e distrugge le clip al cambio scena.
+    /// </summary>
     internal static class FossilSpeechAudioCache
     {
+        // Dizionario testo risposta -> AudioClip generato da Azure TTS.
         static readonly Dictionary<string, AudioClip> clips = new(StringComparer.Ordinal);
         static bool hooksRegistered;
 
+        // Evento invocato prima di distruggere le clip così gli AudioSource possono fermarsi in sicurezza.
         internal static event Action Clearing;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -32,6 +37,7 @@ namespace FossilAR.Analysis
 
         static string NormalizeKey(string text) => string.IsNullOrWhiteSpace(text) ? null : text.Trim();
 
+        // Cerca una clip già sintetizzata per lo stesso testo di risposta.
         internal static bool TryGet(string text, out AudioClip clip)
         {
             RegisterLifecycleHooks();
@@ -48,6 +54,7 @@ namespace FossilAR.Analysis
             return true;
         }
 
+        // Salva in cache l'AudioClip generato per una risposta (sostituendo e distruggendo un'eventuale copia precedente).
         internal static void Store(string text, AudioClip clip)
         {
             RegisterLifecycleHooks();
@@ -61,6 +68,7 @@ namespace FossilAR.Analysis
             clips[key] = clip;
         }
 
+        // Notifica gli ascoltatori e distrugge tutte le clip audio per evitare memory leak al cambio scena.
         internal static void Clear()
         {
             Clearing?.Invoke();

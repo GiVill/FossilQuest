@@ -3,9 +3,13 @@ using FossilAR.AI;
 
 namespace FossilAR.Analysis
 {
-    // Ogni reperto conserva la propria conversazione in memoria fino alla fine della visita.
+    /// <summary>
+    /// Conserva in memoria lo storico della conversazione (domande e risposte) per un singolo reperto
+    /// fino alla fine della visita, e lo converte nella lista di LLMMessage richiesta da Groq.
+    /// </summary>
     public sealed class FossilDialogueHistory
     {
+        // Singolo scambio domanda-risposta salvato nella cronologia del reperto.
         public sealed class Exchange
         {
             public string Question { get; }
@@ -20,8 +24,12 @@ namespace FossilAR.Analysis
 
         readonly List<Exchange> exchanges = new List<Exchange>();
         readonly IReadOnlyList<Exchange> readOnlyExchanges;
+
+        // Elenco in sola lettura degli scambi da mostrare nella chat del pannello.
         public IReadOnlyList<Exchange> Exchanges => readOnlyExchanges;
+        // True dopo che il reperto ha ricevuto almeno la prima spiegazione introduttiva.
         public bool HasIntroduction => exchanges.Count > 0;
+        // Domanda implicita inviata automaticamente all'apertura della prima analisi.
         internal const string IntroductionPrompt =
             "Che cos'è questo ritrovamento? Che cosa ci racconta la sua forma?";
 

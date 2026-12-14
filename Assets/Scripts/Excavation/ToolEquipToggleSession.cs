@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using FossilAR.Locomotion;
 using FossilAR.UI.Shared;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
@@ -7,11 +8,15 @@ using UnityEngine.XR.Interaction.Toolkit.Interactors;
 
 namespace FossilAR.Excavation
 {
-    // Runtime-only lease of a hand's input mode. Tool handoffs share one lease,
-    // so an old tool's cleanup cannot overwrite a newly equipped tool's mode.
+    /// <summary>
+    /// Gestisce la presa "toggle" degli attrezzi da scavo sulla mano XR (un clic per impugnare,
+    /// un clic per rilasciare), nasconde il modello 3D del controller mentre lo strumento è in mano
+    /// e permette di parcheggiare temporaneamente gli attrezzi quando si apre un pannello UI modale.
+    /// </summary>
     [DisallowMultipleComponent, AddComponentMenu("")]
     public sealed class ToolEquipToggleSession : MonoBehaviour
     {
+        // Stato salvato di uno strumento parcheggiato mentre un pannello UI modale è aperto.
         private sealed class ParkedToolEntry
         {
             public XRBaseInputInteractor Hand;
@@ -27,26 +32,28 @@ namespace FossilAR.Excavation
 
         private static readonly List<ParkedToolEntry> ParkedTools = new();
 
-        XRBaseInputInteractor hand;
-        XRGrabInteractable owner;
-        ToolHoloHandVisual holoVisual;
-        XRBaseInputInteractor.InputTriggerType originalTrigger;
-        bool originalKeepSelected, leased;
-        int releasedFrame = -1;
+        private XRBaseInputInteractor hand;                         // Mano XR su cui è attiva la modalità Toggle.
+        private XRGrabInteractable owner;                           // Strumento attualmente equipaggiato in modalità Toggle.
+        private XRBaseInputInteractor.InputTriggerType originalTrigger; // Modalità Grip originale della mano da ripristinare.
+        private bool originalKeepSelected;
+        private bool leased;                                        // True finché la mano è in gestione Toggle.
+        private int releasedFrame = -1;                             // Frame in cui lo strumento è stato rilasciato.
+
+        // Riferimenti per nascondere il controller 3D senza disattivare il suo Animator.
+        private Transform controllerVisual;
+        private ControllerButtonHighlighter buttonHighlighter;
+        private readonly List<Renderer> hiddenControllerRenderers = new();
+        private bool controllerHidden;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics() => ParkedTools.Clear();
 
-        public static bool IsExcavationTool(XRGrabInteractable grab) =>
-            grab && (grab.GetComponent<ShovelTool>() ||
-                     grab.GetComponent<PickaxeTool>() ||
-                     grab.GetComponent<BrushTool>() ||
-                     grab.GetComponent<ToolGuidanceProfile>());
+        private static bool IsExcavationTool(XRGrabInteractable grab) =>
+            grab && (grab.GetComponent<ExcavationToolBase>() || grab.GetComponent<ToolGuidanceProfile>());
 
         /// <summary>
-        /// Temporarily parks any excavation tools currently held by the given hands while a modal UI
-        /// (such as the Fossil Analysis panel) is open. This frees NearFarInteractor's far UI ray
-        /// (which XRI disables while a Near-attached object is selected) and restores the controller visual.
+        /// Parcheggia temporaneamente gli attrezzi tenuti in mano mentre un pannello UI (es. Analisi)
+        /// è aperto, così il raggio UI del NearFarInteractor e il modello del controller tornano attivi.
         /// </summary>
         public static void ParkHeldToolsForUI(IEnumerable<XRBaseInteractor> hands)
         {
@@ -122,7 +129,7 @@ namespace FossilAR.Excavation
         }
 
         /// <summary>
-        /// Restores and re-equips any excavation tools parked by <see cref="ParkHeldToolsForUI"/>.
+        /// Ripristina e riafferra automaticamente gli attrezzi parcheggiati da <see cref="ParkHeldToolsForUI"/>.
         /// </summary>
         public static void RestoreParkedToolsFromUI()
         {
@@ -174,10 +181,13 @@ namespace FossilAR.Excavation
             }
         }
 
+        // Attiva la modalità Toggle sulla mano finché lo strumento è equipaggiato e nasconde la mesh del controller.
         public static ToolEquipToggleSession Acquire(XRBaseInputInteractor hand, XRGrabInteractable tool)
         {
             var session = hand.GetComponent<ToolEquipToggleSession>();
-            if (session == null) session = hand.gameObject.AddComponent<ToolEquipToggleSession>();
+            if (!session)
+                session = hand.gameObject.AddComponent<ToolEquipToggleSession>();
+
             session.enabled = true;
             if (!session.leased)
             {
@@ -186,52 +196,69 @@ namespace FossilAR.Excavation
                 session.originalKeepSelected = hand.keepSelectedTargetValid;
                 session.leased = true;
             }
+
             session.owner = tool;
             session.releasedFrame = -1;
             hand.selectActionTrigger = XRBaseInputInteractor.InputTriggerType.Toggle;
             hand.keepSelectedTargetValid = true;
 
-            session.holoVisual = ToolHoloHandVisual.GetOrCreate(hand);
-            if (session.holoVisual && tool)
-                session.holoVisual.Show();
+            if (tool)
+                session.HideControllerMesh();
 
             return session;
         }
 
+        // Segnala il rilascio dello strumento e riaccende subito il modello 3D del controller.
         public void Release(XRGrabInteractable tool)
         {
-            if (!leased || !ReferenceEquals(owner, tool)) return;
+            if (!leased || !ReferenceEquals(owner, tool))
+                return;
+
             owner = null;
             releasedFrame = Time.frameCount;
-            if (holoVisual)
-                holoVisual.Hide();
+            RestoreControllerMesh();
         }
 
-        void LateUpdate()
+        private void LateUpdate()
         {
-            if (!leased) return;
-            if (hand == null || !hand.isActiveAndEnabled) { Restore(); return; }
-            if (owner != null && hand.interactablesSelected.Contains(owner)) return;
-            if (releasedFrame < 0) releasedFrame = Time.frameCount;
-            owner = null;
-            if (holoVisual)
-                holoVisual.Hide();
-            // Another ordinary object can be selected programmatically during a
-            // handoff. Restore its normal input immediately in that case.
-            if (hand.hasSelection) { Restore(); return; }
-            // Restoring StateChange on the drop-press frame would reactivate
-            // selection and could instantly pick the tool up again. Keep XRI's
-            // inactive Toggle state until that physical press has been released.
-            if (Time.frameCount > releasedFrame && !hand.logicalSelectState.isPerformed &&
-                !hand.logicalSelectState.wasPerformedThisFrame)
+            if (!leased)
+                return;
+
+            if (!hand || !hand.isActiveAndEnabled)
+            {
                 Restore();
+                return;
+            }
+
+            if (owner && hand.interactablesSelected.Contains(owner))
+                return;
+
+            if (releasedFrame < 0)
+                releasedFrame = Time.frameCount;
+            owner = null;
+            RestoreControllerMesh();
+
+            if (hand.hasSelection)
+            {
+                Restore();
+                return;
+            }
+
+            // Attende il rilascio fisico del tasto Grip prima di ripristinare la modalità originale,
+            // per evitare che la mano riafferri immediatamente lo strumento nello stesso frame.
+            if (Time.frameCount > releasedFrame &&
+                !hand.logicalSelectState.isPerformed &&
+                !hand.logicalSelectState.wasPerformedThisFrame)
+            {
+                Restore();
+            }
         }
 
-        void Restore()
+        // Ripristina la modalità Grip originale della mano e la visibilità del controller.
+        private void Restore()
         {
-            if (holoVisual)
-                holoVisual.Hide();
-            if (leased && hand != null)
+            RestoreControllerMesh();
+            if (leased && hand)
             {
                 hand.selectActionTrigger = originalTrigger;
                 hand.keepSelectedTargetValid = originalKeepSelected;
@@ -242,7 +269,52 @@ namespace FossilAR.Excavation
             releasedFrame = -1;
         }
 
-        void OnDisable() { Restore(); }
-        void OnDestroy() { Restore(); }
+        // Nasconde i Renderer del modello 3D del controller per evitare compenetrazioni col manico dell'attrezzo.
+        private void HideControllerMesh()
+        {
+            if (!hand)
+                return;
+
+            if (!controllerVisual)
+            {
+                buttonHighlighter = ControllerButtonHighlighter.ResolveForInteractor(hand);
+                controllerVisual = buttonHighlighter ? buttonHighlighter.VisualRoot : null;
+            }
+
+            if (buttonHighlighter)
+                buttonHighlighter.SetSuppressed(true);
+
+            if (controllerHidden || !controllerVisual)
+                return;
+
+            hiddenControllerRenderers.Clear();
+            // Spegne solo i Renderer così l'Animator del controller resta attivo e non blocca i tasti.
+            foreach (var r in controllerVisual.GetComponentsInChildren<Renderer>(true))
+            {
+                if (!r || !r.enabled)
+                    continue;
+                r.enabled = false;
+                hiddenControllerRenderers.Add(r);
+            }
+            controllerHidden = true;
+        }
+
+        private void RestoreControllerMesh()
+        {
+            if (controllerHidden)
+            {
+                for (int i = 0; i < hiddenControllerRenderers.Count; i++)
+                    if (hiddenControllerRenderers[i])
+                        hiddenControllerRenderers[i].enabled = true;
+                hiddenControllerRenderers.Clear();
+                controllerHidden = false;
+            }
+
+            if (buttonHighlighter)
+                buttonHighlighter.SetSuppressed(false);
+        }
+
+        private void OnDisable() => Restore();
+        private void OnDestroy() => Restore();
     }
 }

@@ -4,6 +4,10 @@ using UnityEngine;
 
 namespace FossilAR.Excavation
 {
+    /// <summary>
+    /// Gestisce la transizione visiva di uno strato di terra: mostra una superficie integra unica
+    /// finché lo strato è intatto e passa alle zolle crepate al primo colpo di pala o all'apertura dello strato.
+    /// </summary>
     internal sealed class SoilLayerVisuals
     {
         private readonly GameObject intact;
@@ -15,6 +19,7 @@ namespace FossilAR.Excavation
             this.clods = clods;
         }
 
+        // Prepara lo strato mostrando la mesh integra unica e nascondendo i renderer delle singole zolle.
         public static SoilLayerVisuals Prepare(Transform layerRoot, List<MeshCollider> clods)
         {
             Transform intact = null;
@@ -64,6 +69,7 @@ namespace FossilAR.Excavation
             return new SoilLayerVisuals(intact.gameObject, visuals);
         }
 
+        // Nasconde la superficie integra e sostituisce le singole zolle con la loro variante crepata.
         public void RevealCracks()
         {
             intact.SetActive(false);

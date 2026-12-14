@@ -4,6 +4,10 @@ using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 namespace FossilAR.Excavation
 {
+    /// <summary>
+    /// Collega all'avvio gli attrezzi da scavo ai rispettivi slot sul rastrello tramite ExcavationDropRecovery,
+    /// così rilasciandoli vicino al supporto tornano agganciati al proprio posto.
+    /// </summary>
     [DisallowMultipleComponent]
     public sealed class ExcavationToolRack : MonoBehaviour
     {

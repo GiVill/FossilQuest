@@ -4,13 +4,19 @@ using UnityEngine;
 
 namespace FossilAR.AI
 {
+    /// <summary>
+    /// Punto di accesso principale per interrogare la guida IA: costruisce la lista messaggi
+    /// (system prompt + scheda reperto + storico + domanda) e delega l'invio a GroqClient.
+    /// </summary>
     [DisallowMultipleComponent, RequireComponent(typeof(GroqClient))]
     public sealed class LLMManager : MonoBehaviour
     {
         [SerializeField] AISettings settings = new AISettings();
         public AISettings Settings => settings;
-        GroqClient groqClient;
-        int requestVersion;
+
+        GroqClient groqClient;          // Client HTTP Groq sullo stesso GameObject.
+        int requestVersion;             // Contatore per scartare callback di richieste annullate.
+
         public bool IsBusy => groqClient && groqClient.IsBusy;
         public bool LastAnalysisSucceeded { get; private set; }
         public string LastDiagnostic { get; private set; } = "Nessun test eseguito.";

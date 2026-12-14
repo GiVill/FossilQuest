@@ -19,13 +19,18 @@ namespace FossilAR.Triceratops
         Hindleg_R
     }
 
+    /// <summary>
+    /// Singolo pezzo osseo del Triceratopo (8 in totale). Gestisce la presa XR centrata,
+    /// la disponibilità per l'analisi IA (solo quando è pulito) e la breve finestra di rilascio
+    /// entro cui TriceratopsStation può agganciarlo al suo TriceratopsSocket.
+    /// </summary>
     [DisallowMultipleComponent]
     [RequireComponent(typeof(Rigidbody), typeof(XRGrabInteractable))]
     public sealed class FossilAssemblyPiece : MonoBehaviour, IFossilAnalysisTarget
     {
-        private const float ReleaseSettleTime = .08f;
-        private const float ReleaseWindow = .8f;
-        private static readonly List<FossilAssemblyPiece> activePieces = new();
+        private const float ReleaseSettleTime = .08f; // Attesa minima dopo il rilascio XR prima di valutare l'aggancio.
+        private const float ReleaseWindow = .8f;      // Durata massima dopo il rilascio entro cui il pezzo può agganciarsi.
+        private static readonly List<FossilAssemblyPiece> activePieces = new(); // Elenco dei pezzi attivi controllati dalla stazione.
 
         [SerializeField] private FossilPartId partId;
         [SerializeField] private FossilAnalysisProfile analysisProfile;
@@ -34,12 +39,12 @@ namespace FossilAR.Triceratops
 
         private XRGrabInteractable grab;
         private Rigidbody body;
-        private CleanableFossil cleanable;
-        private FossilDialogueHistory dialogue;
-        private bool hasBeenHeld;
-        private bool pendingRelease;
-        private bool analysisHeld;
-        private float releasedAt;
+        private CleanableFossil cleanable;            // Se presente, impedisce analisi e montaggio finché resta sporco.
+        private FossilDialogueHistory dialogue;       // Storico chat IA dedicato a questo singolo pezzo.
+        private bool hasBeenHeld;                     // Evita agganci automatici all'avvio prima che il giocatore lo tocchi.
+        private bool pendingRelease;                  // True dopo un rilascio valido da parte del giocatore.
+        private bool analysisHeld;                    // True mentre il pezzo è custodito dal pannello Analisi.
+        private float releasedAt;                     // Istante dell'ultimo rilascio XR.
 
         internal static IReadOnlyList<FossilAssemblyPiece> ActivePieces => activePieces;
         public FossilPartId PartId => partId;
