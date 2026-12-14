@@ -10,18 +10,23 @@ namespace FossilAR.Excavation
         Cleared
     }
 
+    /// <summary>
+    /// Componente agganciato a un singolo grumo di terra sopra un fossile.
+    /// Trasforma la mesh iniziale in un DirtVolume scavabile col pennello e aggiorna
+    /// la mesh a schermo finché non supera la soglia di pulizia automatica.
+    /// </summary>
     [DisallowMultipleComponent]
     public sealed class DirtClump : MonoBehaviour
     {
-        private const int VolumeResolution = 48;
-        private const float MeshUpdateInterval = .05f;
-        private static readonly List<DirtClump> activeClumps = new();
+        private const int VolumeResolution = 48;        // Risoluzione lungo il lato maggiore della griglia voxel.
+        private const float MeshUpdateInterval = 0.05f; // Intervallo minimo (20 Hz) tra due rigenerazioni della mesh.
+        private static readonly List<DirtClump> activeClumps = new(); // Registro dei grumi attivi consultati da BrushTool.
 
-        private CleanableFossil owner;
-        private BuriedFossil buried;
-        private Transform blockTransform;
-        private Mesh runtimeMesh;
-        private DirtVolume volume;
+        private CleanableFossil owner;      // Reperto genitore a cui notificare la pulizia completa.
+        private BuriedFossil buried;        // Se presente, impedisce di spazzolare il grumo finché è sepolto.
+        private Transform blockTransform;   // Transform della mesh per convertire la punta del pennello in spazio locale.
+        private Mesh runtimeMesh;           // Copia dinamica della mesh rigenerata da DirtVolume.
+        private DirtVolume volume;          // Struttura dati voxel + Surface Nets.
         private bool initialized;
         private bool meshNeedsUpdate;
         private float nextMeshUpdate;

@@ -1,150 +1,83 @@
 using System;
-using Unity.XR.CoreUtils;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
-using UnityEngine.XR.Interaction.Toolkit.Interactables;
-using UnityEngine.XR.Interaction.Toolkit.Interactors;
 
 namespace FossilAR.Excavation
 {
-    [DisallowMultipleComponent, RequireComponent(typeof(XRGrabInteractable))]
-    public sealed class ShovelTool : MonoBehaviour
+    /// <summary>
+    /// Pala da scavo: affondando la punta in una zolla dello strato aperto la scava e carica la lama;
+    /// inclinando la pala scarica la terra prima di poter scavare di nuovo.
+    /// </summary>
+    public sealed class ShovelTool : ExcavationToolBase
     {
-        public event Action<Vector3, int> Scooped;
-        public event Action<Vector3, int> Dumped;
-        public event Action FullBladeBlocked;
+        // Eventi ascoltati da ShovelAudio e dai suggerimenti UI.
+        public event Action<Vector3, int> Scooped;      // Posizione di scavo e indice strato (0..2).
+        public event Action<Vector3, int> Dumped;       // Posizione di scarico e indice strato (0..2).
+        public event Action FullBladeBlocked;           // Invocato se il giocatore prova a scavare con la pala già piena.
 
         public bool IsLoaded => loadedLayer >= 0;
 
         [Header("Riferimenti")]
         [SerializeField] private StratifiedDigSite digSite;
         [SerializeField] private Transform tip;
-        [SerializeField] private bool toggleEquip = true;
 
         [Header("Scavo")]
         [Tooltip("Percentuale dell'altezza della zolla che la punta deve penetrare.")]
         [SerializeField, Range(1f, 50f)] private float penetrationPercent = 10f;
 
-        private const float EquipSettleTime = .22f;
-        private const float MinimumLoadedTime = .16f;
-        private const float DumpAngle = 58f;
-        private const float MinimumTiltFromLoading = 22f;
-        private const float FullBladeReminderDelay = .45f;
-        private const float FullBladeReminderCooldown = .85f;
+        private const float MinimumLoadedTime = 0.16f;        // Tempo minimo prima di poter scaricare la terra appena raccolta.
+        private const float DumpAngle = 58f;                  // Inclinazione minima della lama rispetto alla verticale per scaricare.
+        private const float MinimumTiltFromLoading = 22f;     // Rotazione minima rispetto alla posa di carico per evitare scarichi involontari.
+        private const float FullBladeReminderDelay = 0.45f;
+        private const float FullBladeReminderCooldown = 0.85f;
 
-        private XRGrabInteractable grab;
-        private XRBaseInputInteractor hand;
-        private ToolEquipToggleSession equipSession;
-        private ShovelSoilEffects soilEffects;
-        private Transform rig;
-        private Vector3 previousLocalTip;
-        private Quaternion previousRigRotation;
-        private Vector3 bladeUpAtLoading;
-        private float canDigAt;
-        private float loadedAt;
-        private float lastFullReminderAt;
-        private bool hasPrevious;
-        private int loadedLayer = -1;
+        private ShovelSoilEffects soilEffects;                // Gestisce il mucchietto sulla lama, particelle e cumulo a terra.
+        private Vector3 bladeUpAtLoading;                     // Direzione "alto" della lama al momento dello scavo.
+        private float loadedAt;                               // Istante in cui la pala è stata caricata.
+        private float lastFullReminderAt;                     // Ultimo avviso "lama piena" inviato.
+        private int loadedLayer = -1;                         // Strato di terra sulla lama (-1 = pala vuota).
+
+        protected override Transform ToolTip => tip;
+        protected override float EquipSettleTime => 0.22f;
 
         private Vector3 BladeUp => soilEffects ? soilEffects.BladeUp : transform.up;
 
-        private void Reset()
-        {
-            tip = transform.Find("Shovel_Tip");
-        }
+        private void Reset() => tip = transform.Find("Shovel_Tip");
 
-        private void Awake()
+        protected override void OnToolAwake()
         {
-            grab = GetComponent<XRGrabInteractable>();
-            ExcavationDropRecovery.IgnoreGrabbableCollisions(gameObject);
-            if (TryGetComponent<Rigidbody>(out var body))
-                ExcavationDropRecovery.Protect(body, grab);
             soilEffects = GetComponent<ShovelSoilEffects>();
             if (!soilEffects && transform.Find(ShovelSoilEffects.LoadAnchorName))
                 soilEffects = gameObject.AddComponent<ShovelSoilEffects>();
         }
 
-        private void OnEnable()
+        protected override void OnToolEquipped()
         {
-            grab.selectEntered.AddListener(OnSelected);
-            grab.selectExited.AddListener(OnReleased);
-            foreach (var selector in grab.interactorsSelecting)
-            {
-                if (selector is XRBaseInputInteractor input)
-                {
-                    BeginHolding(input);
-                    break;
-                }
-            }
-        }
-
-        private void OnDisable()
-        {
-            grab.selectEntered.RemoveListener(OnSelected);
-            grab.selectExited.RemoveListener(OnReleased);
-            StopHolding();
-        }
-
-        private void OnSelected(SelectEnterEventArgs args)
-        {
-            if (!hand && args.interactorObject is XRBaseInputInteractor input)
-                BeginHolding(input);
-        }
-
-        private void BeginHolding(XRBaseInputInteractor input)
-        {
-            hand = input;
-            var origin = input.GetComponentInParent<XROrigin>();
-            rig = origin ? origin.transform : null;
-            if (toggleEquip)
-                equipSession = ToolEquipToggleSession.Acquire(input, grab);
-            // Aspetta che la pala si assesti nella mano prima di leggere il gesto.
-            canDigAt = Time.time + EquipSettleTime;
             lastFullReminderAt = float.NegativeInfinity;
-            hasPrevious = false;
         }
 
-        private void OnReleased(SelectExitEventArgs args)
+        protected override void OnToolReleased(SelectExitEventArgs args)
         {
-            if (!ReferenceEquals(args.interactorObject, hand))
-                return;
-
+            // Se il giocatore lascia la pala mentre è carica, scarica la terra nel punto attuale.
             if (!args.isCanceled && IsLoaded && tip)
                 DumpLoad();
-
-            StopHolding();
         }
 
-        private void StopHolding()
-        {
-            if (equipSession)
-                equipSession.Release(grab);
-            equipSession = null;
-            hand = null;
-            rig = null;
-            hasPrevious = false;
-            ClearLoad();
-        }
+        protected override void OnToolStoppedHolding() => ClearLoad();
 
-        // A pala vuota cerca una zolla sotto la punta e scava appena raggiunge la profondità richiesta.
-        // A pala carica controlla lo scarico, così il giocatore deve svuotarla prima di scavare ancora.
-        private void LateUpdate()
+        // A pala vuota controlla l'affondo verso il basso su una zolla scavabile;
+        // a pala carica controlla l'inclinazione per scaricare la terra.
+        protected override void OnToolTick(float deltaTime)
         {
-            if (!hand || !hand.isActiveAndEnabled || !grab.isSelected || !tip ||
-                Time.time < canDigAt)
-            {
-                hasPrevious = false;
-                return;
-            }
-
             if (IsLoaded)
             {
                 UpdateLoadedBlade();
                 return;
             }
 
-            // Il sito cambia la zolla. La pala si riempie solo se lo scavo riesce.
-            if (TipMovedDown() && digSite &&
+            if (TrySampleTipMotion(out _, out _, out var motion, out _) &&
+                motion.y < 0f &&
+                digSite &&
                 digSite.TryFindDiggableClod(tip.position, penetrationPercent, out var hit) &&
                 digSite.TryScoop(hit.collider, out int layer))
             {
@@ -152,35 +85,15 @@ namespace FossilAR.Excavation
             }
         }
 
-        // Confronta la punta con la sua posizione nel frame precedente rispetto al rig.
-        // Serve a distinguere l'affondo fatto con la mano dal movimento prodotto dallo stick.
-        private bool TipMovedDown()
-        {
-            var position = tip.position;
-            var previousWorld = rig ? rig.TransformPoint(previousLocalTip) : previousLocalTip;
-            var rigRotation = rig ? rig.rotation : Quaternion.identity;
-            var motion = position - previousWorld;
-            float deltaTime = Time.deltaTime;
-            // Scarta i salti di posizione e le rotazioni brusche del rig.
-            bool valid = hasPrevious && deltaTime > 0f && deltaTime <= .15f &&
-                motion.sqrMagnitude <= .25f && Quaternion.Angle(previousRigRotation, rigRotation) < 15f;
-
-            previousLocalTip = rig ? rig.InverseTransformPoint(position) : position;
-            previousRigRotation = rigRotation;
-            hasPrevious = true;
-            return valid && motion.y < 0f;
-        }
-
-        // Memorizza lo strato raccolto e l'orientamento della lama, usato poi per riconoscere lo scarico.
-        // Mostra la terra sulla pala e segnala lo scavo riuscito a suoni e suggerimenti.
+        // Carica lo strato sulla lama, registra l'orientamento iniziale e avvia effetti visivi e aptici.
         private void FillBlade(int layer, RaycastHit hit)
         {
             loadedLayer = layer;
             loadedAt = Time.time;
             bladeUpAtLoading = BladeUp;
-            hasPrevious = false;
+            ResetTipTracking();
 
-            hand.SendHapticImpulse(.22f, .045f);
+            SendHaptic(0.22f, 0.045f);
             if (soilEffects)
             {
                 soilEffects.ShowLoad(layer);
@@ -190,8 +103,8 @@ namespace FossilAR.Excavation
             Scooped?.Invoke(hit.point, layer);
         }
 
-        // Svuota la pala quando il giocatore la inclina rispetto alla posizione di carico.
-        // Se prova invece a scavare con la lama piena, invia un breve avviso.
+        // Svuota la pala quando viene inclinata oltre la soglia rispetto alla posa di carico;
+        // se il giocatore prova a scavare ancora a lama piena, invia un breve promemoria.
         private void UpdateLoadedBlade()
         {
             float now = Time.time;
@@ -200,7 +113,7 @@ namespace FossilAR.Excavation
                 Vector3.Angle(Vector3.up, bladeUp) >= DumpAngle &&
                 Vector3.Angle(bladeUpAtLoading, bladeUp) >= MinimumTiltFromLoading)
             {
-                hand.SendHapticImpulse(.09f, .025f);
+                SendHaptic(0.09f, 0.025f);
                 DumpLoad();
                 return;
             }
@@ -211,11 +124,11 @@ namespace FossilAR.Excavation
                 return;
 
             lastFullReminderAt = now;
-            hand.SendHapticImpulse(.05f, .02f);
+            SendHaptic(0.05f, 0.02f);
             FullBladeBlocked?.Invoke();
         }
 
-        // Scarica la terra dalla lama, libera la pala per il prossimo scavo e notifica lo scarico.
+        // Scarica la terra dalla lama, attiva particelle/cumulo a terra e libera la pala per lo scavo successivo.
         private void DumpLoad()
         {
             int layer = loadedLayer;
@@ -236,8 +149,8 @@ namespace FossilAR.Excavation
             if (!tip)
                 return;
 
-            Gizmos.color = new Color(.25f, .9f, .45f, .9f);
-            Gizmos.DrawWireSphere(tip.position, .016f);
+            Gizmos.color = new Color(0.25f, 0.9f, 0.45f, 0.9f);
+            Gizmos.DrawWireSphere(tip.position, 0.016f);
         }
     }
 }

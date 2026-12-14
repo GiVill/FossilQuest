@@ -4,7 +4,10 @@ using UnityEngine;
 
 namespace FossilAR.Triceratops
 {
-    // Dopo il ruggito anima respiro, testa e coda a partire dalla posa in piedi.
+    /// <summary>
+    /// Animazione procedurale a riposo del Triceratopo: si attiva al termine di TriceratopsReward
+    /// e applica oscillazioni sinusoidali a respiro, collo/testa e segmenti della coda con ingresso graduale.
+    /// </summary>
     [DisallowMultipleComponent, RequireComponent(typeof(TriceratopsReward))]
     public sealed class TriceratopsIdle : MonoBehaviour
     {
@@ -30,6 +33,7 @@ namespace FossilAR.Triceratops
         [SerializeField, Min(2f)] private float minSoundInterval = 10f;
         [SerializeField, Min(3f)] private float maxSoundInterval = 18f;
 
+        // Posa di riposo di un singolo osso catturata alla fine dell'animazione di ruggito.
         private struct BoneRest
         {
             public Transform Transform;
@@ -37,21 +41,20 @@ namespace FossilAR.Triceratops
         }
 
         private TriceratopsReward reward;
-        private BoneRest neckBone;
-        private BoneRest headTopBone;
-        private BoneRest headBotBone;
-        private readonly List<BoneRest> tailBones = new(5);
+        private BoneRest neckBone;                      // Osso del collo (oscilla con respiro e sguardo).
+        private BoneRest headTopBone;                   // Parte superiore del cranio.
+        private BoneRest headBotBone;                   // Mandibola (si apre leggermente col respiro).
+        private readonly List<BoneRest> tailBones = new(5); // Segmenti della coda in ordine dalla base alla punta.
 
-        private Transform modelRoot;
-        private Vector3 restRightLocal;
-        private float idleStartedAt;
-        private float nextSoundAt;
+        private Transform modelRoot;                    // Root del modello animato su cui calcolare gli assi su/destra.
+        private Vector3 restRightLocal;                 // Asse "destra" locale ricavato dalla direzione coda -> testa.
+        private float idleStartedAt;                    // Istante di avvio dell'idle (per il blend-in graduale).
+        private float nextSoundAt;                      // Istante del prossimo suono leggero in idle.
         private bool idleActive;
 
         private void OnEnable()
         {
             reward = GetComponent<TriceratopsReward>();
-
             if (reward)
                 reward.RewardFinished += HandleRewardFinished;
         }
@@ -60,11 +63,10 @@ namespace FossilAR.Triceratops
         {
             if (reward)
                 reward.RewardFinished -= HandleRewardFinished;
-
             idleActive = false;
         }
 
-        // Salva la posa finale del ruggito e avvia l'ingresso graduale nei movimenti a riposo.
+        // Cattura la posa finale del ruggito come posa di riposo e avvia l'animazione idle.
         private void HandleRewardFinished()
         {
             if (!reward || !reward.AnimatedModel)
@@ -76,34 +78,42 @@ namespace FossilAR.Triceratops
             idleActive = neckBone.Transform || headTopBone.Transform || tailBones.Count > 0;
         }
 
-        // Applica alle ossa le rotazioni calcolate da TriceratopsIdleMotion.
+        // Calcola le onde di respiro, sguardo e coda e le applica sopra la posa di riposo delle ossa.
         private void LateUpdate()
         {
             if (!idleActive || !modelRoot || !modelRoot.gameObject.activeInHierarchy)
                 return;
 
             float elapsed = Time.time - idleStartedAt;
-            var pose = TriceratopsIdleMotion.Evaluate(
-                elapsed,
-                blendInDuration,
-                breathFrequencyHz,
-                lookFrequencyHz,
-                tailFrequencyHz,
-                breathAmplitudeDegrees,
-                lookAmplitudeDegrees);
-
-            Vector3 up = modelRoot.up;
-            Vector3 right = modelRoot.TransformDirection(restRightLocal).normalized;
-
-            ApplyBoneDelta(neckBone, up, right, pose.NeckYaw, pose.NeckPitch);
-            ApplyBoneDelta(headTopBone, up, right, pose.HeadYaw, pose.HeadPitch);
-            ApplyBoneDelta(headBotBone, up, right, pose.HeadYaw, pose.HeadPitch + pose.JawPitch);
-
-            for (int i = 0; i < tailBones.Count; i++)
+            float weight = ComputeBlendWeight(elapsed);
+            if (weight > 0f)
             {
-                float yaw = TriceratopsIdleMotion.EvaluateTailSegmentYaw(
-                    pose.TailPhaseRadians, i, tailSegmentAmplitudeDegrees, pose.BlendWeight);
-                ApplyBoneDelta(tailBones[i], up, right, yaw, 0f);
+                float twoPi = Mathf.PI * 2f;
+                float breathWave = Mathf.Sin(twoPi * breathFrequencyHz * elapsed);
+                // Due frequenze sovrapposte rendono il movimento della testa meno meccanico.
+                float lookWave = 0.65f * Mathf.Sin(twoPi * lookFrequencyHz * elapsed)
+                               + 0.35f * Mathf.Sin(twoPi * lookFrequencyHz * 0.43f * elapsed + 1.1f);
+
+                float neckPitch = breathWave * breathAmplitudeDegrees * weight;
+                float headPitch = -breathWave * (breathAmplitudeDegrees * 0.55f) * weight;
+                float jawPitch = (0.5f + 0.5f * breathWave) * (breathAmplitudeDegrees * 1.1f) * weight;
+                float neckYaw = lookWave * (lookAmplitudeDegrees * 0.48f) * weight;
+                float headYaw = lookWave * (lookAmplitudeDegrees * 0.52f) * weight;
+
+                Vector3 up = modelRoot.up;
+                Vector3 right = modelRoot.TransformDirection(restRightLocal).normalized;
+
+                ApplyBoneDelta(neckBone, up, right, neckYaw, neckPitch);
+                ApplyBoneDelta(headTopBone, up, right, headYaw, headPitch);
+                ApplyBoneDelta(headBotBone, up, right, headYaw, headPitch + jawPitch);
+
+                // Ogni segmento della coda è sfasato rispetto al precedente per propagare l'onda.
+                float tailPhase = twoPi * tailFrequencyHz * elapsed;
+                for (int i = 0; i < tailBones.Count; i++)
+                {
+                    float yaw = Mathf.Sin(tailPhase - i * 0.55f) * tailSegmentAmplitudeDegrees * weight;
+                    ApplyBoneDelta(tailBones[i], up, right, yaw, 0f);
+                }
             }
 
             if (idleSoundCue && idleSoundCue.HasClip && Time.time >= nextSoundAt)
@@ -113,7 +123,19 @@ namespace FossilAR.Triceratops
             }
         }
 
-        // Trova le ossa per nome e usa la direzione dalla coda alla testa come riferimento.
+        // Curva smoothstep (0 -> 1) per far entrare gradualmente il movimento idle senza scatti.
+        private float ComputeBlendWeight(float elapsed)
+        {
+            if (elapsed <= 0f)
+                return 0f;
+            if (blendInDuration <= 0f)
+                return 1f;
+
+            float t = Mathf.Clamp01(elapsed / blendInDuration);
+            return t * t * (3f - 2f * t);
+        }
+
+        // Individua le ossa dello scheletro per nome e ricava l'asse laterale (destra) dalla linea coda -> testa.
         private void CaptureStandingPose(Transform root)
         {
             modelRoot = root;
@@ -154,7 +176,7 @@ namespace FossilAR.Triceratops
                 LocalRotation = bone ? bone.localRotation : Quaternion.identity
             };
 
-        // Parte dalla rotazione salvata per evitare che i movimenti si accumulino fra i frame.
+        // Applica la rotazione a partire dalla posa salvata per non accumulare errori tra frame.
         private static void ApplyBoneDelta(BoneRest bone, Vector3 worldUp, Vector3 worldRight, float yawDeg, float pitchDeg)
         {
             if (!bone.Transform || !bone.Transform.parent)
@@ -165,17 +187,15 @@ namespace FossilAR.Triceratops
             bone.Transform.rotation = delta * baseWorld;
         }
 
-        // Riproduce il suono 3D dalla testa, con il collo come riferimento di riserva.
+        // Riproduce il suono leggero in 3D dalla testa del Triceratopo (o dal collo come fallback).
         private void PlayIdleSound()
         {
             Vector3 pos = headTopBone.Transform ? headTopBone.Transform.position :
                           neckBone.Transform ? neckBone.Transform.position : transform.position;
-            var player = SoundEffectPlayer.Resolve(soundPlayer);
-            if (player)
-                player.Play(idleSoundCue, pos);
+            SoundEffectPlayer.PlayAt(idleSoundCue, pos, soundPlayer);
         }
 
-        // Il primo suono arriva prima. I successivi sono distanziati nell'intervallo dell'Inspector.
+        // Pianifica il prossimo suono in idle a un intervallo casuale (il primo arriva leggermente prima).
         private void ScheduleNextIdleSound(bool initial)
         {
             float min = Mathf.Max(2f, minSoundInterval);
@@ -187,11 +207,8 @@ namespace FossilAR.Triceratops
         private static Transform FindBoneByName(Transform[] bones, string targetName)
         {
             foreach (var bone in bones)
-            {
                 if (bone.name == targetName)
                     return bone;
-            }
-
             return null;
         }
     }

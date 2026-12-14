@@ -8,27 +8,29 @@ using UnityEngine.Networking;
 
 namespace FossilAR.AI
 {
+    /// <summary>
+    /// Client HTTP verso l'API Chat Completions di Groq.
+    /// Invia i messaggi serializzati da GroqJson, legge la risposta e gestisce timeout, errori e annullamento.
+    /// </summary>
     public sealed class GroqClient : MonoBehaviour
     {
-        private AISettings Settings => GetComponent<LLMManager>()?.Settings;
-        const string ApiUrl = "https://api.groq.com/openai/v1/chat/completions";
-        const string ProviderName = "Groq";
+        private const string ApiUrl = "https://api.groq.com/openai/v1/chat/completions";
 
-        UnityWebRequest activeRequest;
-        double lastDurationSeconds;
-        long lastHttpCode;
-        int lastInputTokens = -1;
-        int lastOutputTokens = -1;
+        private AISettings Settings => GetComponent<LLMManager>()?.Settings;
+        private UnityWebRequest activeRequest;  // Richiesta HTTP attualmente in corso (null se libero).
+        private double lastDurationSeconds;     // Durata dell'ultima richiesta (diagnostica Inspector).
+        private long lastHttpCode;              // Codice HTTP dell'ultima risposta.
+        private int lastInputTokens = -1;       // Token di ingresso consumati (-1 se non forniti).
+        private int lastOutputTokens = -1;      // Token generati dal modello (-1 se non forniti).
 
         public bool IsBusy => activeRequest != null;
+        public bool HasApiKey => !string.IsNullOrWhiteSpace(EffectiveApiKey);
         public string LastRequestStatistics => "HTTP " + lastHttpCode + " · " + lastDurationSeconds.ToString("F2") + " s" +
             (lastInputTokens >= 0 ? " · token ingresso: " + lastInputTokens + ", uscita: " + lastOutputTokens : "");
 
         private string EffectiveApiKey => Settings?.GetGroqApiKey() ?? "";
-        public bool HasApiKey => !string.IsNullOrWhiteSpace(EffectiveApiKey);
 
-        // Verifica chiave, modello e messaggi prima di aprire la connessione.
-        // Lascia terminare la richiesta in corso prima di accettarne un'altra.
+        // Valida stato, chiave e modello, poi avvia la chiamata POST asincrona verso Groq.
         internal void SendChat(List<LLMMessage> messages, Action<string, bool> onComplete)
         {
             if (IsBusy)
@@ -65,8 +67,7 @@ namespace FossilAR.AI
             StartCoroutine(PostRequest(model, apiKey, messages, onComplete));
         }
 
-        // Invia la cronologia a Groq, misura la richiesta e restituisce al chiamante testo ed esito.
-        // Il pannello e l'eventuale lettura vocale vengono gestiti da chi riceve il risultato.
+        // Esegue la POST JSON verso Groq, estrae il testo di risposta e registra tempi/token.
         private IEnumerator PostRequest(string model, string apiKey, List<LLMMessage> messages, Action<string, bool> onComplete)
         {
             using var request = new UnityWebRequest(ApiUrl, UnityWebRequest.kHttpVerbPOST);
@@ -89,7 +90,7 @@ namespace FossilAR.AI
                     : null;
                 succeeded = !string.IsNullOrWhiteSpace(answer);
                 if (!succeeded)
-                    answer = ReadError(request.responseCode, GroqJson.ReadErrorDetail(response), apiKey);
+                    answer = FormatError(request.responseCode, GroqJson.ReadErrorDetail(response), apiKey);
 
                 lastHttpCode = request.responseCode;
                 lastDurationSeconds = timer.Elapsed.TotalSeconds;
@@ -102,20 +103,30 @@ namespace FossilAR.AI
             }
             finally
             {
-                // Il chiamante può avviare un'altra richiesta appena riceve il risultato.
+                // Libera lo stato prima della callback così il chiamante può avviare subito un'altra richiesta.
                 activeRequest = null;
             }
 
             onComplete?.Invoke(answer, succeeded);
         }
 
-        // Aggiunge al messaggio per il giocatore il dettaglio di Groq, dopo aver rimosso eventuali chiavi.
-        private static string ReadError(long code, string detail, string requestKey)
+        // Converte il codice HTTP e l'eventuale dettaglio di Groq in un messaggio sicuro per l'utente.
+        private static string FormatError(long code, string detail, string requestKey)
         {
-            string message = DescribeError(code);
+            string message = code switch
+            {
+                0 => "Connessione assente o timeout. Riprova la domanda.",
+                200 => "Groq: risposta vuota o non leggibile. Riprova.",
+                401 or 403 => "Chiave Groq non valida, scaduta o priva di permessi.",
+                429 => "Limite Groq raggiunto. Attendi e riprova.",
+                502 or 503 or 504 => "Groq: servizio temporaneamente non disponibile. Riprova.",
+                _ => $"Errore Groq HTTP {code}. Controlla modello e connessione."
+            };
+
             if (string.IsNullOrWhiteSpace(detail))
                 return message;
 
+            // Oscura sempre eventuali chiavi API prima di mostrare il dettaglio tecnico.
             if (!string.IsNullOrEmpty(requestKey))
                 detail = detail.Replace(requestKey, "[chiave rimossa]");
             detail = Regex.Replace(detail, @"gsk_[A-Za-z0-9_-]+", "[chiave rimossa]");
@@ -125,21 +136,7 @@ namespace FossilAR.AI
             return string.IsNullOrWhiteSpace(detail) ? message : message + "\n" + detail;
         }
 
-        private static string DescribeError(long code) => code switch
-        {
-            0 => "Connessione assente o timeout. Riprova la domanda.",
-            200 => ProviderName + ": risposta vuota o non leggibile. Riprova.",
-            400 => ProviderName + ": richiesta rifiutata. Controlla il modello e il prompt.",
-            401 => "Chiave " + ProviderName + " non valida o scaduta.",
-            402 => ProviderName + ": credito o quota account insufficienti.",
-            403 => ProviderName + ": accesso negato. Controlla permessi e impostazioni account.",
-            404 => ProviderName + ": modello non disponibile. Controlla Model.",
-            429 => "Limite " + ProviderName + " raggiunto. Attendi e riprova.",
-            502 or 503 or 504 => ProviderName + ": il servizio del modello non è disponibile o non risponde. Attendi e riprova la domanda.",
-            _ => "Errore " + ProviderName + " HTTP " + code + ". Riprova più tardi."
-        };
-
-        // Ferma la richiesta HTTP e la coroutine quando si chiude l'analisi o si esce dalla scena.
+        // Interrompe subito la richiesta HTTP in corso (es. alla chiusura del pannello).
         public void Cancel()
         {
             activeRequest?.Abort();
@@ -148,7 +145,7 @@ namespace FossilAR.AI
             activeRequest = null;
         }
 
-        void OnDisable() => Cancel();
-        void OnDestroy() => Cancel();
+        private void OnDisable() => Cancel();
+        private void OnDestroy() => Cancel();
     }
 }

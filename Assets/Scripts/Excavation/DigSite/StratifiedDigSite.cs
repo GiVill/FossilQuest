@@ -1,10 +1,14 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.XR.Interaction.Toolkit.Locomotion.Gravity;
 
 namespace FossilAR.Excavation
 {
+    /// <summary>
+    /// Gestisce le buche stratificate dello scavo: raggruppa le zolle per buca e per strato (Strato_1..3),
+    /// permette di scavare con la pala solo lo strato aperto, riduce e rimuove le zolle in due palate
+    /// e notifica i reperti sepolti (BuriedFossil) quando una zolla cambia stato.
+    /// </summary>
     [DisallowMultipleComponent]
     [DefaultExecutionOrder(-50)]
     public sealed class StratifiedDigSite : MonoBehaviour
@@ -12,44 +16,39 @@ namespace FossilAR.Excavation
         public const string PitLocomotionLayerName = "PitLocomotion";
         public const string PitGeometryLayerName = "PitGeometry";
 
-        [Tooltip("Solid excavation surfaces. Include Walkable and Default, and exclude the shovel's layer.")]
+        [Tooltip("Superfici solide di scavo (includere Walkable e Default, escludere il layer della pala).")]
         [SerializeField] private LayerMask solidSurfaces = Physics.DefaultRaycastLayers;
-        [SerializeField, Range(.1f, .95f)] private float remainingWidth = .6f;
-        [SerializeField, Range(.1f, .95f)] private float remainingHeight = .35f;
+        [SerializeField, Range(0.1f, 0.95f)] private float remainingWidth = 0.6f;   // Larghezza residua della zolla dopo la 1a palata.
+        [SerializeField, Range(0.1f, 0.95f)] private float remainingHeight = 0.35f; // Altezza residua della zolla dopo la 1a palata.
 
-        private const float TipReach = .032f;
-        private const float SoilProbeHeight = .26f;
-        private const float MinimumUpwardNormal = .22f;
-        private const int LayerCount = 3;
-        private const int IgnoreRaycastLayer = 2;
+        private const float SoilProbeHeight = 0.26f;       // Altezza da cui parte il raycast verso il basso sopra la punta.
+        private const float MinimumUpwardNormal = 0.22f;   // Scarta superfici verticali (si scava solo dall'alto).
+        private const int LayerCount = 3;                  // Numero di strati per buca (Strato_1..Strato_3).
         private const string GrabbableLayerName = "Grabbable";
 
-        private readonly Dictionary<MeshCollider, Clod> clods = new();
-        private readonly RaycastHit[] probeHits = new RaycastHit[16];
-        private readonly Collider[] overlapHits = new Collider[32];
+        private readonly Dictionary<MeshCollider, Clod> clods = new();  // Mappa collider zolla -> stato della zolla.
+        private readonly Collider[] overlapHits = new Collider[32];     // Buffer per risvegliare corpi sopra la zolla.
         private int grabbableLayerBit;
         private int pitGeometryLayerBit;
 
+        // Evento ascoltato da BuriedFossil per verificare se un reperto è stato finalmente scoperto.
         internal event Action<MeshCollider> ClodChanged;
 
-        private int RockRaycastMask => solidSurfaces.value | grabbableLayerBit | pitGeometryLayerBit;
+        // Maschera usata dal piccone per individuare le rocce e gli ostacoli che le coprono.
+        internal int RockRaycastMask => solidSurfaces.value | grabbableLayerBit | pitGeometryLayerBit;
 
-        private void Reset()
-        {
-            solidSurfaces = LayerMask.GetMask("Default", "Walkable");
-        }
+        private void Reset() => solidSurfaces = LayerMask.GetMask("Default", "Walkable");
 
         private void Awake()
         {
             int grabbableLayer = LayerMask.NameToLayer(GrabbableLayerName);
             grabbableLayerBit = grabbableLayer >= 0 ? 1 << grabbableLayer : 0;
 
-            ConfigurePitCollisionLayers(grabbableLayer);
+            pitGeometryLayerBit = PitCollisionSetup.Configure(transform, grabbableLayer);
             RegisterClods();
         }
 
-        // Raggruppa le zolle per buca e strato usando la gerarchia della scena.
-        // Il sito usa questi gruppi per sapere quale strato si può scavare e quante zolle restano.
+        // Scansiona la gerarchia della scena (Buca -> Strato_1..3 -> *_Zolla_*) e costruisce lo stato degli strati.
         private void RegisterClods()
         {
             var pits = new Dictionary<Transform, Pit>();
@@ -57,8 +56,8 @@ namespace FossilAR.Excavation
             {
                 if (!TryGetClodLayer(collider, out int index))
                     continue;
-                var layerRoot = collider.transform.parent;
 
+                var layerRoot = collider.transform.parent;
                 var pitRoot = layerRoot.parent;
                 if (!pits.TryGetValue(pitRoot, out var pit))
                 {
@@ -70,85 +69,11 @@ namespace FossilAR.Excavation
             }
 
             if (clods.Count == 0)
-                Debug.LogWarning("StratifiedDigSite: no soil clods found. Check the parent object, Mesh Colliders and Solid Surfaces.", this);
+                Debug.LogWarning("StratifiedDigSite: nessuna zolla trovata. Controlla gerarchia, MeshCollider e Solid Surfaces.", this);
 
             foreach (var pit in pits.Values)
                 pit.Initialize();
         }
-
-        // Imposta le collisioni delle buche. Il giocatore cammina sulle rampe invisibili,
-        // mentre attrezzi e reperti si fermano sui collider dei ripiani e del fondo.
-        private void ConfigurePitCollisionLayers(int grabbableLayer)
-        {
-            int pitLocomotionLayer = LayerMask.NameToLayer(PitLocomotionLayerName);
-            int pitGeometryLayer = LayerMask.NameToLayer(PitGeometryLayerName);
-            pitGeometryLayerBit = pitGeometryLayer >= 0 ? 1 << pitGeometryLayer : 0;
-
-            int ignoreRaycastBit = 1 << IgnoreRaycastLayer;
-            if (pitLocomotionLayer >= 0)
-            {
-                if (grabbableLayer >= 0)
-                    Physics.IgnoreLayerCollision(pitLocomotionLayer, grabbableLayer, true);
-                // Il CharacterController del rig è sul layer Ignore Raycast.
-                Physics.IgnoreLayerCollision(pitLocomotionLayer, IgnoreRaycastLayer, false);
-            }
-
-            // Le mesh dei collider sono assegnate in scena. Lo static batching può unire quelle grafiche.
-            foreach (var meshCollider in GetComponentsInChildren<MeshCollider>(true))
-            {
-                if (!meshCollider.sharedMesh ||
-                    (!IsPitStepFloorName(meshCollider.name) && !IsPitWallName(meshCollider.name)))
-                    continue;
-
-                meshCollider.convex = false;
-                meshCollider.isTrigger = false;
-                meshCollider.enabled = true;
-
-                if (pitGeometryLayer >= 0)
-                    meshCollider.gameObject.layer = pitGeometryLayer;
-            }
-
-            foreach (var collider in FindObjectsByType<MeshCollider>(FindObjectsInactive.Include, FindObjectsSortMode.None))
-            {
-                if (!collider || !IsPitLocomotionColliderName(collider.name))
-                    continue;
-
-                if (pitLocomotionLayer >= 0)
-                    collider.gameObject.layer = pitLocomotionLayer;
-
-                int exclude = (collider.excludeLayers.value | grabbableLayerBit) & ~ignoreRaycastBit;
-                collider.excludeLayers = exclude;
-            }
-
-            if (pitGeometryLayer >= 0)
-            {
-                foreach (var controller in FindObjectsByType<CharacterController>(FindObjectsInactive.Include, FindObjectsSortMode.None))
-                    if (controller)
-                        controller.excludeLayers |= pitGeometryLayerBit;
-            }
-
-            foreach (var gravity in FindObjectsByType<GravityProvider>(FindObjectsInactive.Include, FindObjectsSortMode.None))
-            {
-                if (!gravity)
-                    continue;
-
-                int mask = gravity.sphereCastLayerMask.value;
-                if (pitLocomotionLayer >= 0)
-                    mask |= 1 << pitLocomotionLayer;
-                if (pitGeometryLayer >= 0)
-                    mask &= ~pitGeometryLayerBit;
-                gravity.sphereCastLayerMask = mask;
-            }
-        }
-
-        private static bool IsPitStepFloorName(string name) =>
-            !string.IsNullOrEmpty(name) && name.IndexOf("_Ripiani_e_fondo", StringComparison.OrdinalIgnoreCase) >= 0;
-
-        private static bool IsPitWallName(string name) =>
-            !string.IsNullOrEmpty(name) && name.IndexOf("_Pareti_di_sedimento", StringComparison.OrdinalIgnoreCase) >= 0;
-
-        private static bool IsPitLocomotionColliderName(string name) =>
-            !string.IsNullOrEmpty(name) && name.IndexOf("_COL_Locomozione_", StringComparison.OrdinalIgnoreCase) >= 0;
 
         private bool TryGetClodLayer(MeshCollider collider, out int index)
         {
@@ -179,10 +104,10 @@ namespace FossilAR.Excavation
         internal bool IsClodRemoved(MeshCollider collider) =>
             !collider || (clods.TryGetValue(collider, out var clod) && clod.IsRemoved);
 
-        // Una zolla che fa solo da appoggio alla roccia non la tiene sepolta.
+        // Trova le zolle che coprono un oggetto (es. una roccia), ignorando quelle su cui l'oggetto poggia soltanto.
         internal MeshCollider[] FindOverlappingClods(Bounds worldBounds)
         {
-            float supportTolerance = Mathf.Min(.012f, worldBounds.size.y * .25f);
+            float supportTolerance = Mathf.Min(0.012f, worldBounds.size.y * 0.25f);
             var result = new List<MeshCollider>();
             foreach (var pair in clods)
             {
@@ -198,90 +123,7 @@ namespace FossilAR.Excavation
             return result.ToArray();
         }
 
-        // Controlla il tratto percorso dalla punta del piccone tra due frame.
-        // Conta solo un impatto sulla roccia esposta, perché terra e pareti possono fermare il colpo.
-        internal bool TryFindRockOnStroke(
-            Vector3 from,
-            Vector3 to,
-            Transform ignoredToolRoot,
-            out BreakableExcavationRock rock,
-            out Vector3 hitPoint)
-        {
-            rock = null;
-            hitPoint = to;
-            var stroke = to - from;
-            if (!isActiveAndEnabled || stroke.sqrMagnitude < .000001f)
-                return false;
-
-            int mask = RockRaycastMask;
-            int hitCount = Physics.RaycastNonAlloc(
-                from,
-                stroke.normalized,
-                probeHits,
-                stroke.magnitude + TipReach,
-                mask,
-                QueryTriggerInteraction.Ignore);
-
-            int closestIndex = -1;
-            float smallestDistance = float.PositiveInfinity;
-            for (int i = 0; i < hitCount; i++)
-            {
-                var hitCollider = probeHits[i].collider;
-                if (IsIgnoredToolCollider(hitCollider, ignoredToolRoot))
-                    continue;
-
-                if (probeHits[i].distance < smallestDistance)
-                {
-                    smallestDistance = probeHits[i].distance;
-                    closestIndex = i;
-                }
-            }
-
-            if (closestIndex >= 0)
-            {
-                var hit = probeHits[closestIndex];
-                var candidate = hit.collider.GetComponentInParent<BreakableExcavationRock>();
-                if (!candidate || !candidate.IsImpactSurface(hit.collider))
-                    return false;
-
-                rock = candidate;
-                hitPoint = hit.point;
-                return true;
-            }
-
-            // Se il raggio è partito dentro la roccia, controlla il contatto attorno alla punta.
-            int overlapCount = Physics.OverlapSphereNonAlloc(to, TipReach, overlapHits, mask, QueryTriggerInteraction.Ignore);
-            for (int i = 0; i < overlapCount; i++)
-            {
-                var col = overlapHits[i];
-                if (IsIgnoredToolCollider(col, ignoredToolRoot))
-                    continue;
-
-                var candidate = col.GetComponentInParent<BreakableExcavationRock>();
-                if (!candidate || !candidate.IsImpactSurface(col))
-                    continue;
-
-                rock = candidate;
-                hitPoint = col.ClosestPoint(to);
-                return true;
-            }
-
-            return false;
-        }
-
-        private static bool IsIgnoredToolCollider(Collider collider, Transform ignoredToolRoot)
-        {
-            if (!collider)
-                return true;
-
-            if (ignoredToolRoot && (collider.transform == ignoredToolRoot || collider.transform.IsChildOf(ignoredToolRoot)))
-                return true;
-
-            return collider.GetComponentInParent<PickaxeTool>() || collider.GetComponentInParent<ShovelTool>();
-        }
-
-        // Cerca la superficie sopra la punta e verifica che appartenga a una zolla dello strato aperto.
-        // Il contatto è valido quando la punta raggiunge la profondità richiesta.
+        // Controlla se la punta della pala ha penetrato dall'alto una zolla appartenente allo strato attualmente aperto.
         internal bool TryFindDiggableClod(Vector3 tip, float penetrationPercent, out RaycastHit hit)
         {
             hit = default;
@@ -293,14 +135,12 @@ namespace FossilAR.Excavation
                 !clods.TryGetValue(collider, out var clod) || !clod.CanDig)
                 return false;
 
-            // Misura dalla superficie colpita usando l'altezza attuale della zolla.
             var bounds = collider.bounds;
             float requiredDepth = bounds.size.y * (penetrationPercent / 100f);
             return tip.y >= bounds.min.y && hit.point.y - tip.y >= requiredDepth;
         }
 
-        // Riduce la zolla alla prima palata e la rimuove alla seconda.
-        // Avvisa i reperti coperti e risveglia gli oggetti che si appoggiavano alla zolla.
+        // Prima palata: riduce la zolla e mostra le crepe dello strato. Seconda palata: rimuove la zolla.
         internal bool TryScoop(Collider target, out int soilLayer)
         {
             soilLayer = -1;
@@ -322,11 +162,11 @@ namespace FossilAR.Excavation
             return true;
         }
 
+        // Risveglia eventuali corpi rigidi appoggiati sopra la zolla appena rimossa o ridotta.
         private void WakeBodiesAboveClod(Bounds clodBounds)
         {
-            // Risveglia gli oggetti che erano appoggiati alla zolla appena scavata.
-            var center = clodBounds.center + Vector3.up * .12f;
-            var halfExtents = clodBounds.extents + new Vector3(.08f, .18f, .08f);
+            var center = clodBounds.center + Vector3.up * 0.12f;
+            var halfExtents = clodBounds.extents + new Vector3(0.08f, 0.18f, 0.08f);
             int count = Physics.OverlapBoxNonAlloc(center, halfExtents, overlapHits, Quaternion.identity,
                 Physics.AllLayers, QueryTriggerInteraction.Ignore);
             for (int i = 0; i < count; i++)
@@ -337,6 +177,7 @@ namespace FossilAR.Excavation
             }
         }
 
+        // Singola zolla scavabile: tiene traccia dello stato (intera -> ridotta -> rimossa).
         private sealed class Clod
         {
             private readonly MeshCollider collider;
@@ -361,11 +202,11 @@ namespace FossilAR.Excavation
             public void Reduce(float width, float height)
             {
                 layer.RevealCracks();
-                // Imported pivots can sit outside the clod. Pin the bottom center of the mesh instead.
-                var transform = collider.transform;
-                var basePosition = transform.TransformPoint(baseCenter);
-                transform.localScale = Vector3.Scale(transform.localScale, new Vector3(width, height, width));
-                transform.position += basePosition - transform.TransformPoint(baseCenter);
+                // Mantiene fissa la base della zolla durante lo scalamento anche se il pivot importato è decentrato.
+                var tr = collider.transform;
+                var basePosition = tr.TransformPoint(baseCenter);
+                tr.localScale = Vector3.Scale(tr.localScale, new Vector3(width, height, width));
+                tr.position += basePosition - tr.TransformPoint(baseCenter);
                 IsReduced = true;
             }
 
@@ -378,6 +219,7 @@ namespace FossilAR.Excavation
             }
         }
 
+        // Buca di scavo: apre gli strati in sequenza man mano che tutte le zolle dello strato corrente vengono rimosse.
         private sealed class Pit
         {
             private readonly SoilLayer[] layers = new SoilLayer[LayerCount];
@@ -389,6 +231,7 @@ namespace FossilAR.Excavation
                 return layer;
             }
 
+            // Inizializza gli strati della buca: solo il primo strato parte aperto allo scavo.
             public void Initialize()
             {
                 bool open = true;
@@ -404,8 +247,7 @@ namespace FossilAR.Excavation
                 }
             }
 
-            // Scala il numero di zolle rimaste. Quando arriva a zero, apre lo strato successivo
-            // e mostra le crepe che indicano al giocatore dove può continuare a scavare.
+            // Quando le zolle rimaste nello strato arrivano a zero, apre automaticamente lo strato successivo.
             public void OnClodRemoved(SoilLayer layer)
             {
                 if (--layer.Remaining != 0)
@@ -425,6 +267,7 @@ namespace FossilAR.Excavation
             }
         }
 
+        // Singolo strato di una buca: conta le zolle residue e coordina la sostituzione mesh integra -> crepata.
         private sealed class SoilLayer
         {
             public readonly int Index;

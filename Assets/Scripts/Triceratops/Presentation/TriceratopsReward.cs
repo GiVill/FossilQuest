@@ -4,6 +4,10 @@ using UnityEngine;
 
 namespace FossilAR.Triceratops
 {
+    /// <summary>
+    /// Ricompensa finale al completamento dello scheletro: attiva il modello animato del Triceratopo,
+    /// riproduce in sequenza RiseUp e Roar con audio 3D posizionato sulla bocca e avvisa TriceratopsIdle al termine.
+    /// </summary>
     [DisallowMultipleComponent]
     public sealed class TriceratopsReward : MonoBehaviour
     {
@@ -24,16 +28,18 @@ namespace FossilAR.Triceratops
         [SerializeField, Min(2f)] private float maxAudibleDistance = 30f;
         [SerializeField] private AudioSource audioSource;
 
+        // Hash degli stati dell'Animator del modello animato (alzata + ruggito finale).
         private static readonly int Rise = Animator.StringToHash("Base Layer.RiseUp");
         private static readonly int Roar = Animator.StringToHash("Base Layer.Roar");
 
-        private float? roarStartedAt;
-        private Transform resolvedMouth;
-        private AudioSource mouthVoice;
-        private bool started;
-        private bool roarSoundPlayed;
+        private float? roarStartedAt;      // Istante di ingresso nello stato Roar (per applicare roarDelay).
+        private Transform resolvedMouth;   // Osso "headtop" trovato automaticamente se mouthAnchor non è assegnato.
+        private AudioSource mouthVoice;    // Sorgente 3D che segue la bocca durante i suoni di RiseUp e Roar.
+        private bool started;              // True dopo l'avvio della sequenza finale.
+        private bool roarSoundPlayed;      // Assicura che il ruggito venga riprodotto una sola volta.
         private bool invalidReported;
 
+        // Evento ascoltato da TriceratopsIdle per avviare il movimento a riposo al termine del ruggito.
         public event Action RewardFinished;
         public GameObject AnimatedModel => animatedModel;
         public bool CanPlay => animatedModel && animator && animator.runtimeAnimatorController;
@@ -74,6 +80,7 @@ namespace FossilAR.Triceratops
             return true;
         }
 
+        // Mantiene la sorgente audio allineata alla bocca mentre il Triceratopo si muove.
         private void LateUpdate()
         {
             if (mouthVoice && mouthVoice.isPlaying)
@@ -163,6 +170,7 @@ namespace FossilAR.Triceratops
             return mouthVoice;
         }
 
+        // Trova l'osso della bocca (o usa mouthAnchor se assegnato) per posizionare l'audio 3D.
         private Transform ResolveMouthAnchor()
         {
             if (mouthAnchor)

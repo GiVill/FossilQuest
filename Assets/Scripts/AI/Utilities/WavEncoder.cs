@@ -4,8 +4,13 @@ using UnityEngine;
 
 namespace FossilAR.AI.Utilities
 {
+    /// <summary>
+    /// Converte un AudioClip registrato dal microfono in un array di byte WAV PCM 16-bit mono,
+    /// pronto per essere inviato a Groq Whisper.
+    /// </summary>
     internal static class WavEncoder
     {
+        // Dimensione standard dell'intestazione RIFF/WAVE prima dei campioni PCM.
         const int WaveHeaderSize = 44;
 
         // Converte i campioni del microfono in un WAV mono a 16 bit.

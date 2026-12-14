@@ -214,6 +214,7 @@ namespace FossilAR.UI.Analysis
             ScrollTo(AddMessage(text, user: true));
         }
 
+        // Il timer aggiorna l'etichetta soltanto durante l'attesa della risposta iniziale.
         public void SetWaiting()
         {
             if (!busy) waitingSince = Time.unscaledTime;
@@ -506,6 +507,7 @@ namespace FossilAR.UI.Analysis
                 MuseumUIAudio.PlayHover();
         }
 
+        // Mantiene lo stesso puntatore durante il trascinamento, anche oltre il bordo della cornice.
         void OnPointerDown(PointerDownEvent evt)
         {
             if (transferring || evt.button != 0 || dragPointer != int.MinValue) return;

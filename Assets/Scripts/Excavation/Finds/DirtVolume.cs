@@ -5,24 +5,30 @@ using UnityEngine.Rendering;
 
 namespace FossilAR.Excavation
 {
-    // Griglia locale al blocco. Valori positivi indicano terra, valori negativi indicano aria.
+    /// <summary>
+    /// Volume di terra scavabile in 3 passaggi:
+    /// 1) Voxelizzazione scanline (FillFromMesh): converte la mesh chiusa in una griglia di densità (>0 terra, <0 aria).
+    /// 2) Scavo sferico SDF (Carve): sottrae una sfera attorno alla punta del pennello aggiornando la frazione rimossa.
+    /// 3) Meshing Surface Nets (UpdateMesh): ricostruisce i triangoli sul confine aria-terra per una cavità liscia.
+    /// </summary>
     internal sealed class DirtVolume
     {
+        // Indici dei 12 spigoli di una cella cubica (usati da Surface Nets per trovare i punti di confine).
         private static readonly int[] EdgeStart = { 0, 2, 4, 6, 0, 1, 4, 5, 0, 1, 2, 3 };
         private static readonly int[] EdgeEnd = { 1, 3, 5, 7, 2, 3, 6, 7, 4, 5, 6, 7 };
 
-        private readonly Vector3 origin;
-        private readonly Vector3Int size;
-        private readonly float cellSize;
-        private readonly float[] initialDensity;
-        private readonly float[] density;
-        private readonly int[] cellVertex;
-        private readonly int[] cornerOffsets;
+        private readonly Vector3 origin;        // Vertice minimo locale della griglia voxel (con margine).
+        private readonly Vector3Int size;       // Dimensioni della griglia in numero di nodi (X, Y, Z).
+        private readonly float cellSize;        // Passo in metri locali tra due nodi consecutivi.
+        private readonly float[] initialDensity;// Densità iniziale (per non scavare dove era già aria).
+        private readonly float[] density;       // Campo scalare corrente (> 0 terra, <= 0 aria).
+        private readonly int[] cellVertex;      // Indice del vertice Surface Nets generato per ciascuna cella.
+        private readonly int[] cornerOffsets;   // Offset lineari degli 8 vertici di una cella nell'array 1D.
         private readonly List<Vector3> vertices = new();
         private readonly List<int> triangles = new();
         private readonly List<Color32> colors = new();
-        private readonly int initialSoil;
-        private int remainingSoil;
+        private readonly int initialSoil;       // Numero iniziale di nodi pieni di terra.
+        private int remainingSoil;              // Nodi ancora pieni (usati per calcolare RemovedFraction).
 
         private int Slice => size.x * size.y;
         internal bool HasSoil => initialSoil > 0;
@@ -199,6 +205,7 @@ namespace FossilAR.Excavation
             mesh.RecalculateNormals();
         }
 
+        // Maschera a 8 bit dei vertici della cella (bit = 1 se il vertice è dentro la terra).
         private int GetCellMask(int index)
         {
             int mask = 0;

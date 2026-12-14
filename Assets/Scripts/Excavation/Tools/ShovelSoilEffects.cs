@@ -5,39 +5,44 @@ using UnityEngine.Rendering;
 
 namespace FossilAR.Excavation
 {
+    /// <summary>
+    /// Effetti visivi della pala: mostra il mucchietto di terra sulla lama in base allo strato,
+    /// emette granelli con DigSoilParticles e genera un cumulo temporaneo dove cade la terra scaricata.
+    /// </summary>
     [DisallowMultipleComponent]
     public sealed class ShovelSoilEffects : MonoBehaviour
     {
         internal const string LoadAnchorName = "Shovel_LoadAnchor";
-        private const float FillDuration = .12f;
+        private const float FillDuration = 0.12f;
         private const float MaximumFallTime = 1.25f;
-        private const float SettleDuration = .19f;
-        private const float SinkDuration = .36f;
-        private const float MinimumGroundNormal = .22f;
-        private const float GroundProbeHeight = .2f;
+        private const float SettleDuration = 0.19f;
+        private const float SinkDuration = 0.36f;
+        private const float MinimumGroundNormal = 0.22f;
+        private const float GroundProbeHeight = 0.2f;
         private const float GroundProbeDepth = 2.5f;
         private static readonly Color[] SoilColors =
         {
-            new(.61f, .43f, .24f),
-            new(.62f, .28f, .15f),
-            new(.35f, .22f, .15f)
+            new(0.61f, 0.43f, 0.24f),
+            new(0.62f, 0.28f, 0.15f),
+            new(0.35f, 0.22f, 0.15f)
         };
 
         [SerializeField] private Transform loadAnchor;
-        [Tooltip("Surface, terracotta, dark soil. Empty slots use the named FX_Palata_lama children of the anchor.")]
+        [Tooltip("Superficie, terracotta, terra scura. Gli slot vuoti usano i figli FX_Palata_lama dell'ancora.")]
         [SerializeField] private MeshRenderer[] bladeSoil = new MeshRenderer[3];
         [SerializeField] private Material particleMaterial;
-        [Tooltip("Ground pile models for surface, terracotta and dark soil.")]
+        [Tooltip("Modelli dei cumuli temporanei a terra per i tre strati.")]
         [SerializeField] private GameObject[] pileModels = new GameObject[3];
-        [SerializeField, Min(0)] private float pileDuration = 1.45f;
+        [SerializeField, Min(0f)] private float pileDuration = 1.45f;
 
-        private readonly MeshRenderer[] variants = new MeshRenderer[3];
-        private readonly HashSet<GameObject> activePiles = new();
-        private MeshRenderer visibleSoil;
-        private Vector3 originalScale;
-        private float fillStarted;
-        private DigSoilParticles spillParticles;
-        private LayerMask landingSurfaces;
+        private readonly MeshRenderer[] variants = new MeshRenderer[3]; // I 3 mucchietti visivi sulla lama (uno per strato).
+        private readonly HashSet<GameObject> activePiles = new();       // Cumuli temporanei attualmente a terra (da ripulire a OnDisable).
+        private MeshRenderer visibleSoil;                               // Mucchietto attualmente mostrato sulla lama.
+        private Vector3 originalScale;                                  // Scala originale del mucchietto (target dell'animazione di riempimento).
+        private float fillStarted;                                      // Istante di inizio dell'animazione di comparsa sulla lama.
+        private bool isAnimatingFill;                                   // True solo nei 0.12s di crescita del mucchietto.
+        private DigSoilParticles spillParticles;                        // Emettitore riutilizzabile per spruzzi e scarico terra.
+        private LayerMask landingSurfaces;                              // Superfici solide su cui possono atterrare particelle e cumuli.
 
         internal Vector3 BladeUp => loadAnchor ? loadAnchor.up : transform.up;
 
@@ -62,7 +67,7 @@ namespace FossilAR.Excavation
 
             if (!loadAnchor)
             {
-                Debug.LogWarning("ShovelSoilEffects: assign the transform on the blade where the soil rests.", this);
+                Debug.LogWarning("ShovelSoilEffects: assegna l'ancora della terra sulla lama.", this);
                 return;
             }
 
@@ -80,10 +85,11 @@ namespace FossilAR.Excavation
                 if (variants[i])
                     variants[i].enabled = false;
                 else
-                    Debug.LogWarning($"ShovelSoilEffects: blade soil for layer {i + 1} is missing.", this);
+                    Debug.LogWarning($"ShovelSoilEffects: manca la mesh di terra sulla lama per lo strato {i + 1}.", this);
             }
         }
 
+        // Mostra sulla lama la variante di terra corrispondente allo strato scavato con breve animazione di crescita.
         internal void ShowLoad(int layer)
         {
             if (!isActiveAndEnabled || !loadAnchor || layer < 0 || layer >= variants.Length ||
@@ -92,24 +98,27 @@ namespace FossilAR.Excavation
 
             HideLoad();
             visibleSoil = variants[layer];
-            var visual = visibleSoil.transform;
-            originalScale = visual.localScale;
-            visual.localScale = Vector3.Scale(originalScale, new Vector3(.78f, .25f, .78f));
+            originalScale = visibleSoil.transform.localScale;
+            visibleSoil.transform.localScale = Vector3.Scale(originalScale, new Vector3(0.78f, 0.25f, 0.78f));
             visibleSoil.enabled = true;
             fillStarted = Time.time;
+            isAnimatingFill = true;
         }
 
         private void Update()
         {
-            if (!visibleSoil)
+            if (!isAnimatingFill || !visibleSoil)
                 return;
 
             float t = Mathf.Clamp01((Time.time - fillStarted) / FillDuration);
-            if (t < 1 || visibleSoil.transform.localScale != originalScale)
+            float fill = Mathf.SmoothStep(0f, 1f, t);
+            float width = Mathf.Lerp(0.78f, 1f, fill);
+            visibleSoil.transform.localScale = Vector3.Scale(originalScale, new Vector3(width, Mathf.Lerp(0.25f, 1f, fill), width));
+
+            if (t >= 1f)
             {
-                float fill = Mathf.SmoothStep(0, 1, t);
-                float width = Mathf.Lerp(.78f, 1f, fill);
-                visibleSoil.transform.localScale = Vector3.Scale(originalScale, new Vector3(width, Mathf.Lerp(.25f, 1f, fill), width));
+                visibleSoil.transform.localScale = originalScale;
+                isAnimatingFill = false;
             }
         }
 
@@ -118,16 +127,12 @@ namespace FossilAR.Excavation
             if (!isActiveAndEnabled || count <= 0)
                 return;
 
-            if (!particleMaterial)
-                particleMaterial = Resources.Load<Material>("Excavation/DigSoil");
-            if (!particleMaterial)
-                return;
-
+            spillParticles ??= DigSoilParticles.Create(transform, particleMaterial);
             var color = layer >= 0 && layer < SoilColors.Length ? SoilColors[layer] : SoilColors[0];
-            spillParticles ??= new DigSoilParticles(transform, particleMaterial, landingSurfaces);
-            spillParticles.EmitBurst(point, normal, color, count, speedScale);
+            spillParticles?.EmitBurst(point, normal, color, count, speedScale);
         }
 
+        // Scarica la terra dal bordo inclinato della pala e lancia la simulazione parabolica del cumulo a terra.
         internal Vector3 Spill(int layer, Vector3 bladeTip)
         {
             if (!isActiveAndEnabled || !loadAnchor || !visibleSoil || layer < 0 || layer >= SoilColors.Length)
@@ -136,25 +141,20 @@ namespace FossilAR.Excavation
             var up = BladeUp;
             var downhill = Vector3.ProjectOnPlane(Vector3.down, up);
             var towardTip = Vector3.ProjectOnPlane(bladeTip - loadAnchor.position, up);
-            var direction = downhill.sqrMagnitude > .01f ? downhill.normalized : towardTip.normalized;
-            float distanceToLip = Mathf.Clamp(towardTip.magnitude * .72f, .045f, .105f);
-            var lip = loadAnchor.position + direction * distanceToLip + up * .019f;
-            var velocity = direction * .49f + Vector3.down * .21f;
+            var direction = downhill.sqrMagnitude > 0.01f ? downhill.normalized : towardTip.normalized;
+            float distanceToLip = Mathf.Clamp(towardTip.magnitude * 0.72f, 0.045f, 0.105f);
+            var lip = loadAnchor.position + direction * distanceToLip + up * 0.019f;
+            var velocity = direction * 0.49f + Vector3.down * 0.21f;
             HideLoad();
 
-            if (!particleMaterial)
-                particleMaterial = Resources.Load<Material>("Excavation/DigSoil");
-            if (particleMaterial)
-            {
-                spillParticles ??= new DigSoilParticles(transform, particleMaterial, landingSurfaces);
-                spillParticles.EmitSpill(lip, velocity, SoilColors[layer]);
-            }
+            spillParticles ??= DigSoilParticles.Create(transform, particleMaterial);
+            spillParticles?.EmitSpill(lip, velocity, SoilColors[layer]);
 
             var model = layer < pileModels.Length ? pileModels[layer] : null;
             var source = model ? model.GetComponentInChildren<MeshFilter>(true) : null;
             if (!source || !source.sharedMesh || !source.TryGetComponent<MeshRenderer>(out var renderer))
             {
-                Debug.LogWarning($"ShovelSoilEffects: assign a ground pile model in Pile Models, element {layer}.", this);
+                Debug.LogWarning($"ShovelSoilEffects: assegna un modello cumulo in Pile Models, elemento {layer}.", this);
                 return lip;
             }
 
@@ -162,47 +162,42 @@ namespace FossilAR.Excavation
             return lip;
         }
 
+        // Segue la parabola di caduta della terra fino al contatto col suolo, poi mostra il cumulo temporaneo.
         private IEnumerator LandPile(Vector3 lip, Vector3 velocity, Mesh mesh, Material[] materials)
         {
             var gravity = Physics.gravity * DigSoilParticles.SpillGravity;
             var previous = lip;
-            float elapsed = 0;
+            float elapsed = 0f;
             while (elapsed < MaximumFallTime)
             {
                 yield return null;
                 elapsed = Mathf.Min(elapsed + Time.deltaTime, MaximumFallTime);
-                var current = lip + velocity * elapsed + gravity * (.5f * elapsed * elapsed);
+                var current = lip + velocity * elapsed + gravity * (0.5f * elapsed * elapsed);
                 var segment = current - previous;
                 if (Physics.Raycast(previous, segment.normalized, out var hit, segment.magnitude,
                         landingSurfaces, QueryTriggerInteraction.Ignore))
                 {
-                    if (hit.normal.y >= MinimumGroundNormal ||
-                        TryGroundBelow(hit.point + hit.normal * .025f, out hit))
+                    if (hit.normal.y >= MinimumGroundNormal || TryGroundBelow(hit.point + hit.normal * 0.025f, out hit))
                     {
                         yield return ShowPile(hit, velocity, mesh, materials);
                         yield break;
                     }
-
                     break;
                 }
 
                 previous = current;
             }
 
-            // A release very close to the ground can start inside its collider.
             if (TryGroundBelow(lip, out var ground))
                 yield return ShowPile(ground, velocity, mesh, materials);
-            else
-                Debug.LogWarning("ShovelSoilEffects: no solid ground found for the soil pile.", this);
         }
 
-        private bool TryGroundBelow(Vector3 position, out RaycastHit hit)
-        {
-            return Physics.Raycast(position + Vector3.up * GroundProbeHeight, Vector3.down, out hit,
+        private bool TryGroundBelow(Vector3 position, out RaycastHit hit) =>
+            Physics.Raycast(position + Vector3.up * GroundProbeHeight, Vector3.down, out hit,
                 GroundProbeHeight + GroundProbeDepth, landingSurfaces, QueryTriggerInteraction.Ignore) &&
-                hit.normal.y >= MinimumGroundNormal;
-        }
+            hit.normal.y >= MinimumGroundNormal;
 
+        // Crea il cumulo temporaneo nel punto di impatto, lo fa assestare e dopo pileDuration lo fa sprofondare.
         private IEnumerator ShowPile(RaycastHit hit, Vector3 velocity, Mesh mesh, Material[] materials)
         {
             var pile = new GameObject("Cumulo di terra", typeof(MeshFilter), typeof(MeshRenderer));
@@ -213,29 +208,31 @@ namespace FossilAR.Excavation
             renderer.shadowCastingMode = ShadowCastingMode.Off;
 
             var surfaceDirection = Vector3.ProjectOnPlane(velocity, hit.normal);
-            var rotation = surfaceDirection.sqrMagnitude > .001f
-                ? Quaternion.LookRotation(surfaceDirection, hit.normal) * Quaternion.Euler(0, 90f, 0)
+            var rotation = surfaceDirection.sqrMagnitude > 0.001f
+                ? Quaternion.LookRotation(surfaceDirection, hit.normal) * Quaternion.Euler(0f, 90f, 0f)
                 : Quaternion.FromToRotation(Vector3.up, hit.normal);
-            var contact = hit.point + hit.normal * .003f;
+            var contact = hit.point + hit.normal * 0.003f;
             var visual = pile.transform;
             visual.SetPositionAndRotation(contact, rotation);
 
-            for (float elapsed = 0; elapsed < SettleDuration; elapsed += Time.deltaTime)
+            // Comparsa rapida del cumulo sul terreno.
+            for (float elapsed = 0f; elapsed < SettleDuration; elapsed += Time.deltaTime)
             {
-                float t = Mathf.SmoothStep(0, 1, elapsed / SettleDuration);
-                float width = Mathf.Lerp(.78f, 1f, t);
-                visual.localScale = new Vector3(width, Mathf.Lerp(.20f, 1f, t), width);
+                float t = Mathf.SmoothStep(0f, 1f, elapsed / SettleDuration);
+                float width = Mathf.Lerp(0.78f, 1f, t);
+                visual.localScale = new Vector3(width, Mathf.Lerp(0.20f, 1f, t), width);
                 yield return null;
             }
 
             visual.localScale = Vector3.one;
             yield return new WaitForSeconds(pileDuration);
 
-            for (float elapsed = 0; elapsed < SinkDuration; elapsed += Time.deltaTime)
+            // Riassorbimento graduale del cumulo nel terreno.
+            for (float elapsed = 0f; elapsed < SinkDuration; elapsed += Time.deltaTime)
             {
-                float t = Mathf.SmoothStep(0, 1, elapsed / SinkDuration);
-                visual.position = contact - hit.normal * (.025f * t);
-                visual.localScale = new Vector3(1f, Mathf.Lerp(1f, .14f, t), 1f);
+                float t = Mathf.SmoothStep(0f, 1f, elapsed / SinkDuration);
+                visual.position = contact - hit.normal * (0.025f * t);
+                visual.localScale = new Vector3(1f, Mathf.Lerp(1f, 0.14f, t), 1f);
                 yield return null;
             }
 
@@ -245,6 +242,7 @@ namespace FossilAR.Excavation
 
         internal void HideLoad()
         {
+            isAnimatingFill = false;
             if (!visibleSoil)
                 return;
 

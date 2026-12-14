@@ -21,8 +21,6 @@ namespace FossilAR.Analysis
         public Vector3 hintOffset = new Vector3(0, .13f, .06f);
         public Vector2 hintSize = new Vector2(.27f, .056f);
         [Range(14, 36)] public float hintFontSize = 24;
-        public Color hintTextColor = new Color(.961f, .925f, .878f, 1);
-        public Color hintBackground = new Color(.114f, .086f, .071f, .95f);
         [Header("Trasferimento nel pannello")]
         [Min(.1f)] public float transferDuration = .75f;
         [Tooltip("Altezza dell'arco in metri. Il modello si muove, la camera resta ferma.")]

@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Track_Ambient_Museum
   m_EditorClassIdentifier: Assembly-CSharp::FossilAR.Audio.AmbientTrack
   clip: {fileID: 8300000, guid: 14011651ea2ab3d40aa045d561b7e332, type: 3}
-  outputGroup: {fileID: 7685534961474225137, guid: a1d5be3d4388ebc46bbd326de6b0a759, type: 2}
+  outputGroup: {fileID: -3628196189785556331, guid: a1d5be3d4388ebc46bbd326de6b0a759, type: 2}
   volume: 0.16
   fadeDuration: 1.8

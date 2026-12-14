@@ -5,13 +5,19 @@ using UnityEngine.XR.Interaction.Toolkit.Interactors;
 
 namespace FossilAR.Excavation
 {
+    /// <summary>
+    /// Protegge attrezzi, rocce e fossili durante lo scavo: imposta attrito e collisioni sicure,
+    /// gestisce l'aggancio degli attrezzi sul rastrello e riporta alla posizione iniziale gli oggetti
+    /// caduti nel vuoto o richiamati dal menu Impostazioni.
+    /// </summary>
     [DisallowMultipleComponent, AddComponentMenu("")]
     public sealed class ExcavationDropRecovery : MonoBehaviour
     {
-        private const float AbyssFallDepth = 8f;
+        private const float AbyssFallDepth = 8f;       // Metri sotto la quota iniziale oltre cui l'oggetto torna a casa.
         private const float MaxDepenetrationSpeed = .75f;
         private const string GrabbableLayerName = "Grabbable";
 
+        // Materiali fisici ad alto attrito condivisi tra tutti i reperti, le rocce e gli attrezzi.
         private static PhysicsMaterial specimenFrictionMaterial;
         private static PhysicsMaterial rockFrictionMaterial;
         private static PhysicsMaterial toolFrictionMaterial;
@@ -19,12 +25,12 @@ namespace FossilAR.Excavation
         private Rigidbody body;
         private XRGrabInteractable grab;
         private Collider[] cachedColliders;
-        private Pose homePose;
-        private float homeCenterY;
-        private Transform dockPose;
-        private Vector3 dockContact;
-        private float dockRadiusSquared;
-        private bool dockOnRelease;
+        private Pose homePose;                  // Posizione/rotazione iniziale di ritorno (usata se non ha un rastrello).
+        private float homeCenterY;              // Quota iniziale di riferimento per rilevare cadute nel vuoto.
+        private Transform dockPose;             // Slot sul rastrello (solo per gli attrezzi).
+        private Vector3 dockContact;            // Punto locale dell'impugnatura usato per misurare la vicinanza allo slot.
+        private float dockRadiusSquared;        // Raggio al quadrato entro cui l'attrezzo si aggancia al rilascio.
+        private bool dockOnRelease;             // Flag consumato in LateUpdate dopo il rilascio XR.
         // Contiene i vincoli originali solo mentre l'attrezzo è bloccato sul rastrello.
         private RigidbodyConstraints? constraintsBeforeDocking;
 
@@ -81,7 +87,7 @@ namespace FossilAR.Excavation
         // Assegna attrito e smorzamento in base al tipo di oggetto, rispettando i materiali già assegnati.
         private void ConfigurePhysicsMaterialAndDamping()
         {
-            bool isTool = body.GetComponent<PickaxeTool>() || body.GetComponent<ShovelTool>() || body.GetComponent<BrushTool>();
+            bool isTool = body.GetComponent<ExcavationToolBase>();
             body.linearDamping = Mathf.Max(body.linearDamping, isTool ? 0f : .05f);
             body.angularDamping = Mathf.Max(body.angularDamping, isTool ? .05f : .2f);
 

@@ -1,14 +1,12 @@
 using FossilAR.Analysis;
-using FossilAR.UI.Analysis;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 namespace FossilAR.Excavation
 {
     /// <summary>
-    /// Centers the grab attachment point of a fossil/artifact on its visual geometric center
-    /// and disables dynamic attach so the object snaps cleanly to the center of the hand
-    /// instead of staying tilted/off-center from the initial grab angle.
+    /// Centra il punto di presa XR di un fossile sul suo baricentro visivo e disattiva il dynamic attach,
+    /// così il reperto si allinea dritto e centrato nella mano invece di restare storto rispetto alla presa.
     /// </summary>
     public static class FossilGrabCenterAttach
     {
@@ -40,7 +38,7 @@ namespace FossilAR.Excavation
             grab.attachTransform = attach;
         }
 
-        public static Quaternion ComputeLocalAttachRotation(FossilAnalysisProfile profile)
+        private static Quaternion ComputeLocalAttachRotation(FossilAnalysisProfile profile)
         {
             // Many scanned artifacts (PRI/MET/Sketchfab) have arbitrary tilted local axes.
             // FossilAnalysisProfile.previewEulerRotation already stores the upright front-facing
@@ -53,21 +51,18 @@ namespace FossilAR.Excavation
             return Quaternion.identity;
         }
 
-        public static Vector3 ComputeLocalVisualCenter(Transform root)
+        private static Vector3 ComputeLocalVisualCenter(Transform root)
         {
             if (!root)
                 return Vector3.zero;
 
-            var renderers = root.GetComponentsInChildren<MeshRenderer>(true);
+            var renderers = FossilSourceMeshes.Find(root.gameObject, includeInactive: true);
             bool hasBounds = false;
             Bounds localBounds = default;
 
             for (int i = 0; i < renderers.Length; i++)
             {
                 var renderer = renderers[i];
-                if (!FossilAnalysisHologram.IsSourceMesh(renderer))
-                    continue;
-
                 if (!renderer.TryGetComponent<MeshFilter>(out var filter) || !filter.sharedMesh)
                     continue;
 

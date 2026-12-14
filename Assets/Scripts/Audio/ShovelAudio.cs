@@ -4,7 +4,7 @@ using UnityEngine;
 namespace FossilAR.Excavation
 {
     /// <summary>
-    /// Plays distinct 3D audio cues for valid shovel scoop (load) and soil dump (spill) outcomes.
+    /// Riproduce i suoni 3D di scavo (carico terra) e scarico quando segnalati da ShovelTool.
     /// </summary>
     [DisallowMultipleComponent, RequireComponent(typeof(ShovelTool))]
     public sealed class ShovelAudio : MonoBehaviour
@@ -18,16 +18,12 @@ namespace FossilAR.Excavation
 
         private ShovelTool shovel;
 
-        private void Awake()
-        {
-            shovel = GetComponent<ShovelTool>();
-        }
+        private void Awake() => shovel = GetComponent<ShovelTool>();
 
         private void OnEnable()
         {
             if (!shovel)
                 shovel = GetComponent<ShovelTool>();
-
             shovel.Scooped += HandleScooped;
             shovel.Dumped += HandleDumped;
         }
@@ -36,23 +32,14 @@ namespace FossilAR.Excavation
         {
             if (!shovel)
                 return;
-
             shovel.Scooped -= HandleScooped;
             shovel.Dumped -= HandleDumped;
         }
 
-        private void HandleScooped(Vector3 position, int soilLayer) => Play(scoopCue, position);
+        private void HandleScooped(Vector3 position, int soilLayer) =>
+            SoundEffectPlayer.PlayAt(scoopCue, position, soundPlayer);
 
-        private void HandleDumped(Vector3 position, int soilLayer) => Play(dumpCue, position);
-
-        private void Play(SoundCue cue, Vector3 position)
-        {
-            if (!cue || !cue.HasClip)
-                return;
-
-            var player = SoundEffectPlayer.Resolve(soundPlayer);
-            if (player)
-                player.Play(cue, position);
-        }
+        private void HandleDumped(Vector3 position, int soilLayer) =>
+            SoundEffectPlayer.PlayAt(dumpCue, position, soundPlayer);
     }
 }

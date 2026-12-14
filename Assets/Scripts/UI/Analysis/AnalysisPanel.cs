@@ -10,6 +10,7 @@ using UnityEngine.XR.Interaction.Toolkit.Interactors;
 
 namespace FossilAR.UI.Analysis
 {
+    /// <summary>Mostra l'analisi nel visore e inoltra i comandi al controller.</summary>
     public sealed class AnalysisPanel : MonoBehaviour, IXRSelectFilter
     {
         public Transform centerEye;
@@ -25,7 +26,7 @@ namespace FossilAR.UI.Analysis
 
         public event Action<bool> VisibilityChanged;
         public bool IsVisible { get; private set; }
-        internal bool IsReady => view != null;
+        internal bool IsReady => view != null && input != null;
         internal XRGrabInteractable PanelGrab => input?.Grab;
 
         public bool canProcess => isActiveAndEnabled && IsVisible;
@@ -71,10 +72,9 @@ namespace FossilAR.UI.Analysis
             VisibilityChanged?.Invoke(true);
         }
 
-        // Rilegge lo storico del reperto ogni volta che deve comparire una risposta.
-        public void RestoreDialogue()
+        internal void ShowDialogue(FossilDialogueHistory dialogue)
         {
-            if (IsVisible && scanner) view.ShowDialogue(scanner.Dialogue);
+            if (IsVisible) view.ShowDialogue(dialogue);
         }
 
         internal void ShowPendingUserQuestion(string text)
@@ -82,13 +82,9 @@ namespace FossilAR.UI.Analysis
             if (IsVisible) view?.ShowPendingUserQuestion(text);
         }
 
-        public void ReceiveAnswer(string answer, bool succeeded)
+        internal void ShowRequestError(string message)
         {
-            if (!IsVisible) return;
-            if (succeeded)
-                RestoreDialogue();
-            else
-                view.ReceiveError(answer);
+            if (IsVisible) view.ReceiveError(message);
         }
 
         public void FinishTransferAnimation() => view?.SetTransferAnimationActive(false);
@@ -111,9 +107,9 @@ namespace FossilAR.UI.Analysis
         void RetryIntroduction()
         {
             if (scanner)
-                scanner.RequestIntroduction(ReceiveAnswer);
+                scanner.RequestIntroduction();
             else
-                ReceiveAnswer("Scanner non collegato.", false);
+                ShowRequestError("Scanner non collegato.");
         }
 
         void BeginVoice()
@@ -141,8 +137,17 @@ namespace FossilAR.UI.Analysis
             if (scanner) scanner.ResetModel();
         }
 
-        // Chiude la vista, restituisce i comandi XR e chiede allo scanner di liberare il reperto.
+        // Il pulsante della UI e il comando del controller chiedono la stessa chiusura.
         public void CloseResult()
+        {
+            if (scanner && scanner.resultUI == this)
+                scanner.CloseAnalysis();
+            else
+                HideResult();
+        }
+
+        // Restituisce i comandi XR prima che il controller liberi il reperto.
+        internal void HideResult()
         {
             bool wasVisible = IsVisible;
             IsVisible = false;
@@ -151,7 +156,6 @@ namespace FossilAR.UI.Analysis
             rightStick = Vector2.zero;
             view?.SetVisible(false);
             input?.Close();
-            if (scanner) scanner.ReleaseSpecimen();
 
             if (!wasVisible) return;
             MuseumUIAudio.PlayPanelClose();
@@ -175,18 +179,8 @@ namespace FossilAR.UI.Analysis
             rightStick = right;
         }
 
-        void LateUpdate()
-        {
-            if (!IsReady || !IsVisible) return;
-            if (!scanner || !scanner.HasHeldSpecimen)
-            {
-                CloseResult();
-                return;
-            }
-            if (scanner.IsTransitioning) return;
+        internal void UpdateXRInteraction() =>
             input?.Update(Time.unscaledDeltaTime, leftStick, rightStick);
-            scanner.RefreshPreview();
-        }
 
         void OnDisable()
         {

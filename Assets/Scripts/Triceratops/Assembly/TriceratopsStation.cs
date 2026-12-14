@@ -6,25 +6,29 @@ using UnityEngine.Events;
 
 namespace FossilAR.Triceratops
 {
+    /// <summary>
+    /// Coordina l'assemblaggio degli 8 pezzi del Triceratopo: controlla i pezzi rilasciati vicino
+    /// agli alloggiamenti (TriceratopsSocket), aggiorna progresso/audio e avvia TriceratopsReward a completamento.
+    /// </summary>
     [DisallowMultipleComponent]
     public sealed class TriceratopsStation : MonoBehaviour
     {
-        private const int PartCount = 8;
+        private const int PartCount = 8;  // Numero fisso di pezzi ossei che compongono lo scheletro completo.
 
         [Serializable]
         public sealed class AssemblyProgressEvent : UnityEvent<int, int>
         {
         }
 
-        [SerializeField] private TriceratopsSocket[] sockets = Array.Empty<TriceratopsSocket>();
-        [SerializeField] private TriceratopsReward reward;
-        [SerializeField, Min(0)] private float rewardDelay = .75f;
-        [SerializeField] private AssemblyProgressEvent onPiecePlaced = new();
+        [SerializeField] private TriceratopsSocket[] sockets = Array.Empty<TriceratopsSocket>(); // Gli 8 alloggiamenti sulla pedana.
+        [SerializeField] private TriceratopsReward reward;                                       // Sequenza animata finale (RiseUp + Roar).
+        [SerializeField, Min(0)] private float rewardDelay = .75f;                               // Breve pausa dopo l'8° pezzo prima dell'animazione.
+        [SerializeField] private AssemblyProgressEvent onPiecePlaced = new();                    // Evento (piazzati, totali) per progresso e UI.
 
         private readonly TriceratopsHints hints = new();
         private bool initialized;
-        private bool rewardStarted;
-        private float rewardAt;
+        private bool rewardStarted;  // Evita di avviare la ricompensa finale più di una volta.
+        private float rewardAt;      // Istante (Time.time) in cui far partire la ricompensa dopo l'ultimo pezzo.
 
         public event Action<Vector3> PieceSnapped;
         public int PlacedCount { get; private set; }

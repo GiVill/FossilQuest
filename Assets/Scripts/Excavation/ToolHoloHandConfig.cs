@@ -3,8 +3,8 @@ using UnityEngine;
 namespace FossilAR.Excavation
 {
     /// <summary>
-    /// Shared configuration for the 3D Touch Plus controller button highlighter material.
-    /// Placed under Assets/Resources/Excavation so Unity includes the material in Quest builds.
+    /// Asset di configurazione in Resources che espone il materiale URP Fresnel usato
+    /// per evidenziare i tasti del controller Touch Plus (incluso nelle build Quest).
     /// </summary>
     [CreateAssetMenu(menuName = "FossilAR/Tool Holo Hand Config", fileName = "ToolHoloHandConfig")]
     public sealed class ToolHoloHandConfig : ScriptableObject

@@ -1,131 +1,65 @@
 using System;
 using UnityEngine;
-using UnityEngine.XR;
-using UnityEngine.XR.Interaction.Toolkit;
-using UnityEngine.XR.Interaction.Toolkit.Interactables;
-using UnityEngine.XR.Interaction.Toolkit.Interactors;
 
 namespace FossilAR.Excavation
 {
-    [DisallowMultipleComponent, RequireComponent(typeof(XRGrabInteractable))]
-    public sealed class PickaxeTool : MonoBehaviour
+    /// <summary>
+    /// Piccone da scavo: rileva un colpo verso il basso abbastanza veloce lungo la traiettoria
+    /// della punta e colpisce la prima BreakableExcavationRock esposta, richiedendo di rialzare
+    /// il piccone prima del colpo successivo.
+    /// </summary>
+    public sealed class PickaxeTool : ExcavationToolBase
     {
+        // Evento ascoltato da PickaxeAudio e dagli aiuti UI (punto d'impatto + esito colpo/rottura).
         public event Action<Vector3, RockStrikeOutcome> Struck;
 
+        // Piccolo margine oltre la traiettoria del frame per intercettare il contatto della punta.
+        private const float TipReach = 0.032f;
+
         [Header("Riferimenti")]
-        [SerializeField] StratifiedDigSite stratifiedSite;
-        [SerializeField] Transform toolTip;
-        [Tooltip("Press Grip to equip; release the button and press Grip again to drop. Applies only while this tool is held.")]
-        [SerializeField] bool toggleEquip = true;
+        [SerializeField] private StratifiedDigSite stratifiedSite;
+        [SerializeField] private Transform toolTip;
 
         [Header("Colpo")]
         [Tooltip("Velocità minima della punta verso il basso, in metri al secondo.")]
-        [SerializeField, Min(.01f)] float minimumSpeed = .2f;
+        [SerializeField, Min(0.01f)] private float minimumSpeed = 0.2f;
         [Tooltip("Di quanto rialzare la punta dopo un colpo, in metri.")]
-        [SerializeField, Min(.01f)] float liftToRearm = .05f;
+        [SerializeField, Min(0.01f)] private float liftToRearm = 0.05f;
 
         [Header("Vibrazione")]
-        [SerializeField] bool enableHaptics = true;
-        [SerializeField, Range(0, 1)] float hitHapticAmplitude = .18f;
-        [SerializeField, Min(.01f)] float hitHapticDuration = .035f;
-        const float EquipSettleTime = .2f;
-        const float MaxSampleDistance = .5f;
+        [SerializeField] private bool enableHaptics = true;
+        [SerializeField, Range(0f, 1f)] private float hitHapticAmplitude = 0.18f;
+        [SerializeField, Min(0.01f)] private float hitHapticDuration = 0.035f;
 
-        XRGrabInteractable grab;
-        ToolEquipToggleSession equipSession;
-        float miningAllowedAt;
-        float? rearmHeight;
-        Vector3 previousTip;
-        bool hasPrevious;
+        // Buffer preallocati per raycast e overlap senza allocazioni di memoria a ogni frame.
+        private readonly RaycastHit[] probeHits = new RaycastHit[16];
+        private readonly Collider[] overlapHits = new Collider[32];
+        // Quota minima (Y) che la punta deve superare verso l'alto dopo un colpo per riarmare il piccone.
+        private float? rearmHeight;
 
-        void Awake()
+        protected override Transform ToolTip => toolTip;
+        protected override float MaxSampleDeltaTime => 0.25f;
+
+        private void Reset() => toolTip = transform.Find("ToolTip");
+
+        protected override void OnToolAwake()
         {
-            grab = GetComponent<XRGrabInteractable>();
             if (!stratifiedSite)
                 stratifiedSite = FindFirstObjectByType<StratifiedDigSite>();
-            ExcavationDropRecovery.IgnoreGrabbableCollisions(gameObject);
-            ExcavationDropRecovery.Protect(GetComponent<Rigidbody>(), grab);
         }
 
-        void OnEnable()
-        {
-            ResetStroke();
-            if (grab == null) grab = GetComponent<XRGrabInteractable>();
-            grab.selectEntered.AddListener(OnToolSelected);
-            grab.selectExited.AddListener(OnToolReleased);
-            if (toggleEquip)
-                foreach (var selector in grab.interactorsSelecting)
-                    if (selector is XRBaseInputInteractor hand)
-                        equipSession = ToolEquipToggleSession.Acquire(hand, grab);
-        }
-        void OnDisable()
-        {
-            ResetStroke();
-            if (grab != null)
-            {
-                grab.selectEntered.RemoveListener(OnToolSelected);
-                grab.selectExited.RemoveListener(OnToolReleased);
-            }
-            ReleaseEquipSession();
-        }
+        protected override void OnToolEquipped() => rearmHeight = null;
+        protected override void OnToolStoppedHolding() => rearmHeight = null;
+        protected override void OnToolNotReady() => rearmHeight = null;
 
-        void OnToolSelected(SelectEnterEventArgs args)
+        // Verifica la velocità verso il basso della punta e cerca una roccia lungo il tratto percorso.
+        // Dopo ogni colpo il giocatore deve rialzare la punta di 'liftToRearm' per poter colpire ancora.
+        protected override void OnToolTick(float deltaTime)
         {
-            miningAllowedAt = Time.time + EquipSettleTime;
-            ResetStroke();
-            if (toggleEquip && args.interactorObject is XRBaseInputInteractor hand)
-                equipSession = ToolEquipToggleSession.Acquire(hand, grab);
-        }
-
-        void OnToolReleased(SelectExitEventArgs args)
-        {
-            ResetStroke();
-            ReleaseEquipSession();
-        }
-
-        // Scarta i campioni precedenti quando cambia la presa, così il nuovo gesto parte da zero.
-        void ResetStroke()
-        {
-            hasPrevious = false;
-            rearmHeight = null;
-        }
-
-        void ReleaseEquipSession()
-        {
-            if (equipSession != null) equipSession.Release(grab);
-            equipSession = null;
-        }
-        void Reset() => toolTip = transform.Find("ToolTip");
-
-        // Segue la punta solo quando il piccone è in mano e si è assestato dopo la presa.
-        void LateUpdate()
-        {
-            if (!toggleEquip && equipSession)
-                ReleaseEquipSession();
-            if (!toolTip || !stratifiedSite || !grab || !grab.isSelected ||
-                Time.time < miningAllowedAt || !HeldByInputHand())
-            {
-                ResetStroke();
+            if (!stratifiedSite || !stratifiedSite.isActiveAndEnabled)
                 return;
-            }
 
-            Vector3 from = previousTip;
-            Vector3 current = toolTip.position;
-            previousTip = current;
-            if (hasPrevious)
-                TryStrike(from, current);
-            else
-                hasPrevious = true;
-        }
-
-        // Conta un colpo quando la punta scende abbastanza veloce e la sua traiettoria raggiunge una roccia.
-        // Prima del colpo seguente, la punta deve risalire sopra l'altezza del colpo precedente.
-        void TryStrike(Vector3 from, Vector3 to)
-        {
-            Vector3 delta = to - from;
-            float deltaTime = Time.deltaTime;
-            // Esclude frame troppo lunghi e salti della punta, per esempio durante un teletrasporto.
-            if (deltaTime <= 0f || deltaTime > .25f || !(delta.sqrMagnitude <= MaxSampleDistance * MaxSampleDistance))
+            if (!TrySampleTipMotion(out var from, out var to, out var delta, out float dt))
                 return;
 
             if (rearmHeight.HasValue)
@@ -135,9 +69,8 @@ namespace FossilAR.Excavation
                 return;
             }
 
-            float downwardSpeed = -delta.y / deltaTime;
-            if (downwardSpeed < minimumSpeed ||
-                !stratifiedSite.TryFindRockOnStroke(from, to, transform, out var rock, out var hitPoint))
+            float downwardSpeed = -delta.y / dt;
+            if (downwardSpeed < minimumSpeed || !TryFindRockOnStroke(from, to, out var rock, out var hitPoint))
                 return;
 
             var outcome = rock.Strike(hitPoint);
@@ -145,42 +78,89 @@ namespace FossilAR.Excavation
                 return;
 
             rearmHeight = to.y + liftToRearm;
-            PulseStroke();
+            if (enableHaptics)
+                SendHaptic(hitHapticAmplitude, hitHapticDuration);
             Struck?.Invoke(hitPoint, outcome);
         }
 
-        bool HeldByInputHand()
+        // Lancia un raycast lungo il movimento della punta; se è già dentro la roccia usa un controllo a sfera.
+        // Conta solo il primo ostacolo valido, così terra o pareti davanti alla roccia bloccano il colpo.
+        private bool TryFindRockOnStroke(Vector3 from, Vector3 to, out BreakableExcavationRock rock, out Vector3 hitPoint)
         {
-            foreach (var selector in grab.interactorsSelecting)
-                if (selector is XRBaseInputInteractor) return true;
+            rock = null;
+            hitPoint = to;
+            var stroke = to - from;
+            if (stroke.sqrMagnitude < 0.000001f)
+                return false;
+
+            int mask = stratifiedSite.RockRaycastMask;
+            int hitCount = Physics.RaycastNonAlloc(
+                from,
+                stroke.normalized,
+                probeHits,
+                stroke.magnitude + TipReach,
+                mask,
+                QueryTriggerInteraction.Ignore);
+
+            int closestIndex = -1;
+            float smallestDistance = float.PositiveInfinity;
+            for (int i = 0; i < hitCount; i++)
+            {
+                if (IsIgnoredToolCollider(probeHits[i].collider))
+                    continue;
+
+                if (probeHits[i].distance < smallestDistance)
+                {
+                    smallestDistance = probeHits[i].distance;
+                    closestIndex = i;
+                }
+            }
+
+            if (closestIndex >= 0)
+            {
+                var hit = probeHits[closestIndex];
+                var candidate = hit.collider.GetComponentInParent<BreakableExcavationRock>();
+                if (!candidate || !candidate.IsImpactSurface(hit.collider))
+                    return false;
+
+                rock = candidate;
+                hitPoint = hit.point;
+                return true;
+            }
+
+            // Fallback se il colpo inizia con la punta già a contatto con la roccia.
+            int overlapCount = Physics.OverlapSphereNonAlloc(to, TipReach, overlapHits, mask, QueryTriggerInteraction.Ignore);
+            for (int i = 0; i < overlapCount; i++)
+            {
+                var col = overlapHits[i];
+                if (IsIgnoredToolCollider(col))
+                    continue;
+
+                var candidate = col.GetComponentInParent<BreakableExcavationRock>();
+                if (!candidate || !candidate.IsImpactSurface(col))
+                    continue;
+
+                rock = candidate;
+                hitPoint = col.ClosestPoint(to);
+                return true;
+            }
+
             return false;
         }
 
-        // Invia la vibrazione solo al controller che impugna il piccone.
-        void PulseStroke()
-        {
-            if (!enableHaptics) return;
-            foreach (var selector in grab.interactorsSelecting)
-            {
-                if (selector is not XRBaseInputInteractor hand)
-                    continue;
-                var isLeft = hand.handedness == InteractorHandedness.Left;
-                if (hand.handedness == InteractorHandedness.None)
-                    for (var parent = hand.transform; parent != null; parent = parent.parent)
-                        if (parent.name.IndexOf("Left", System.StringComparison.OrdinalIgnoreCase) >= 0)
-                        { isLeft = true; break; }
-                var device = InputDevices.GetDeviceAtXRNode(isLeft ? XRNode.LeftHand : XRNode.RightHand);
-                if (device.isValid && device.TryGetHapticCapabilities(out var caps) && caps.supportsImpulse)
-                    device.SendHapticImpulse(0, hitHapticAmplitude, hitHapticDuration);
-                return;
-            }
-        }
+        // Ignora i collider del piccone stesso e degli altri attrezzi di scavo durante il raycast.
+        private bool IsIgnoredToolCollider(Collider collider) =>
+            !collider ||
+            collider.transform == transform ||
+            collider.transform.IsChildOf(transform) ||
+            collider.GetComponentInParent<ExcavationToolBase>();
 
-        void OnDrawGizmosSelected()
+        private void OnDrawGizmosSelected()
         {
-            if (toolTip == null) return;
+            if (!toolTip)
+                return;
             Gizmos.color = Color.yellow;
-            Gizmos.DrawWireSphere(toolTip.position, .025f);
+            Gizmos.DrawWireSphere(toolTip.position, 0.025f);
         }
     }
 }

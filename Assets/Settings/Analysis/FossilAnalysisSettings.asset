@@ -20,8 +20,6 @@ MonoBehaviour:
   hintOffset: {x: 0, y: 0.13, z: 0.06}
   hintSize: {x: 0.27, y: 0.056}
   hintFontSize: 24
-  hintTextColor: {r: 0.961, g: 0.925, b: 0.878, a: 1}
-  hintBackground: {r: 0.114, g: 0.086, b: 0.071, a: 0.95}
   transferDuration: 0.75
   transferArc: 0.1
   transferEase:

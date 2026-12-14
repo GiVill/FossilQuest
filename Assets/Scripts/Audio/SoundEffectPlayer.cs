@@ -5,8 +5,8 @@ using UnityEngine.Audio;
 namespace FossilAR.Audio
 {
     /// <summary>
-    /// Scene-scoped pool of reusable 3D/2D AudioSource voices for one-shot SoundCues.
-    /// Keeps active voice count bounded for standalone Meta Quest performance.
+    /// Pool di AudioSource 3D/2D riutilizzabili per riprodurre SoundCue one-shot in scena,
+    /// limitando il numero massimo di voci attive per mantenere alte prestazioni su Meta Quest.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class SoundEffectPlayer : MonoBehaviour
@@ -63,6 +63,19 @@ namespace FossilAR.Audio
         {
             if (activeInstance == this)
                 activeInstance = null;
+        }
+
+        public static bool PlayAt(
+            SoundCue cue,
+            Vector3 worldPosition,
+            SoundEffectPlayer explicitPlayer = null,
+            float volumeScale = 1f)
+        {
+            if (!cue || !cue.HasClip || volumeScale <= 0f)
+                return false;
+
+            var player = Resolve(explicitPlayer);
+            return player && player.Play(cue, worldPosition, volumeScale);
         }
 
         public static SoundEffectPlayer Resolve(SoundEffectPlayer explicitPlayer)

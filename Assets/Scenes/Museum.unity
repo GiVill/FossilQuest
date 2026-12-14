@@ -6459,6 +6459,10 @@ PrefabInstance:
       propertyPath: digSite
       value: 
       objectReference: {fileID: 2116585900}
+    - target: {fileID: 9220457036068594287, guid: 94298c696ec9198409f48cfcb76bd97c, type: 3}
+      propertyPath: penetrationPercent
+      value: 30
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -15079,11 +15083,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 792f6c7eaa1a4b82abf8351559ac97eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!4 &1024172139 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 8393186890254128703, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
-  m_PrefabInstance: {fileID: 1970291538}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1024172140 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1767192434, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
@@ -27538,7 +27537,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FossilAR.AI.LLMManager
   settings:
-    systemPrompt: ""
+    systemPrompt: 
     groqModel: qwen/qwen3.8-27b
 --- !u!114 &1651143161
 MonoBehaviour:
@@ -27719,9 +27718,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5f495cd3bd310d8408feeb6507225719, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FossilAR.Excavation.PickaxeTool
+  toggleEquip: 1
   stratifiedSite: {fileID: 2116585900}
   toolTip: {fileID: 1555032710}
-  toggleEquip: 1
   minimumSpeed: 0.2
   liftToRearm: 0.05
   enableHaptics: 1
@@ -33591,12 +33590,12 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4778211696441940833, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
-      propertyPath: m_SmoothMotionEnabled
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4778211696441940833, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       propertyPath: m_TeleportEnabled
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4778211696441940833, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
+      propertyPath: m_SmoothMotionEnabled
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5456733348963664102, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       propertyPath: m_RaycastMask.m_Bits
@@ -33664,11 +33663,6 @@ PrefabInstance:
 --- !u!1 &1970291539 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1717954561962503725, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
-  m_PrefabInstance: {fileID: 1970291538}
-  m_PrefabAsset: {fileID: 0}
---- !u!143 &1970291541 stripped
-CharacterController:
-  m_CorrespondingSourceObject: {fileID: 6232745470614056090, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
   m_PrefabInstance: {fileID: 1970291538}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &1970291542 stripped

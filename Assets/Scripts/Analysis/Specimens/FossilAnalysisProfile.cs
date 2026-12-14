@@ -2,6 +2,10 @@ using UnityEngine;
 
 namespace FossilAR.Analysis
 {
+    /// <summary>
+    /// ScriptableObject che descrive un reperto: contiene la scheda testuale usata dalla guida IA (Groq)
+    /// e le impostazioni opzionali di rotazione e zoom per l'anteprima 3D nel pannello Analisi.
+    /// </summary>
     [CreateAssetMenu(fileName = "FossilProfile", menuName = "FossilAR/Fossil Analysis Profile")]
     public sealed class FossilAnalysisProfile : ScriptableObject
     {
